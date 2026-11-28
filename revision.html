@@ -162,7 +162,7 @@ a{color:var(--qa)}
 
 <div class="box w" id="qa-weak">
 <h4>Your weak spots, from your own attempts</h4>
-<p style="margin:.2rem 0 .4rem">From your CAT 2022 Slot 1 attempt and your 22-question timed Quant mix this week. Questions you got wrong or skipped after spending time on them: <b>Averages 3, Profit &amp; loss 3, Progressions 2</b>, then one each in Ratio, TSD, Time &amp; work, Equations, Quadratics, Functions, Inequalities, P&amp;C and Sets. You got most Geometry right.</p>
+<p style="margin:.2rem 0 .4rem">From your CAT 2022 Slot 1 attempt and your 22-question timed Quant mix this week. Questions you got wrong or skipped after spending time on them: <b>Averages 3, Profit &amp; loss 3, Progressions 2</b>, then one each in Ratio, TSD, Time &amp; work, Equations, Quadratics, Functions, Inequalities (a modulus question you skipped), P&amp;C and Sets. You got most Geometry right.</p>
 <p style="margin:0">These topics are tagged <span class="pill wk">YOUR WEAK SPOT</span>, and each has an <b>Extra practice</b> block of simpler, CAT-style questions I wrote, so you can practise the basic method before the real CAT examples. Do them with Self-test on: write your answer on paper, then tap to check.</p>
 </div>
 
@@ -588,25 +588,119 @@ a{color:var(--qa)}
 <div class="ex"><p class="q"><span class="src">PRACTICE</span>Sum of the first 15 odd numbers? Sum of the squares 1² to 10²?</p>
 <div class="a">1 + 3 + … (n terms) = n². Σn² = n(n + 1)(2n + 1)/6 = 10 × 11 × 21/6. <span class="k">225 and 385</span></div></div>
 
-<h3 id="q-ineq">13. Inequalities and modulus <span class="pill t2">ALGEBRA</span><span class="pill">8 Qs</span></h3>
-<div class="box f"><h4>Formulas</h4><ul>
-<li>Bring everything to one side as a single fraction, find critical points, test signs in each interval (sign chart). Never cross-multiply by something that can be negative.</li>
-<li>|x| = x if x ≥ 0, −x if x < 0. Split into cases at every point where a modulus is zero.</li>
-<li>|x + y| + |x − y| = 2·max(|x|, |y|).</li>
-<li>max(a, b) − min(a, b) = |a − b|.</li>
+<h3 id="q-ineq">13. Inequalities and modulus <span class="pill t2">ALGEBRA</span><span class="pill">8 Qs, plus about 8 more that need it</span><span class="pill wk">YOUR WEAK SPOT</span></h3>
+<p class="lead">In 2022–25, 8 questions were tagged to this topic, and about 8 more (in Equations, Coordinate geometry, Functions) turned on the same skills. Every one of them used one of the eight tools below. Learn the tool, then watch it work on the real CAT question.</p>
+
+<div class="box f" id="q-ineq-tools"><h4>Tool 1. The sign chart (any polynomial or fraction inequality)</h4><ol>
+<li>Move everything to one side: <span class="m">expression &gt; 0</span> (or ≥, &lt;, ≤).</li>
+<li><b>Never cross-multiply</b> by something that could be negative. Subtract and combine into one fraction instead.</li>
+<li>Factor the top and the bottom. Mark every zero of either on a number line (the critical points).</li>
+<li>Rightmost interval: the sign of the leading terms (usually +). Moving left, the sign <b>flips at each critical point</b>, except at a squared factor like (x − a)², where it does not flip.</li>
+<li>Pick the intervals you need. Include zeros of the top for ≥ or ≤. Never include zeros of the bottom.</li>
+</ol>
+<p style="margin:.3rem 0 0"><b>Mini example:</b> (x − 2)(x + 1)/(x − 4) ≥ 0. Points −1, 2, 4. Signs from the right: + | − | + | −. Answer: −1 ≤ x ≤ 2 or x &gt; 4.</p></div>
+
+<div class="box f"><h4>Tool 2. Modulus = distance on the number line</h4><ul>
+<li>|x − a| is the distance from x to a. So |x − a| &lt; k means a − k &lt; x &lt; a + k, and |x − a| &gt; k means x &lt; a − k or x &gt; a + k.</li>
+<li><b>|x − a| + |x − b| ≥ |a − b|</b>, with equality exactly when x is between a and b. So |x − a| + |x − b| = c has <b>no</b> solution if c &lt; |a − b|, <b>infinitely many</b> (the whole segment) if c = |a − b|, and exactly <b>two</b> if c &gt; |a − b|.</li>
+<li>A sum like |x − 1| + |x − 4| + |x − 6| is smallest at the <b>median</b> point (here x = 4).</li>
+<li>|x − a| − |x − b| always lies between −|a − b| and +|a − b|.</li>
 </ul></div>
-<div class="ex"><p class="q"><span class="src">CAT 2024 S2</span><span class="ty">Rational inequality.</span> 1/(x + 5) ≤ 1/(2x − 3).</p>
-<div class="a">(x − 8)/[(x + 5)(2x − 3)] ≤ 0 → <span class="k">x < −5 or 3/2 < x ≤ 8</span></div></div>
-<div class="ex"><p class="q"><span class="src">CAT 2025 S2</span><span class="ty">Modulus inequality.</span> x² − |x + 9| + x > 0.</p>
-<div class="a">x ≥ −9: x² > 9. x < −9: always true → <span class="k">(−∞, −3) ∪ (3, ∞)</span></div></div>
-<div class="ex"><p class="q"><span class="src">CAT 2023 S1</span><span class="ty">Modulus equation.</span> Integer solutions of 2|x|(x² + 1) = 5x².</p>
-<div class="a">x = 0, or 2|x|² − 5|x| + 2 = 0 → |x| = 2 → {0, 2, −2} → <span class="k">3</span></div></div>
-<div class="ex"><p class="q"><span class="src">CAT 2024 S3</span><span class="ty">Lattice points.</span> Integer (x, y) with |x + y| + |x − y| = 2.</p>
-<div class="a">max(|x|, |y|) = 1 → the 8 points around the origin → <span class="k">8</span></div></div>
-<div class="ex"><p class="q"><span class="src">CAT 2024 S3</span><span class="ty">max − min.</span> Real x with max{x, 2} − min{x, 2} = |x + 2| − |x − 2|.</p>
-<div class="a">|x − 2| = |x + 2| − |x − 2| → |x + 2| = 2|x − 2| → x = 6 or 2/3 → <span class="k">2</span></div></div>
-<div class="ex"><p class="q"><span class="src">CAT 2025 S1</span><span class="ty">Log with base below 1.</span> Integers n with log_(1/4)(n² − 7n + 11) > 0.</p>
-<div class="a">Needs 0 < n² − 7n + 11 < 1, but an integer can't lie strictly between 0 and 1 → <span class="k">0</span></div></div>
+
+<div class="box f"><h4>Tool 3. Case split</h4><ol>
+<li>Find where each modulus is zero. These points cut the line into intervals.</li>
+<li>In each interval, every modulus has a fixed sign: remove the bars with that sign.</li>
+<li>Solve, then <b>keep only answers that lie inside that interval</b>. This check is where most marks are lost.</li>
+<li>For |A| = B, B must be ≥ 0. Throw out any answer that makes B negative.</li>
+<li>For a system with |x| and |y|, try x ≥ 0 or x &lt; 0 and look for a contradiction. One case usually dies at once.</li>
+</ol></div>
+
+<div class="box f"><h4>Tool 4. Identities that turn modulus into algebra</h4><ul>
+<li><span class="m">√(x²) = |x|</span> and <span class="m">x² = |x|²</span> (so equations in |x| and x² become a quadratic in t = |x|).</li>
+<li><span class="m">|x + y| + |x − y| = 2·max(|x|, |y|)</span></li>
+<li><span class="m">max(a, b) − min(a, b) = |a − b|</span> and <span class="m">max(a, b) + min(a, b) = a + b</span></li>
+<li><span class="m">|a + b| ≤ |a| + |b|</span>, equal when a and b have the same sign.</li>
+<li>A perfect square under a root: √((t + 1)²) = |t + 1|, so it gives two cases.</li>
+</ul></div>
+
+<div class="box f"><h4>Tool 5. Quadratics: sign and range</h4><ul>
+<li>ax² + bx + c with a &gt; 0: <b>always positive if D = b² − 4ac &lt; 0</b>; negative only between the roots if D &gt; 0.</li>
+<li>Real roots need D ≥ 0. Use this when a question says "other roots are real".</li>
+<li><b>Range of y = (linear or quadratic)/(quadratic):</b> write it as a quadratic in x with y as a constant, then demand D ≥ 0 and solve for y.</li>
+</ul></div>
+
+<div class="box f"><h4>Tool 6. AM–GM for minimum values</h4><ul>
+<li>For positive a, b: <span class="m">a + b ≥ 2√(ab)</span>, equality when a = b. So <span class="m">x + k/x ≥ 2√k</span> for x &gt; 0.</li>
+<li>For positive numbers with a fixed product, the sum is smallest when they are all equal: x + y + z ≥ 3∛(xyz).</li>
+</ul></div>
+
+<div class="box f"><h4>Tool 7. Logs and powers</h4><ul>
+<li>log<sub>b</sub>A &gt; log<sub>b</sub>B means A &gt; B if b &gt; 1, but <b>A &lt; B if 0 &lt; b &lt; 1</b> (the sign flips). Always also need A, B &gt; 0.</li>
+<li>log<sub>b</sub>A &gt; 0 means A &gt; 1 if b &gt; 1, and 0 &lt; A &lt; 1 if b &lt; 1.</li>
+<li>Comparing powers like 5ⁿ⁻¹ and 3ⁿ⁺¹: test n = 1, 2, 3… The bigger base wins after a point, and the gap only grows.</li>
+</ul></div>
+
+<div class="box f"><h4>Tool 8. Regions and counting integer points</h4><ul>
+<li><b>|x| + |y| = k</b> is a diamond (a square turned 45°) with diagonals 2k. Area inside = 2k². Integer points on it = 4k; on or inside it = 2k² + 2k + 1.</li>
+<li><b>max(|x|, |y|) = k</b> is a square with sides 2k. Integer points on it = 8k; on or inside = (2k + 1)².</li>
+<li>To count integer pairs, <b>fix the smaller variable</b>, count the other, and write a small table. Don't try to do it in your head.</li>
+<li>For an area bounded by modulus lines: remove the bars over the allowed x-range, draw the lines, and use the trapezium or triangle formula.</li>
+</ul></div>
+
+<div class="box w"><h4>Exam shortcuts for this topic</h4><ul>
+<li>MCQ with intervals as options: <b>plug in</b> x = 0, 1, −1, a large number and a critical point. Two or three tests usually leave one option.</li>
+<li>Options differ only in [ vs (? Test the endpoint itself.</li>
+<li>If you find yourself multiplying both sides by an expression in x, stop and subtract instead.</li>
+</ul></div>
+
+<h4>Every CAT 2022–25 question that needed these tools, solved step by step</h4>
+<div class="ex"><p class="q"><span class="src">CAT 2024 S2</span><span class="ty">Fraction inequality · Tool 1.</span> Find all real x with 1/(x + 5) ≤ 1/(2x − 3).</p>
+<div class="a">Step 1: subtract, don't cross-multiply: 1/(x + 5) − 1/(2x − 3) ≤ 0.<br>Step 2: one fraction: [(2x − 3) − (x + 5)] / [(x + 5)(2x − 3)] = (x − 8) / [(x + 5)(2x − 3)] ≤ 0.<br>Step 3: critical points −5, 3/2, 8. Signs from the right: + on x &gt; 8, − on (3/2, 8), + on (−5, 3/2), − below −5.<br>Step 4: want ≤ 0 → the two negative intervals, plus x = 8 (top zero). −5 and 3/2 make the bottom zero, so they are out.<br>Trap: cross-multiplying gives 2x − 3 ≥ x + 5 → x ≥ 8, which is the opposite of the right answer.<br><span class="k">Answer: x &lt; −5 or 3/2 &lt; x ≤ 8</span></div></div>
+<div class="ex"><p class="q"><span class="src">CAT 2025 S2</span><span class="ty">Modulus inequality · Tool 3.</span> Solve x² − |x + 9| + x &gt; 0.</p>
+<div class="a">|x + 9| changes at x = −9, so two cases.<br>Case x ≥ −9: |x + 9| = x + 9 → x² + x − x − 9 = x² − 9 &gt; 0 → x &lt; −3 or x &gt; 3. Inside this case: −9 ≤ x &lt; −3 or x &gt; 3.<br>Case x &lt; −9: |x + 9| = −(x + 9) → x² + 2x + 9 &gt; 0. D = 4 − 36 &lt; 0, so it is always true (Tool 5): all x &lt; −9 work.<br>Join the pieces: x &lt; −3 or x &gt; 3.<br><span class="k">Answer: (−∞, −3) ∪ (3, ∞)</span></div></div>
+<div class="ex"><p class="q"><span class="src">CAT 2023 S1</span><span class="ty">Modulus equation · Tool 4.</span> How many integers x satisfy 2|x|(x² + 1) = 5x²?</p>
+<div class="a">x = 0 works. For x ≠ 0, write x² = |x|² and let t = |x| &gt; 0: 2t(t² + 1) = 5t² → divide by t: 2t² − 5t + 2 = 0 → (2t − 1)(t − 2) = 0 → t = 2 or 1/2.<br>Integers: |x| = 2 → x = ±2. With 0, that is three.<br><span class="k">Answer: 3</span></div></div>
+<div class="ex"><p class="q"><span class="src">CAT 2022 S1</span><span class="ty">Modulus = distance · Tool 2.</span> Find the largest real a for which |x + a| + |x − 1| = 2 has infinitely many solutions in x.</p>
+<div class="a">|x + a| is the distance from x to −a, and |x − 1| the distance to 1. Their sum is at least the gap between −a and 1, which is |a + 1|, and it equals that for every x between them (a whole segment, so infinitely many x).<br>Infinitely many solutions → 2 = |a + 1| → a = 1 or a = −3. If 2 were bigger than the gap there would be only 2 solutions; if smaller, none.<br>Largest: a = 1.<br><span class="k">Answer: 1</span></div></div>
+<div class="ex"><p class="q"><span class="src">CAT 2022 S1</span><span class="ty">Maximum of a modulus sum · Tools 2 and 3. <i>You skipped this one in your attempt.</i></span> 0 ≤ a ≤ x ≤ 100 and f(x) = |x − a| + |x − 100| + |x − a − 50|. The maximum of f(x) is 100. Find a. (Options 25, 100, 50, 0.)</p>
+<div class="a">The condition a ≤ x ≤ 100 removes two bars: |x − a| = x − a and |x − 100| = 100 − x. Their sum is 100 − a, a constant.<br>So f(x) = 100 − a + |x − a − 50|. On the interval [a, 100] the last term is largest at an end: at x = a it is 50; at x = 100 it is |50 − a|, which is at most 50.<br>Max f = 100 − a + 50 = 150 − a = 100 → a = 50.<br>Quick check by options: a = 50 → 150 − 50 = 100 ✓.<br><span class="k">Answer: 50</span></div></div>
+<div class="ex"><p class="q"><span class="src">CAT 2024 S2</span><span class="ty">System with modulus · Tool 3.</span> |x| + x + y = 15 and x + |y| − y = 20. Find x − y. (Options 20, 10, 15, 5.)</p>
+<div class="a">Try x &lt; 0: |x| + x = 0, so y = 15. Then the second equation: x + 15 − 15 = 20 → x = 20, which is not negative. Contradiction, so x ≥ 0 and the first equation is 2x + y = 15.<br>Try y ≥ 0: |y| − y = 0, so x = 20, then y = 15 − 40 = −25, not ≥ 0. Contradiction, so y &lt; 0 and the second equation is x − 2y = 20.<br>Solve: y = 15 − 2x → x − 30 + 4x = 20 → x = 10, y = −5. Check both equations ✓.<br><span class="k">Answer: x − y = 15</span></div></div>
+<div class="ex"><p class="q"><span class="src">CAT 2024 S3</span><span class="ty">Lattice points · Tools 4 and 8.</span> How many integer pairs (x, y) satisfy |x + y| + |x − y| = 2?</p>
+<div class="a">Identity: |x + y| + |x − y| = 2·max(|x|, |y|). So max(|x|, |y|) = 1: the boundary of the square from −1 to 1.<br>Points: (±1, −1), (±1, 0), (±1, 1), (0, ±1). Formula check: 8k with k = 1.<br><span class="k">Answer: 8</span></div></div>
+<div class="ex"><p class="q"><span class="src">CAT 2024 S3</span><span class="ty">max − min · Tool 4.</span> How many real x satisfy max{x, 2} − min{x, 2} = |x + 2| − |x − 2|?</p>
+<div class="a">max − min of two numbers = the gap between them = |x − 2|. So |x − 2| = |x + 2| − |x − 2| → |x + 2| = 2|x − 2|.<br>x + 2 = 2(x − 2) → x = 6. x + 2 = −2(x − 2) → x = 2/3.<br>Check: x = 6: 4 = 8 − 4 ✓. x = 2/3: 4/3 = 8/3 − 4/3 ✓.<br><span class="k">Answer: 2</span></div></div>
+<div class="ex"><p class="q"><span class="src">CAT 2023 S2</span><span class="ty">Area bounded by modulus lines · Tool 8.</span> Find the area of the quadrilateral bounded by the y-axis, the line x = 5 and the lines |x − y| − |x − 5| = 2.</p>
+<div class="a">Between x = 0 and x = 5, |x − 5| = 5 − x. So |x − y| = 7 − x → y − x = ±(7 − x) → <b>y = 7</b> or <b>y = 2x − 7</b>.<br>Corners: on x = 0: y = 7 and y = −7. On x = 5: y = 7 and y = 3.<br>It is a trapezium with vertical parallel sides 14 (from −7 to 7) and 4 (from 3 to 7), 5 apart: ½ × (14 + 4) × 5.<br><span class="k">Answer: 45</span></div></div>
+<div class="ex"><p class="q"><span class="src">CAT 2023 S2</span><span class="ty">Fraction inequality, two variables · Tool 1.</span> For non-zero real x, y with y ≠ 3 and x/y &lt; (x + 3)/(y − 3), which condition must hold?</p>
+<div class="a">Subtract: (x + 3)/(y − 3) − x/y &gt; 0 → [y(x + 3) − x(y − 3)] / [y(y − 3)] &gt; 0 → 3(x + y) / [y(y − 3)] &gt; 0.<br>If y &lt; 0, then y and y − 3 are both negative, so the bottom is positive. The top must be positive too: x + y &gt; 0, i.e. −x &lt; y.<br>That matches the option "if y &lt; 0, then −x &lt; y". Options that cross-multiplied without thinking about signs are traps.<br><span class="k">Answer: y &lt; 0 ⇒ −x &lt; y</span></div></div>
+<div class="ex"><p class="q"><span class="src">CAT 2023 S3</span><span class="ty">Comparing powers · Tool 7.</span> n is any natural number with 5ⁿ⁻¹ &lt; 3ⁿ⁺¹. Find the least integer m such that 3ⁿ⁺¹ &lt; 2ⁿ⁺ᵐ for every such n.</p>
+<div class="a">Find the allowed n by testing: n = 5: 5⁴ = 625 &lt; 3⁶ = 729 ✓. n = 6: 5⁵ = 3125 &gt; 3⁷ = 2187 ✗, and the gap only grows. So n = 1 to 5.<br>The hardest case is n = 5: 729 &lt; 2⁵⁺ᵐ needs 2⁵⁺ᵐ ≥ 1024 = 2¹⁰ → m ≥ 5. (m = 4 gives 512, too small.)<br>m = 5 also works for n = 1 to 4 (e.g. n = 4: 243 &lt; 512).<br><span class="k">Answer: 5</span></div></div>
+<div class="ex"><p class="q"><span class="src">CAT 2025 S1</span><span class="ty">Counting integer pairs · Tool 8.</span> How many integer pairs (x, y) satisfy x &gt; y ≥ 3 and x + y &lt; 14?</p>
+<div class="a">Fix y (the smaller one) and count x: y &lt; x ≤ 13 − y.<br>y = 3: x = 4 to 10 → 7. y = 4: x = 5 to 9 → 5. y = 5: x = 6 to 8 → 3. y = 6: x = 7 → 1. y = 7: x must be &gt; 7 and ≤ 6 → none.<br>Total 7 + 5 + 3 + 1.<br><span class="k">Answer: 16</span></div></div>
+<div class="ex"><p class="q"><span class="src">CAT 2025 S1</span><span class="ty">Log with base below 1 · Tool 7.</span> How many integers n satisfy log<sub>1/4</sub>(n² − 7n + 11) &gt; 0?</p>
+<div class="a">Base 1/4 &lt; 1, so log &gt; 0 means 0 &lt; n² − 7n + 11 &lt; 1.<br>For an integer n, n² − 7n + 11 is an integer, and no integer lies strictly between 0 and 1. (Check: n = 3 or 4 gives −1, so even the closest values fail.)<br><span class="k">Answer: 0</span></div></div>
+<div class="ex"><p class="q"><span class="src">CAT 2025 S3</span><span class="ty">Range by discriminant · Tool 5.</span> Find the range of f(x) = (2x − 3)/(2x² + 4x − 6) for real x.</p>
+<div class="a">Let y = f(x): 2yx² + (4y − 2)x + (3 − 6y) = 0 must have a real x.<br>D ≥ 0: (4y − 2)² − 8y(3 − 6y) = 64y² − 40y + 4 ≥ 0 → 16y² − 10y + 1 ≥ 0 → (8y − 1)(2y − 1) ≥ 0 → y ≤ 1/8 or y ≥ 1/2.<br>Both ends are reached: x = 3 gives 3/24 = 1/8, and x = 0 gives −3/−6 = 1/2.<br><span class="k">Answer: (−∞, 1/8] ∪ [1/2, ∞)</span></div></div>
+<div class="ex"><p class="q"><span class="src">CAT 2025 S3</span><span class="ty">Perfect square under a root · Tools 4 and 5.</span> f(x) = (x² + 3x)(x² + 3x + 2). Find the sum of all real roots of √(f(x) + 1) = 9701.</p>
+<div class="a">Let t = x² + 3x. f + 1 = t(t + 2) + 1 = (t + 1)², so √(f + 1) = |t + 1| = 9701 → t = 9700 or t = −9702.<br>x² + 3x + 9702 = 0: D = 9 − 4 × 9702 &lt; 0, no real roots.<br>x² + 3x − 9700 = 0: D &gt; 0, two real roots, sum −3.<br>Trap: counting both quadratics gives −6.<br><span class="k">Answer: −3</span></div></div>
+<div class="ex"><p class="q"><span class="src">CAT 2023 S1</span><span class="ty">Real roots need D ≥ 0 · Tool 5.</span> x³ + (2r + 1)x² + (4r − 1)x + 2 = 0 has −2 as a root. If the other two roots are real, find the least non-negative integer r.</p>
+<div class="a">Divide by (x + 2): the cubic = (x + 2)(x² + (2r − 1)x + 1).<br>Other roots real → D ≥ 0: (2r − 1)² − 4 ≥ 0 → |2r − 1| ≥ 2 → r ≥ 3/2 or r ≤ −1/2.<br>Least non-negative integer: r = 2. (r = 0 and r = 1 give D = −3.)<br><span class="k">Answer: 2</span></div></div>
+<h4>Extra practice for your weak spot</h4>
+<div class="ex"><p class="q"><span class="src">PRACTICE</span>How many integers satisfy |2x − 3| &lt; 5?</p>
+<div class="a">−5 &lt; 2x − 3 &lt; 5 → −1 &lt; x &lt; 4 → 0, 1, 2, 3. <span class="k">4</span></div></div>
+<div class="ex"><p class="q"><span class="src">PRACTICE</span>Solve (x − 1)(x + 2)/(x − 3) ≥ 0.</p>
+<div class="a">Points −2, 1, 3. Signs from the right: + | − | + | −. Include −2 and 1, exclude 3. <span class="k">−2 ≤ x ≤ 1 or x &gt; 3</span></div></div>
+<div class="ex"><p class="q"><span class="src">PRACTICE</span>Minimum value of |x − 1| + |x − 4| + |x − 6|?</p>
+<div class="a">Smallest at the median, x = 4: 3 + 0 + 2. <span class="k">5</span></div></div>
+<div class="ex"><p class="q"><span class="src">PRACTICE</span>How many integer pairs satisfy |x| + |y| ≤ 2?</p>
+<div class="a">2k² + 2k + 1 with k = 2 → 8 + 4 + 1. (Or count: 1 + 3 + 5 + 3 + 1.) <span class="k">13</span></div></div>
+<div class="ex"><p class="q"><span class="src">PRACTICE</span>Solve |x − 2| = 2x + 1.</p>
+<div class="a">Case x ≥ 2: x − 2 = 2x + 1 → x = −3, not ≥ 2, reject. Case x &lt; 2: 2 − x = 2x + 1 → x = 1/3 ✓ (and 2x + 1 &gt; 0 ✓). <span class="k">x = 1/3</span></div></div>
+<div class="ex"><p class="q"><span class="src">PRACTICE</span>How many integers satisfy x² − 5x + 6 &lt; 0?</p>
+<div class="a">(x − 2)(x − 3) &lt; 0 → 2 &lt; x &lt; 3. No integer fits. <span class="k">0</span></div></div>
+<div class="ex"><p class="q"><span class="src">PRACTICE</span>Minimum of x + 9/x for x &gt; 0?</p>
+<div class="a">AM–GM: ≥ 2√9 = 6, at x = 3. <span class="k">6</span></div></div>
 
 <h3 id="q-fn">14. Functions <span class="pill t2">ALGEBRA</span><span class="pill">10 Qs</span></h3>
 <div class="box f"><h4>Formulas</h4><ul>
