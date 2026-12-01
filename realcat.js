@@ -538,6 +538,17 @@
     if (S.cfg.source !== "github") return null;
     const d = await ghFetch(path); await idb.put(key, d); return d;
   }
-  window.RealCAT = { route, leave, cachedJSON, putCache: (k, v) => idb.put(k, v) };
+  // binary files (PDFs) from the private repo, cached as Blobs
+  async function cachedBlob(path, key) {
+    const c = await idb.get(key); if (c) return c;
+    if (S.cfg.source !== "github" || !S.cfg.token) return null;
+    const { owner, repo, token } = S.cfg;
+    const r = await fetch(`https://api.github.com/repos/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}/contents/${path}`, {
+      headers: { Authorization: `Bearer ${token}`, Accept: "application/vnd.github.raw+json", "X-GitHub-Api-Version": "2022-11-28" }, cache: "no-store" });
+    if (!r.ok) throw new Error(r.status === 401 ? "Token rejected (401). Check it hasn't expired." : `GitHub error ${r.status} for ${path}`);
+    const pdf = new Blob([await r.blob()], { type: "application/pdf" });
+    await idb.put(key, pdf); return pdf;
+  }
+  window.RealCAT = { route, leave, cachedJSON, cachedBlob, putCache: (k, v) => idb.put(k, v) };
   A.start();
 })();

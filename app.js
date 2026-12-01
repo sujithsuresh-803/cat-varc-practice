@@ -67,6 +67,7 @@
     if (view !== "pyq" && window.PYQ) window.PYQ.leave();
     if (view !== "dpyq" && window.DPYQ) window.DPYQ.leave();
     if (view !== "qpyq" && window.QPYQ) window.QPYQ.leave();
+    if (view !== "xsp" && window.XSP) window.XSP.leave();
   }
   function route() {
     const h = location.hash.replace("#", "") || "home";
@@ -75,6 +76,7 @@
     if (h === "dpyq" || h.startsWith("dpyq/")) return window.DPYQ.route(h);
     if ((h === "qpyq" || h.startsWith("qpyq/")) && window.QPYQ) return window.QPYQ.route(h);
     if ((h === "final" || h.startsWith("final/")) && window.FINAL) return window.FINAL.route(h);
+    if ((h === "xsp" || h.startsWith("xsp/")) && window.XSP) return window.XSP.route(h);
     if (h.startsWith("report/")) return renderReport(h.slice(7));
     if (h === "history") return renderHistory();
     if (h === "quiz" && S.active) return openQuiz();

@@ -1,0 +1,265 @@
+/* XAT & SNAP PYQ — previous papers as PDFs with a timed answer sheet and auto-scoring.
+   XAT 2020–2026 (2025–26 are XLRI's official papers, sent for personal use) and SNAP 2020–2025
+   (memory-based). The PDFs and keys are NOT in this public repo: they load from the owner's private
+   repo with the same token as Real CAT (or from imported files) and are cached on this device. */
+(() => {
+  "use strict";
+  const A = window.VARCApp;
+  const { esc } = A;
+  const $ = (s, el = document) => el.querySelector(s);
+  const $$ = (s, el = document) => [...el.querySelectorAll(s)];
+  const KEY = "varc.xsp.v1", FILE = "xsp/index.json", CACHE = "xsp:index:v1";
+  const view = () => $("#view-xsp");
+
+  const blank = () => ({ attempts: [], active: null, tab: "XAT" });
+  let S;
+  try { S = Object.assign(blank(), JSON.parse(localStorage.getItem(KEY)) || {}); } catch { S = blank(); }
+  const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch { /* storage unavailable */ } };
+
+  let D = null, tick = null, urls = [];
+  async function load() {
+    if (D) return D;
+    D = await window.RealCAT.cachedJSON(FILE, CACHE);
+    return D;
+  }
+  const paper = id => D.papers.find(p => p.id === id);
+  const mmss = s => { s = Math.max(0, Math.round(s)); const h = Math.floor(s / 3600), m = Math.floor(s % 3600 / 60), x = s % 60; return (h ? h + ":" + String(m).padStart(2, "0") : m) + ":" + String(x).padStart(2, "0"); };
+  const r2 = x => Math.round(x * 100) / 100;
+
+  async function pdfURL(path) {
+    const b = await window.RealCAT.cachedBlob(path, "pdf:" + path);
+    if (!b) return null;
+    const u = URL.createObjectURL(b); urls.push(u); return u;
+  }
+  function freeURLs() { urls.forEach(u => URL.revokeObjectURL(u)); urls = []; }
+
+  // ---------- scoring ----------
+  function score(p, given) {
+    const secs = p.sections.map(s => {
+      let c = 0, w = 0, sk = 0, n = 0;
+      for (let q = s.from; q <= s.to; q++) {
+        const k = p.ans[q]; if (!k) continue; n++;
+        const g = given[q];
+        if (!g) sk++; else if (g === k) c++; else w++;
+      }
+      const raw = c - (s.neg ? 0.25 * w : 0);
+      return { name: s.name, n, c, w, sk, raw, gk: !s.neg };
+    });
+    const part1 = secs.filter(s => !s.gk);
+    const skipped1 = part1.reduce((a, s) => a + s.sk, 0);
+    const skipPen = p.exam === "XAT" ? 0.10 * Math.max(0, skipped1 - 8) : 0;
+    const main = part1.reduce((a, s) => a + s.raw, 0) - skipPen;
+    const gk = secs.filter(s => s.gk).reduce((a, s) => a + s.raw, 0);
+    return { secs, skipPen: r2(skipPen), main: r2(main), gk: r2(gk) };
+  }
+
+  // ---------- routing ----------
+  function leave() { stop(); freeURLs(); }
+  function stop() { if (tick) clearInterval(tick); tick = null; }
+  async function route(h) {
+    stop(); freeURLs();
+    A.show("xsp");
+    const parts = h.split("/");
+    view().innerHTML = `<div class="card"><p class="muted">Loading papers…</p></div>`;
+    try { await load(); } catch (e) { return renderSetup(e.message); }
+    if (!D) return renderSetup();
+    if (parts[1] === "report") return renderReport(parts[2]);
+    if (parts[1] === "attempt" && S.active) return renderAttempt();
+    renderList();
+  }
+
+  // ---------- setup / import ----------
+  function renderSetup(err) {
+    view().innerHTML = `
+      <h1>XAT &amp; SNAP previous papers</h1>
+      <div class="card">
+        ${err ? `<p class="feedback bad">${esc(err)}</p>` : ""}
+        <p>The papers come from your private repo, like the Real CAT papers. Two ways to load them on this device:</p>
+        <ol>
+          <li><b>Access token</b> (best, works on iPad): add it once in <a class="link" href="#cat/setup">Real CAT → Settings</a>, then come back here.</li>
+          <li><b>Import files</b>: pick <code>xsp/index.json</code> and the PDFs from <code>xat/src</code> and <code>snap/src</code> of your private repo folder.</li>
+        </ol>
+        <input type="file" id="xsImport" multiple accept=".json,.pdf" class="inp">
+        <p class="muted small" id="xsImpMsg"></p>
+      </div>`;
+    $("#xsImport").onchange = async e => {
+      const files = [...e.target.files]; const msg = $("#xsImpMsg");
+      const ixf = files.find(f => f.name.endsWith(".json"));
+      let ix = D;
+      if (ixf) { ix = JSON.parse(await ixf.text()); await window.RealCAT.putCache(CACHE, ix); D = ix; }
+      if (!ix) { msg.textContent = "Include xsp/index.json in the selection."; return; }
+      let n = 0;
+      for (const f of files.filter(f => f.name.endsWith(".pdf"))) {
+        const hit = ix.papers.flatMap(p => [p.pdf, p.keyPdf]).find(path => path && path.split("/").pop() === f.name);
+        if (hit) { await window.RealCAT.putCache("pdf:" + hit, new Blob([f], { type: "application/pdf" })); n++; }
+      }
+      msg.textContent = `Imported the list${n ? ` and ${n} PDFs` : ""}.`;
+      setTimeout(() => route("xsp"), 600);
+    };
+  }
+
+  // ---------- list ----------
+  function best(id) {
+    const a = S.attempts.filter(x => x.id === id);
+    if (!a.length) return "";
+    const b = a.reduce((m, x) => x.main > m.main ? x : m);
+    return `<span class="chip">Best <b>${b.main}</b> · ${a.length} attempt${a.length > 1 ? "s" : ""}</span>`;
+  }
+  function renderList() {
+    const tab = S.tab;
+    const list = D.papers.filter(p => p.exam === tab).sort((a, b) => b.year - a.year || a.id.localeCompare(b.id));
+    const intro = tab === "XAT"
+      ? `<p class="small">XAT 2027 is expected on <b>Sunday 3 Jan 2027</b>. Part 1 is 75 questions in 170 minutes (Quant &amp; DI 28, Decision Making 21, Verbal &amp; Logical Ability 26), then 20 GK questions in 10 minutes. Marking: +1, −0.25 for a wrong answer, and −0.10 for every unattempted Part 1 question after the first 8. GK has no negative marking and doesn't count towards the percentile.</p>
+         <p class="small muted">2025 and 2026 are XLRI's official papers with official keys. 2020–2024 are copies of the actual papers with unofficial keys, and older years had the sections in a different order (shown on each card).</p>`
+      : `<p class="small">Your SNAP is <b>Test 2 on Saturday 19 Dec 2026</b>. 60 questions in 60 minutes: General English 15, Quant/DI/DS 20, Analytical &amp; Logical Reasoning 25. +1 correct, −0.25 wrong.</p>
+         <p class="small muted">SNAP papers are not released, so these are memory-based reconstructions by Prepp (close to the real paper, not exact). The key PDFs explain every answer.</p>`;
+    const cards = list.map(p => `
+      <div class="card xs-card">
+        <div class="row between"><h3>${esc(p.title)}</h3>${best(p.id)}</div>
+        <p class="small muted">${esc(p.source)}</p>
+        <p class="small">${p.sections.map(s => `${esc(s.name)} <span class="muted">Q${s.from}–${s.to}</span>`).join(" · ")}</p>
+        ${p.note ? `<p class="small muted">${esc(p.note)}</p>` : ""}
+        <div class="row gap wrap">
+          <button class="btn" data-open="${esc(p.pdf)}">Open paper</button>
+          ${p.keyPdf ? `<button class="btn" data-open="${esc(p.keyPdf)}">Open answer key${p.exam === "SNAP" ? " + explanations" : ""}</button>` : ""}
+          ${p.keyCount ? `<button class="btn primary" data-start="${p.id}" data-timed="1">Timed attempt (${p.minutes} min)</button>
+          <button class="btn ghost" data-start="${p.id}" data-timed="0">Answer sheet, untimed</button>` : ""}
+        </div>
+        <div class="xs-links small"></div>
+      </div>`).join("");
+    const hist = S.attempts.slice().reverse().slice(0, 8).map(a => {
+      const p = paper(a.id); return p ? `<li><a class="link" href="#xsp/report/${a.at}">${esc(p.title)}</a> · ${a.main}${a.gk !== undefined && p.exam === "XAT" ? ` (+ GK ${a.gk})` : ""} · ${new Date(a.at).toLocaleDateString()}</li>` : "";
+    }).join("");
+    view().innerHTML = `
+      <h1>XAT &amp; SNAP previous papers</h1>
+      ${S.active ? `<div class="card"><div class="row between"><span>You have an attempt in progress: <b>${esc((paper(S.active.id) || {}).title || "")}</b></span><a class="btn primary" href="#xsp/attempt">Resume</a></div></div>` : ""}
+      <div class="mode-tabs"><button class="mode-tab ${tab === "XAT" ? "active" : ""}" data-tab="XAT">XAT 2020–2026</button><button class="mode-tab ${tab === "SNAP" ? "active" : ""}" data-tab="SNAP">SNAP 2020–2025</button></div>
+      <div class="card">${intro}
+        <p class="small"><b>How it works:</b> open the paper PDF (on iPad it opens in a new tab), then mark your answers on the sheet here. When you submit, it scores with the real marking scheme and shows every wrong and skipped question with the right answer.</p></div>
+      ${cards}
+      ${hist ? `<div class="card"><h3>Recent attempts</h3><ul class="small">${hist}</ul></div>` : ""}`;
+    $$("[data-tab]").forEach(b => b.onclick = () => { S.tab = b.dataset.tab; save(); renderList(); });
+    $$("[data-open]").forEach(b => b.onclick = () => openPdf(b));
+    $$("[data-start]").forEach(b => b.onclick = () => start(b.dataset.start, b.dataset.timed === "1"));
+  }
+
+  async function openPdf(btn) {
+    const path = btn.dataset.open, box = btn.closest(".card").querySelector(".xs-links");
+    const label = btn.textContent;
+    btn.disabled = true; btn.textContent = "Loading…";
+    try {
+      const u = await pdfURL(path);
+      if (!u) { box.innerHTML = `<span class="muted">Not on this device yet. Add your token in <a class="link" href="#cat/setup">Real CAT → Settings</a> or import the PDF.</span>`; return; }
+      box.insertAdjacentHTML("beforeend", `<a class="btn ghost" href="${u}" target="_blank" rel="noopener">${esc(label)} ↗ (tap to view)</a> `);
+    } catch (e) { box.innerHTML = `<span class="feedback bad">${esc(e.message)}</span>`; }
+    finally { btn.disabled = false; btn.textContent = label; }
+  }
+
+  // ---------- attempt ----------
+  function start(id, timed) {
+    const go = () => { S.active = { id, timed, given: {}, used: 0, startedAt: Date.now() }; save(); location.hash = "xsp/attempt"; };
+    if (S.active && S.active.id !== id) return A.confirm("Replace your unfinished paper?", "Starting this one discards the attempt in progress.", "Start paper", go);
+    if (S.active && S.active.id === id) { location.hash = "xsp/attempt"; return; }
+    go();
+  }
+  async function renderAttempt() {
+    const a = S.active, p = paper(a.id);
+    if (!p) { S.active = null; save(); return renderList(); }
+    const optKeys = p.opts.split("");
+    const rows = p.sections.map(s => {
+      const qs = []; for (let q = s.from; q <= s.to; q++) if (p.ans[q]) qs.push(q);
+      return `<div class="xs-sec"><h3>${esc(s.name)} <span class="muted small">${s.neg ? "−0.25 wrong" : "no negative"}</span></h3>
+        ${qs.map(q => `<div class="xs-q" data-q="${q}"><span class="xs-n">${q}</span>${optKeys.map(k => `<button class="xs-opt ${a.given[q] === k ? "on" : ""}" data-k="${k}">${k}</button>`).join("")}</div>`).join("")}</div>`;
+    }).join("");
+    view().innerHTML = `
+      <div class="xs-bar card">
+        <div class="row between"><b>${esc(p.title)}</b><span class="timer ${a.timed ? "" : "off"}" id="xsTimer">–</span></div>
+        <div class="row gap wrap" style="margin-top:.5rem">
+          <button class="btn" id="xsPdf">Open paper</button>
+          <span class="small muted" id="xsCount"></span>
+          <button class="btn ghost" id="xsExit">Save &amp; exit</button>
+          <button class="btn primary" id="xsSubmit">Submit</button>
+        </div>
+        <div class="small" id="xsPdfLink"></div>
+      </div>
+      <div class="xs-split">
+        <div class="xs-viewer" id="xsViewer"></div>
+        <div class="xs-sheet card">${rows}<p class="small muted">Tap a letter to mark it; tap it again to clear. Option letters follow the paper: 1 = A, 2 = B, and so on.</p></div>
+      </div>`;
+    const count = () => { const n = Object.keys(a.given).length, tot = Object.keys(p.ans).length; $("#xsCount").textContent = `${n} of ${tot} answered`; };
+    count();
+    $$(".xs-q").forEach(row => row.onclick = e => {
+      const b = e.target.closest(".xs-opt"); if (!b) return;
+      const q = row.dataset.q, k = b.dataset.k;
+      if (a.given[q] === k) delete a.given[q]; else a.given[q] = k;
+      $$(".xs-opt", row).forEach(x => x.classList.toggle("on", a.given[q] === x.dataset.k));
+      save(); count();
+    });
+    $("#xsExit").onclick = () => { stop(); save(); location.hash = "xsp"; };
+    $("#xsSubmit").onclick = () => A.confirm("Submit this paper?", `You have answered ${Object.keys(a.given).length} questions. You will see your score and the answer grid next.`, "Submit", finish);
+    $("#xsPdf").onclick = async () => {
+      const btn = $("#xsPdf"); btn.disabled = true; btn.textContent = "Loading…";
+      try {
+        const u = await pdfURL(p.pdf);
+        if (!u) { $("#xsPdfLink").innerHTML = `<span class="muted">PDF not on this device. Add your token in Real CAT → Settings, or import it.</span>`; return; }
+        $("#xsPdfLink").innerHTML = `<a class="link" href="${u}" target="_blank" rel="noopener">Open the paper in a new tab ↗</a>`;
+        if (matchMedia("(min-width: 1100px)").matches) $("#xsViewer").innerHTML = `<iframe src="${u}" title="${esc(p.title)} paper"></iframe>`;
+      } catch (e) { $("#xsPdfLink").innerHTML = `<span class="feedback bad">${esc(e.message)}</span>`; }
+      finally { btn.disabled = false; btn.textContent = "Open paper"; }
+    };
+    if (a.timed) {
+      let last = Date.now();
+      const draw = () => {
+        const left = p.minutes * 60 - a.used, t = $("#xsTimer"); if (!t) return stop();
+        t.textContent = mmss(left); t.classList.toggle("low", left < 300);
+        if (left <= 0) { stop(); A.alert("Time's up. Your answers have been submitted.", finish); }
+      };
+      tick = setInterval(() => { const now = Date.now(); a.used += (now - last) / 1000; last = now; if (Math.round(a.used) % 10 === 0) save(); draw(); }, 1000);
+      draw();
+    }
+  }
+  function finish() {
+    stop();
+    const a = S.active, p = paper(a.id);
+    const sc = score(p, a.given);
+    const rec = { id: a.id, at: Date.now(), given: a.given, used: Math.round(a.used), timed: a.timed, main: sc.main, gk: sc.gk };
+    S.attempts.push(rec); S.active = null; save();
+    location.hash = "xsp/report/" + rec.at;
+  }
+
+  // ---------- report ----------
+  async function renderReport(at) {
+    const r = S.attempts.find(x => String(x.at) === String(at)); const p = r && paper(r.id);
+    if (!p) return renderList();
+    const sc = score(p, r.given);
+    const secRows = sc.secs.map(s => `<tr><td>${esc(s.name)}</td><td>${s.n}</td><td>${s.c + s.w}</td><td>${s.c}</td><td>${s.w}</td><td>${s.sk}</td><td><b>${r2(s.raw)}</b></td><td>${s.c + s.w ? Math.round(100 * s.c / (s.c + s.w)) + "%" : "–"}</td></tr>`).join("");
+    const grid = p.sections.map(s => {
+      const cells = []; for (let q = s.from; q <= s.to; q++) {
+        const k = p.ans[q]; if (!k) continue; const g = r.given[q];
+        const cls = !g ? "sk" : g === k ? "ok" : "bad";
+        cells.push(`<span class="xs-cell ${cls}" title="Q${q}: yours ${g || "–"}, answer ${k}">${q}<small>${g && g !== k ? g + "→" : ""}${k}</small></span>`);
+      }
+      return `<h3>${esc(s.name)}</h3><div class="xs-grid">${cells.join("")}</div>`;
+    }).join("");
+    const xat = p.exam === "XAT";
+    view().innerHTML = `
+      <h1>${esc(p.title)} · report</h1>
+      <div class="kpis">
+        <div class="kpi"><div class="v">${sc.main}</div><div class="l">${xat ? "Part 1 score (of 75)" : "Score (of 60)"}</div></div>
+        ${xat ? `<div class="kpi"><div class="v">${sc.gk}</div><div class="l">GK (not in percentile)</div></div>` : ""}
+        ${xat ? `<div class="kpi ${sc.skipPen ? "bad" : ""}"><div class="v">−${sc.skipPen}</div><div class="l">Skip penalty (after 8)</div></div>` : ""}
+        <div class="kpi"><div class="v">${mmss(r.used)}</div><div class="l">${r.timed ? "Time used" : "Untimed"}</div></div>
+      </div>
+      <div class="card"><div class="tbl-wrap"><table class="tbl"><thead><tr><th>Section</th><th>Qs</th><th>Attempted</th><th>Right</th><th>Wrong</th><th>Skipped</th><th>Score</th><th>Accuracy</th></tr></thead><tbody>${secRows}</tbody></table></div>
+        <p class="small muted">${xat ? "XAT percentiles come from the Part 1 total and the sectional scores. As a rough guide from recent years, about 26–30 in Part 1 has been near the 90th percentile and about 36–40 near the 99th; it varies by year, and XLRI also applies sectional cut-offs." : "SNAP is normalised across the three tests. As a rough guide from recent years, about 30–34 of 60 has been near the 90th percentile and about 40–44 near the 99th; it varies by test."}</p></div>
+      <div class="card"><div class="row between"><h2>Every question</h2><span class="small"><span class="xs-cell ok">✓</span> right <span class="xs-cell bad">✗</span> wrong (yours→answer) <span class="xs-cell sk">–</span> skipped</span></div>${grid}
+        <div class="row gap wrap" style="margin-top:1rem">${p.keyPdf ? `<button class="btn" id="xsKey">Open answer key${p.exam === "SNAP" ? " with explanations" : ""}</button>` : `<button class="btn" id="xsKey">Open paper (answers inside)</button>`}<a class="btn ghost" href="#xsp">Back to papers</a></div>
+        <div class="small" id="xsKeyLink"></div></div>`;
+    $("#xsKey").onclick = async () => {
+      try { const u = await pdfURL(p.keyPdf || p.pdf); $("#xsKeyLink").innerHTML = u ? `<a class="link" href="${u}" target="_blank" rel="noopener">Open ↗</a>` : `<span class="muted">Not on this device.</span>`; }
+      catch (e) { $("#xsKeyLink").innerHTML = `<span class="feedback bad">${esc(e.message)}</span>`; }
+    };
+  }
+
+  window.XSP = { route, leave };
+})();
