@@ -135,6 +135,7 @@
       ${S.active ? `<div class="card"><div class="row between"><span>You have an attempt in progress: <b>${esc((paper(S.active.id) || {}).title || "")}</b></span><a class="btn primary" href="#xsp/attempt">Resume</a></div></div>` : ""}
       <div class="mode-tabs"><button class="mode-tab ${tab === "XAT" ? "active" : ""}" data-tab="XAT">XAT 2020–2026</button><button class="mode-tab ${tab === "SNAP" ? "active" : ""}" data-tab="SNAP">SNAP 2020–2025</button></div>
       <div class="card">${intro}
+        <p class="small"><b>Revision notes:</b> <a class="link" href="xat-snap.html">XAT &amp; SNAP revision page</a> (every section, solved XAT-style questions, and a separate SNAP section).</p>
         <p class="small"><b>How it works:</b> open the paper PDF (on iPad it opens in a new tab), then mark your answers on the sheet here. When you submit, it scores with the real marking scheme and shows every wrong and skipped question with the right answer.</p></div>
       ${cards}
       ${hist ? `<div class="card"><h3>Recent attempts</h3><ul class="small">${hist}</ul></div>` : ""}`;
