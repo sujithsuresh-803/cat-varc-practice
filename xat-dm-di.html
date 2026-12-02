@@ -1,0 +1,510 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>XAT DM and DI Revision</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+/* Layout: sticky section bar on top, sidebar contents on wide screens, one reading column (~70ch). */
+:root{
+  --bg:#f7f8fb; --paper:#ffffff; --ink:#18202e; --muted:#5b6578; --line:#e1e5ee;
+  --qa:#2453c7; --qa-soft:#e8eefc; --va:#13795b; --va-soft:#e3f4ec; --di:#a35a00; --di-soft:#fbf0e0;
+  --ans:#7a1fa2; --warn:#b42318; --warn-soft:#fdecea; --code:#f1f3f8;
+  --f-body:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-head:"Space Grotesk","Inter",system-ui,sans-serif;
+  --f-mono:"JetBrains Mono",ui-monospace,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#10141c; --paper:#171c26; --ink:#e6e9f0; --muted:#9aa3b5; --line:#2a3242;
+  --qa:#86a6ff; --qa-soft:#1c2744; --va:#5fd3a6; --va-soft:#14302a; --di:#f0b25e; --di-soft:#33260f;
+  --ans:#d49cf0; --warn:#ff8a80; --warn-soft:#3a1d1b; --code:#202737; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#10141c; --paper:#171c26; --ink:#e6e9f0; --muted:#9aa3b5; --line:#2a3242;
+  --qa:#86a6ff; --qa-soft:#1c2744; --va:#5fd3a6; --va-soft:#14302a; --di:#f0b25e; --di-soft:#33260f;
+  --ans:#d49cf0; --warn:#ff8a80; --warn-soft:#3a1d1b; --code:#202737; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.6}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--paper)}
+.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--paper);border-bottom:1px solid var(--line);
+  padding-block:.55rem;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));
+  display:flex;flex-wrap:wrap;gap:.5rem;align-items:center}
+.bar b{font-family:var(--f-head);margin-right:.4rem}
+.bar a{text-decoration:none;font-weight:600;font-size:.9rem;padding:.25rem .65rem;border-radius:999px}
+.bar a.qa{color:var(--qa);background:var(--qa-soft)} .bar a.va{color:var(--va);background:var(--va-soft)} .bar a.di{color:var(--di);background:var(--di-soft)}
+.bar a.ck{color:var(--warn);background:var(--warn-soft)}
+.bar button{margin-left:auto;font:600 .85rem var(--f-body);border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:8px;padding:.35rem .7rem;cursor:pointer}
+.bar button[aria-pressed="true"]{background:var(--ans);color:var(--paper);border-color:var(--ans)}
+.wrap{display:grid;grid-template-columns:250px minmax(0,1fr);gap:2rem;max-width:1180px;margin:0 auto;
+  padding-block:1.5rem 4rem;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+nav.toc{position:sticky;top:4rem;align-self:start;max-height:calc(100vh - 5rem);overflow:auto;font-size:.85rem;padding-right:.5rem}
+nav.toc p{font:600 .72rem var(--f-body);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:1rem 0 .3rem}
+nav.toc a{display:block;color:var(--ink);text-decoration:none;padding:.12rem 0;opacity:.85}
+nav.toc a:hover{opacity:1;text-decoration:underline}
+nav.toc a.done{color:var(--muted);text-decoration:line-through}
+main{min-width:0;max-width:76ch}
+@media (max-width:900px){.wrap{grid-template-columns:minmax(0,1fr)} nav.toc{display:none}}
+h1,h2,h3,h4{font-family:var(--f-head);line-height:1.2;text-wrap:balance}
+h1{font-size:2.1rem;margin:.2rem 0 .4rem}
+h2{font-size:1.65rem;margin:3rem 0 .6rem;padding-top:.6rem;border-top:3px solid currentColor}
+h2.qa{color:var(--qa)} h2.va{color:var(--va)} h2.di{color:var(--di)} h2.ck{color:var(--warn)}
+h3{font-size:1.25rem;margin:2.2rem 0 .3rem;display:flex;gap:.6rem;align-items:baseline;flex-wrap:wrap}
+h4{font-size:1rem;margin:1.4rem 0 .4rem}
+.meta{display:flex;flex-wrap:wrap;gap:.4rem;margin:.2rem 0 .8rem}
+.pill{font:600 .72rem var(--f-body);letter-spacing:.04em;padding:.12rem .5rem;border-radius:999px;border:1px solid var(--line);color:var(--muted);background:var(--paper)}
+.pill.t1{color:var(--paper);background:var(--qa);border-color:var(--qa)}
+.pill.wk{color:var(--warn);background:var(--warn-soft);border-color:transparent}
+.pill.t2{color:var(--qa);background:var(--qa-soft);border-color:transparent}
+.done-box{margin-left:auto;font:500 .8rem var(--f-body);color:var(--muted);display:flex;gap:.3rem;align-items:center;cursor:pointer}
+.lead{color:var(--muted);font-size:1.05rem}
+.box{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:.8rem 1rem;margin:.8rem 0}
+.box.f{border-left:4px solid var(--qa)}
+.box.v{border-left:4px solid var(--va)}
+.box.d{border-left:4px solid var(--di)}
+.box.w{border-left:4px solid var(--warn);background:var(--warn-soft)}
+.box h4{margin:.1rem 0 .4rem}
+.box ul,.box ol{margin:.2rem 0;padding-left:1.2rem}
+.box li{margin:.15rem 0}
+code,.m{font-family:var(--f-mono);font-size:.9em;background:var(--code);padding:.05rem .3rem;border-radius:4px}
+.ex{border-top:1px dashed var(--line);padding:.7rem 0 .4rem}
+.ex .q{margin:0 0 .35rem}
+.ex .q .src{font:600 .7rem var(--f-body);letter-spacing:.05em;color:var(--muted);border:1px solid var(--line);border-radius:4px;padding:.05rem .35rem;margin-right:.4rem;white-space:nowrap}
+.ex .ty{font-weight:600}
+.a{background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:.5rem .8rem;font-size:.95rem;transition:filter .15s}
+.a .k{color:var(--ans);font-weight:700}
+body.st .a:not(.show){filter:blur(6px);cursor:pointer;user-select:none}
+.tbl{overflow-x:auto;margin:.6rem 0}
+table{border-collapse:collapse;font-size:.9rem;font-variant-numeric:tabular-nums;min-width:100%}
+th,td{border:1px solid var(--line);padding:.3rem .55rem;text-align:left;vertical-align:top}
+th{background:var(--code);font-weight:600}
+.sent{margin:.2rem 0;padding-left:1.7rem;text-indent:-1.7rem}
+.sent b{display:inline-block;width:1.7rem;text-indent:0;color:var(--muted)}
+.opt{margin:.15rem 0}
+a{color:var(--qa)}
+:focus-visible{outline:2px solid var(--ans);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){.a{transition:none}}
+
+.src{font:600 .7rem var(--f-body);letter-spacing:.05em;color:var(--muted);border:1px solid var(--line);border-radius:4px;padding:.05rem .35rem;margin-right:.4rem;white-space:nowrap}
+.case.q{border-left-color:var(--qa)} .pill.hot{color:var(--warn);background:var(--warn-soft);border-color:transparent}
+h2.sn{color:var(--s)} div.opt{margin:.15rem 0 .15rem .2rem}
+
+:root{--x:#a35a00;--x-soft:#fbf0e0;--s:#b4236b;--s-soft:#fce8f1}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--x:#f0b25e;--x-soft:#33260f;--s:#f28dbd;--s-soft:#3a1828}}
+:root[data-theme="dark"]{--x:#f0b25e;--x-soft:#33260f;--s:#f28dbd;--s-soft:#3a1828}
+body{margin:0}
+.box.x{border-left:4px solid var(--x)} .box.s{border-left:4px solid var(--s)}
+.box.x>h4{color:var(--x)} .box.s>h4{color:var(--s)}
+.pill.xt{color:var(--x);background:var(--x-soft);border-color:transparent}
+.pill.st{color:var(--s);background:var(--s-soft);border-color:transparent}
+.bar a.cur{outline:2px solid currentColor}
+.bar a.x{color:var(--x);background:var(--x-soft)} .bar a.s{color:var(--s);background:var(--s-soft)}
+.case{background:var(--paper);border:1px solid var(--line);border-left:4px solid var(--x);border-radius:10px;padding:.7rem 1rem;margin:.8rem 0}
+.case p{margin:.35rem 0}
+.poem{font-family:Georgia,"Times New Roman",serif;white-space:pre-line;font-size:1.02rem;line-height:1.55;margin:.4rem 0 .4rem 1rem}
+td.n,th.n{text-align:right}
+@media print{.bar,nav.toc,.done-box{display:none} .wrap{display:block} body.st .a{filter:none}}
+</style>
+</head>
+<body>
+
+
+<div class="bar">
+  <b>XAT + SNAP</b>
+  <a class="qa" href="xat-quant.html">Quant</a><a class="di cur" href="xat-dm-di.html">DM &amp; DI</a><a class="va" href="xat-verbal.html">Verbal</a>
+  <a class="x" href="xat-snap.html">Exam plan</a>
+  <button id="stBtn" type="button" aria-pressed="false" title="Blur every solution until you tap it">Self-test: off</button>
+</div>
+
+<div class="wrap">
+<nav class="toc" id="toc" aria-label="Contents"></nav>
+<main>
+<h1>XAT Decision Making &amp; DI <span style="font-size:1rem;color:var(--muted)">with SNAP reasoning</span></h1>
+<p class="lead">The reasoning side of both exams in one document. Part 1 is XAT Decision Making (21 questions). Part 2 is the DI and reasoning sets that sit inside XAT's Quant section, built on the set types from your CAT DILR page. Part 3 is the reasoning topics only SNAP tests. Each topic is tagged with how much XAT and SNAP use it.</p>
+<div class="box"><div class="tbl"><table>
+<tr><th></th><th>XAT</th><th>SNAP</th></tr>
+<tr><td>Decision Making</td><td>21 questions, 7 cases × 3</td><td>Not tested</td></tr>
+<tr><td>DI and reasoning sets</td><td>About 9–13 of the 28 Quant questions, in sets of 3</td><td>2–5 DI questions inside Quant; puzzles inside reasoning</td></tr>
+<tr><td>Reasoning topics (series, coding, blood relations…)</td><td>Not tested</td><td>Most of the 25 reasoning questions</td></tr>
+</table></div>
+<p style="margin:.3rem 0 0">Weight tags are my estimate from reading XAT 2023–26 and scanning SNAP 2020–25: HIGH = most years, often 2+ questions; MEDIUM = most years, about one; LOW = some years; NONE = not in that exam.</p></div>
+<h2 class="di" id="dm">Decision Making</h2>
+<p class="lead">21 questions: seven short cases, three questions each, in both 2025 and 2026. The cases are people and ethics dilemmas at work or in college. Below are the rulebook and one case for each theme XAT keeps using. These original cases are written in the XAT style.</p>
+<h3 id="dm-rules">The DM rulebook <span class="pill wk">READ FIRST</span><span class="pill xt">XAT: 21 Qs</span><span class="pill st">SNAP: NONE</span></h3>
+
+<div class="box d">
+<h4>What the right answer usually does</h4>
+<ol>
+<li><b>Solves the problem the question asks about,</b> not a bigger or different one. If the question is about the first step, pick a first step.</li>
+<li><b>Stays within the person's role and authority.</b> A team lead does not change company policy; a student secretary does not fire the contractor.</li>
+<li><b>Balances the stakeholders.</b> An option that helps the organisation by sacrificing employees, customers or society completely is almost never the answer.</li>
+<li><b>Is ethical and legal, always.</b> No lying, hiding, secret recording, bribes, breaking policy quietly or using private information, however good the result.</li>
+<li><b>Gets facts and talks before it punishes.</b> Investigate → talk → warn → escalate. Escalate only after the direct route fails.</li>
+<li><b>Fixes the cause, not just the symptom,</b> but still deals with the urgent issue now. "Set up a committee" alone is wrong if a client is waiting tonight.</li>
+<li><b>Is fair and consistent.</b> The same rule for everyone; no one-off favours that create a precedent.</li>
+<li><b>Is transparent.</b> Explaining the decision to the people affected beats hiding it.</li>
+</ol>
+</div>
+<div class="box w">
+<h4>Options to rule out first</h4>
+<ul>
+<li><b>Extremes:</b> resign, fire, quit the project, go to the media, take legal action straight away, blanket bans.</li>
+<li><b>Doing nothing</b> or "wait and watch", when the case clearly needs action.</li>
+<li><b>Passing the buck:</b> "let HR decide", "ask the students to sort it out", with no action of your own.</li>
+<li><b>Options that need facts not in the case.</b> If you have to imagine something to make it work, drop it.</li>
+<li><b>Options that solve one stakeholder's problem and create a bigger one</b> (customer happy, but policy broken in secret).</li>
+<li><b>Revenge or point-scoring:</b> publicly blaming someone, complaining over a person's head as the first step.</li>
+</ul>
+</div>
+<div class="box">
+<h4>Question types and what each is really asking</h4>
+<div class="tbl"><table>
+<tr><th>Wording</th><th>What to look for</th></tr>
+<tr><td>"BEST / MOST appropriate course of action"</td><td>The rulebook option: within authority, ethical, balanced, solves the actual problem.</td></tr>
+<tr><td>"LEAST appropriate"</td><td>The unethical or extreme option. Read the question twice; this flips the logic.</td></tr>
+<tr><td>"What should X say / BEST response"</td><td>Honest, calm, specific, and keeps the relationship. No threats, no flattery, no promises X can't keep.</td></tr>
+<tr><td>"BEST argument / justification for X's decision"</td><td>Uses facts from the case and appeals to the listener's own interest or the organisation's stated goal.</td></tr>
+<tr><td>"Which of the following, if true, would help X most"</td><td>A fact that removes the biggest obstacle in the case.</td></tr>
+<tr><td>Sequence ("which order of actions")</td><td>Facts first, then dialogue, then a formal step, then escalation.</td></tr>
+</table></div>
+</div>
+<div class="box">
+<h4>A 40-second method for each question</h4>
+<ol>
+<li>Read the question first, then the case. Note who is deciding and what their role is.</li>
+<li>Name the conflict in four words (for example "client deadline vs policy").</li>
+<li>Rule out the extremes and the unethical options; usually two go immediately.</li>
+<li>From the rest, pick the one that handles the conflict in the question asked, not the whole case.</li>
+<li>If two remain, choose the one that the person can actually do now, within their authority.</li>
+</ol>
+</div>
+
+<div class="box s"><h4>In SNAP</h4><p>SNAP has no Decision Making section. The nearest thing is the occasional <b>statement and course of action</b> question in reasoning, and the same rule applies: pick the action that is practical, within the authority of whoever acts, and fixes the stated problem (see the SNAP reasoning topics at the end).</p></div><h3 id="dm-c1">2. Campus and student life <span class="pill xt">XAT: ~3 Qs a case</span><span class="pill st">SNAP: NONE</span></h3>
+
+<div class="case">
+<p><span class="src">XAT-STYLE</span>Ritika is the elected mess secretary of a business school hostel. Over the last two months students have complained about the food: smaller portions, the same vegetables every day, and late breakfasts. Some students are calling for a boycott from Monday. When Ritika meets the contractor, Mr. Bhalla, he says the mess fee has not been revised in four years, while his costs for vegetables, gas and wages have gone up by about 30%. He has run the mess well for six years and the students liked him until recently. The warden has told Ritika she can bring any proposal to him.</p>
+</div>
+<div class="ex"><p class="q"><span class="ty">Q1.</span> What is the BEST first step for Ritika?</p>
+<div class="opt">A. Support the boycott from Monday so that Mr. Bhalla feels the pressure to improve.</div>
+<div class="opt">B. Ask the warden to end Mr. Bhalla's contract and invite fresh bids.</div>
+<div class="opt">C. Collect the complaints and Mr. Bhalla's cost figures, then meet him and the warden together with a proposal for a fee revision tied to clear quality standards.</div>
+<div class="opt">D. Tell the students that the food cannot improve without a higher fee, so they should accept the current quality.</div>
+<div class="opt">E. Allow Mr. Bhalla to shorten the menu to two dishes a meal until the fee issue is sorted out.</div>
+<div class="a">A and B are extreme and ignore a reasonable cause (costs up 30%, six good years). D sides with the contractor and ignores the students. E makes quality worse. C gathers facts, brings in the person with authority (the warden), and links any fee rise to quality, so both sides gain. <span class="k">C</span></div></div>
+<div class="ex"><p class="q"><span class="ty">Q2.</span> The warden agrees to a 15% fee rise. Students on need-based scholarships say they cannot afford it. What should Ritika propose?</p>
+<div class="opt">A. Apply the rise to everyone; scholarship students will have to find a way.</div>
+<div class="opt">B. Drop the fee rise altogether.</div>
+<div class="opt">C. Let scholarship students leave the mess and arrange their own food.</div>
+<div class="opt">D. Apply the rise to everyone, and ask the institute's student welfare fund to cover the increase for need-based scholarship students, reviewed each semester.</div>
+<div class="opt">E. Make the rise voluntary for every student.</div>
+<div class="a">B brings back the original problem. A and C hurt the students least able to pay; C also excludes them. E breaks the economics, since few will pay voluntarily. D keeps the fix and protects the vulnerable group through a proper channel. <span class="k">D</span></div></div>
+<div class="ex"><p class="q"><span class="ty">Q3.</span> Two months later the quality drops again. Mr. Bhalla says the institute has been paying him six weeks late. Ritika checks with the accounts office and finds this is true. What is the BEST course of action?</p>
+<div class="opt">A. Blacklist Mr. Bhalla, since he promised better quality.</div>
+<div class="opt">B. Post the drop in quality on the student group so that the administration takes notice.</div>
+<div class="opt">C. Take no action, since the contractor's reason is genuine.</div>
+<div class="opt">D. Deduct 20% from his next payment as a penalty.</div>
+<div class="opt">E. Ask the accounts office to fix the payment schedule, and agree a written quality checklist with Mr. Bhalla that the mess committee reviews every month.</div>
+<div class="a">The cause is on the institute's side. A and D punish him for it; B is public point-scoring; C leaves the students with bad food. E fixes the cause and adds monitoring. <span class="k">E</span></div></div>
+
+<div class="box x"><h4>In XAT</h4><p>2026 had a student trying to join a competition group and a student who secretly recorded a committee interview. Expect one campus case: student committees, placements, clubs, hostel issues.</p></div><h3 id="dm-c2">3. Policy vs results <span class="pill xt">XAT: ~3 Qs a case</span><span class="pill st">SNAP: NONE</span></h3>
+
+<div class="case">
+<p><span class="src">XAT-STYLE</span>Arjun became regional sales manager at a paint company three months ago. With two days left in the quarter, his region is at 88% of its target. A large dealer, Sethi Traders, offers an order that would take the region to 104%, but only with a 6% discount. Company policy lets a regional manager give up to 4%; anything more needs the national sales head's approval. The national head is on a flight to Singapore and will land in 10 hours. Mr. Sethi wants an answer by tonight and says a competitor has offered him 6%.</p>
+</div>
+<div class="ex"><p class="q"><span class="ty">Q1.</span> What should Arjun do?</p>
+<div class="opt">A. Give 6% and record it as 4% plus "promotional support", so that it fits the policy.</div>
+<div class="opt">B. Offer 4% plus things he is allowed to give, such as faster delivery and the standard credit period; email the national head and call his deputy; promise the extra 2% only if it is approved.</div>
+<div class="opt">C. Refuse anything above 4% and let the order go if Mr. Sethi says no.</div>
+<div class="opt">D. Give 6% now and tell the national head after the quarter closes.</div>
+<div class="opt">E. Ask Mr. Sethi to split the order into two invoices so that each qualifies for a bulk-order rebate.</div>
+<div class="a">A and E disguise a policy breach. D breaks policy and hopes for forgiveness. C is within policy but gives up without trying the approval route that exists. B uses his full authority, adds value in other ways, and asks the people who can approve. <span class="k">B</span></div></div>
+<div class="ex"><p class="q"><span class="ty">Q2.</span> The deal goes through with approval. Later the national head tells Arjun, "Next time just approve it yourself. Results matter." What is Arjun's BEST response?</p>
+<div class="opt">A. Agree, and give higher discounts himself from now on.</div>
+<div class="opt">B. Refuse, saying he will always follow the written policy.</div>
+<div class="opt">C. Thank him and ask for the higher discount limit in writing, with the conditions under which he may use it.</div>
+<div class="opt">D. Report the conversation to HR as pressure to break policy.</div>
+<div class="opt">E. Tell his sales team that discounts above 4% are now allowed.</div>
+<div class="a">A verbal instruction to break a written policy leaves Arjun exposed if anyone audits it. C turns it into a proper delegation of authority. B ignores a senior's legitimate request; D overreacts; A and E act on something that isn't written down. <span class="k">C</span></div></div>
+
+<div class="box x"><h4>In XAT</h4><p>Sales targets, discounts, vendor contracts (2025: an event agency accused of malpractice; 2026: a writer's contract terms). The answer respects the written policy and uses the approval route.</p></div><h3 id="dm-c3">4. Integrity and honesty <span class="pill xt">XAT: ~3 Qs a case</span><span class="pill st">SNAP: NONE</span></h3>
+
+<div class="case">
+<p><span class="src">XAT-STYLE</span>Meera and Kabir joined a consulting firm together and are close friends. While reviewing a client report that goes out next Friday, Meera notices that two charts in Kabir's section are copied from another team's internal study, with no credit to that team. Kabir is under pressure because his last two reviews were average. Their manager, Ms. Rao, signs off on all client reports.</p>
+</div>
+<div class="ex"><p class="q"><span class="ty">Q1.</span> What should Meera do first?</p>
+<div class="opt">A. Report Kabir to Ms. Rao immediately.</div>
+<div class="opt">B. Speak to Kabir privately, explain the problem, and ask him to credit the other team or replace the charts before the report goes out.</div>
+<div class="opt">C. Say nothing, since the charts are internal and the client will not know.</div>
+<div class="opt">D. Remove the charts herself without telling Kabir.</div>
+<div class="opt">E. Tell the other team that Kabir copied their work.</div>
+<div class="a">There is time before Friday, and the fix is simple. Talking to Kabir first gives him the chance to correct it and keeps the relationship; A is the next step if he refuses. C ignores an integrity issue; D and E act behind his back. <span class="k">B</span></div></div>
+<div class="ex"><p class="q"><span class="ty">Q2.</span> Kabir credits the other team. Later Ms. Rao asks Meera whether she saw any problems with the report. Meera's BEST reply?</p>
+<div class="opt">A. "No, the report was fine."</div>
+<div class="opt">B. "You should ask Kabir about his section."</div>
+<div class="opt">C. "Kabir's charts were copied. I think you should check his earlier work too."</div>
+<div class="opt">D. "There was a missing credit for another team's charts. Kabir corrected it before submission."</div>
+<div class="opt">E. "I would rather not comment on a colleague's work."</div>
+<div class="a">A is a lie; B and E dodge a direct question from her manager; C goes further than the facts and harms Kabir. D is honest, accurate, and says the problem was fixed. <span class="k">D</span></div></div>
+
+<div class="box x"><h4>In XAT</h4><p>Plagiarism, false claims, secret recordings, conflicts of interest. Honesty is never the wrong answer, but the best option is honest <i>and</i> fair to the person involved.</p></div><h3 id="dm-c4">5. Fairness and people management <span class="pill xt">XAT: ~3 Qs a case</span><span class="pill st">SNAP: NONE</span></h3>
+
+<div class="case">
+<p><span class="src">XAT-STYLE</span>Nisha founded an ed-tech start-up that has 60 employees. Its next funding round has been delayed by at least four months, and the company has cash for five months at the current spending. Her co-founder suggests laying off 15 people from the sales team immediately. Nisha believes the sales team will be needed as soon as the money arrives, and that a sudden layoff would hurt the morale of everyone who stays.</p>
+</div>
+<div class="ex"><p class="q"><span class="ty">Q1.</span> What is the BEST plan for Nisha?</p>
+<div class="opt">A. Lay off 15 sales staff today, as her co-founder suggests.</div>
+<div class="opt">B. Keep everything as it is and hope the round closes early.</div>
+<div class="opt">C. Freeze hiring and non-essential spending, and introduce temporary pay cuts that are larger for higher salaries and largest for the founders, explaining the cash position openly to all employees.</div>
+<div class="opt">D. Cut every employee's salary by 40% from next month.</div>
+<div class="opt">E. Ask employees to work without pay until the round closes, with a promise of bonuses later.</div>
+<div class="a">B ignores a five-month runway. A loses the people she will need. D is flat and harsh, and hits the lowest-paid hardest; E is unfair and unreliable. C stretches the runway, shares the pain fairly (founders most), and is transparent. <span class="k">C</span></div></div>
+<div class="ex"><p class="q"><span class="ty">Q2.</span> Two senior engineers say they will leave if their pay is cut. What should Nisha do?</p>
+<div class="opt">A. Exempt them from the cut quietly.</div>
+<div class="opt">B. Let them leave; nobody is irreplaceable.</div>
+<div class="opt">C. Offer everyone, including them, the option of taking the cut as deferred pay or extra stock options on written terms.</div>
+<div class="opt">D. Double their pay to make sure they stay.</div>
+<div class="opt">E. Ask the rest of the team to take a bigger cut to fund their exemption.</div>
+<div class="a">A and E create unfairness that will come out. B and D are extremes. C gives the engineers a reason to stay and offers the same choice to everyone, so the rule stays fair. <span class="k">C</span></div></div>
+<div class="ex"><p class="q"><span class="ty">Q3.</span> The round closes three months later. What should Nisha do first?</p>
+<div class="opt">A. Restore salaries and pay back the deferred amounts as promised, before spending on anything new.</div>
+<div class="opt">B. Use the money to hire a new sales team, since growth is the priority.</div>
+<div class="opt">C. Keep the pay cuts for another year to be safe.</div>
+<div class="opt">D. Give a large bonus only to the founders for closing the round.</div>
+<div class="opt">E. Restore pay for the senior staff only.</div>
+<div class="a">Keeping promises made during the crisis is what makes people trust the next one. <span class="k">A</span></div></div>
+
+<div class="box x"><h4>In XAT</h4><p>Unequal pay among instructors and an urgent leave request (2026), assigning clients between senior and junior trainers (2025). Same rule for everyone, applied openly.</p></div><h3 id="dm-c5">6. Society, CSR and the public <span class="pill xt">XAT: ~3 Qs a case</span><span class="pill st">SNAP: NONE</span></h3>
+
+<div class="case">
+<p><span class="src">XAT-STYLE</span>Farhan heads the CSR programme of a cement company. The company will fund one water filtration plant in Kherwadi village. Water tests show the worst contamination is in the eastern hamlet, where about 400 mostly poor families live. The sarpanch wants the plant near the main market, next to his relatives' houses, where the water is less contaminated. Without the panchayat's no-objection certificate, the plant cannot be built.</p>
+</div>
+<div class="ex"><p class="q"><span class="ty">Q1.</span> What should Farhan do?</p>
+<div class="opt">A. Build the plant where the sarpanch wants; getting the plant built at all matters more.</div>
+<div class="opt">B. Cancel the project in Kherwadi and choose another village.</div>
+<div class="opt">C. Present the water test results and the number of families served at a gram sabha meeting, propose the eastern hamlet, and offer a tap point near the market fed from the same plant.</div>
+<div class="opt">D. Offer the sarpanch a personal contract for the plant's maintenance in return for the certificate.</div>
+<div class="opt">E. Build the plant in the eastern hamlet and apply for the certificate afterwards.</div>
+<div class="a">A ignores the families who need it most; B abandons them; D is a bribe; E is illegal. C uses objective data in a public forum (which makes it hard for one person to block) and gives the market area something too. <span class="k">C</span></div></div>
+<div class="ex"><p class="q"><span class="ty">Q2.</span> Which argument would BEST persuade the sarpanch?</p>
+<div class="opt">A. "The company will withdraw from the village if you don't agree."</div>
+<div class="opt">B. "The eastern hamlet's water is the worst, so the plant will serve the most families, and the village's health record, which you will be credited with, will improve the most."</div>
+<div class="opt">C. "Your relatives already have better water than others."</div>
+<div class="opt">D. "The district collector will force you to agree."</div>
+<div class="opt">E. "Other villages have agreed to our plans without objections."</div>
+<div class="a">The best justification uses the case's facts and appeals to the listener's own interest. A and D are threats; C is an accusation; E is irrelevant. <span class="k">B</span></div></div>
+
+<div class="box x"><h4>In XAT</h4><p>A journalist deciding whether to publish a story about a mining company (2025), hospitals preparing for an emergency (2025). Weigh the public interest with the facts.</p></div><h3 id="dm-c6">7. Number-based DM <span class="pill xt">XAT: ~3 Qs a case</span><span class="pill st">SNAP: NONE</span></h3>
+
+<p>Older XAT papers had DM sets like this one, and the 2024–26 Quant sections had similar reasoning sets. The method is the same each time: write down the cost of each option per unit, then fill the cheapest first.</p>
+<div class="case q">
+<p><span class="src">XAT-STYLE</span>Rhea's bakery must deliver 300 cakes in 3 days. Her own kitchen can make 80 cakes a day at a cost of ₹150 per cake. She can rent a second oven for ₹2,000 a day; it adds 40 cakes a day, also at ₹150 per cake. A partner bakery will supply any number of cakes at ₹210 each, delivered. Each cake sells for ₹300.</p>
+</div>
+<div class="ex"><p class="q"><span class="ty">Q1.</span> What is the minimum total cost of the 300 cakes?</p>
+<div class="opt">A. ₹48,000 &nbsp; B. ₹48,200 &nbsp; C. ₹48,600 &nbsp; D. ₹49,000 &nbsp; E. ₹50,000</div>
+<div class="a">Own kitchen: 240 cakes × ₹150 = ₹36,000. That leaves 60 cakes. Extra cost over ₹150 per cake: partner costs ₹60 more per cake; a fully used oven-day costs ₹2,000/40 = ₹50 more per cake. So rent one oven-day for 40 cakes (₹2,000 + ₹6,000) and buy 20 from the partner (₹4,200). Total = 36,000 + 8,000 + 4,200 = <span class="k">₹48,200 (B)</span>. A second oven-day would only be half used: 20 cakes for ₹2,000, which is ₹100 extra each.</div></div>
+<div class="ex"><p class="q"><span class="ty">Q2.</span> If the oven rent were ₹2,600 a day, what would be the minimum cost?</p>
+<div class="opt">A. ₹48,200 &nbsp; B. ₹48,400 &nbsp; C. ₹48,600 &nbsp; D. ₹48,800 &nbsp; E. ₹49,200</div>
+<div class="a">Now an oven-day costs ₹65 extra per cake, more than the partner's ₹60. Buy all 60 from the partner: 36,000 + 60 × 210 = <span class="k">₹48,600 (C)</span>.</div></div>
+<div class="ex"><p class="q"><span class="ty">Q3.</span> At what daily oven rent would Rhea be indifferent between renting one oven-day for 40 cakes and buying those 40 cakes from the partner?</p>
+<div class="opt">A. ₹2,000 &nbsp; B. ₹2,200 &nbsp; C. ₹2,400 &nbsp; D. ₹2,600 &nbsp; E. ₹3,000</div>
+<div class="a">Partner premium for 40 cakes = 40 × ₹60 = ₹2,400, so she is indifferent at a rent of <span class="k">₹2,400 (C)</span>.</div></div>
+
+<div class="box x"><h4>In XAT</h4><p>In 2024–26 these moved into the Quant section as reasoning sets, but the method is the same: cost per unit, cheapest first.</p></div><h3 id="dm-c7">8. Career and personal choices <span class="pill xt">XAT: ~3 Qs a case</span><span class="pill st">SNAP: NONE</span></h3>
+
+<div class="case"><p><span class="src">XAT-STYLE</span>Tanvi has two offers: a stable job at a bank in her home town, and admission to a well-known two-year MBA programme 1,500 km away, starting in two months, which she would fund with a ₹20 lakh education loan. Her father had surgery last month; her parents would prefer her to stay. Tanvi has wanted this MBA for three years.</p></div>
+<div class="ex"><p class="q"><span class="src">XAT-STYLE</span>What should Tanvi do first?</p><p class="opt">A. Decline the MBA, since family comes first. <br>B. Accept the MBA without discussing it, since it is her career. <br>C. Talk to her parents and her father's doctor about his recovery, ask the school whether admission can be deferred, and look at what care can be arranged, then decide. <br>D. Join the bank and apply to MBA programmes again next year without telling her parents. <br>E. Ask her parents to make the decision for her.</p><div class="a">A and B ignore one side completely; D is secretive; E gives away her own decision. C gathers the facts that the decision depends on (recovery, deferral, care) before choosing. <span class="k">C</span></div></div><div class="ex"><p class="q"><span class="src">XAT-STYLE</span>The school does not allow deferral. The doctor says her father will recover fully in about six weeks, and her aunt can stay with her parents during that time. What is the BEST course of action?</p><p class="opt">A. Join the MBA, with her aunt's help at home for the first weeks and a plan to visit at the first term break. <br>B. Decline the MBA, because her father might need her later. <br>C. Join the MBA but stop all contact with her family until she graduates. <br>D. Ask the school for a special exception to start the course late. <br>E. Join the bank to repay the family's medical bills.</p><div class="a">The main obstacle is handled (care is arranged, recovery is expected), and there is a plan to stay involved. B and E ignore the new facts; C is extreme; D was already ruled out. <span class="k">A</span></div></div><div class="box x"><h4>In XAT</h4><p>2025 had a candidate choosing between two admission offers; 2026 had an employee unhappy with his manager who later interviews with a competitor. The right answer balances the person's goal with obligations to others, and never involves deception, such as hiding an offer or misusing a former employer's information.</p></div><h3 id="dm-c8">9. Hiring and HR exceptions <span class="pill xt">XAT: ~3 Qs a case</span><span class="pill st">SNAP: NONE</span></h3>
+
+<div class="case"><p><span class="src">XAT-STYLE</span>Meghna is hiring an analyst. The job description requires three years' experience. Ritu has two years, but she scored highest of all twelve candidates in the case-study round, which tests the skills the role needs most. The HR head, Mr. Iyer, has rejected exceptions before, saying they make the process unfair to candidates who didn't apply because they lacked the experience.</p></div>
+<div class="ex"><p class="q"><span class="src">XAT-STYLE</span>Which argument is MOST likely to persuade Mr. Iyer?</p><p class="opt">A. "She is the best candidate I have seen; rules are meant to be broken." <br>B. "She scored highest in the case round, which tests what the role needs most. I suggest we hire her one level lower, matching her two years, with a review after six months." <br>C. "Other managers have hired people who didn't meet the criteria." <br>D. "If we don't hire her, I may not be able to meet my team's targets." <br>E. "The experience rule is outdated and HR should remove it."</p><div class="a">B uses evidence from the process and answers his fairness concern by matching her level to her experience. A and E attack the rule; C is an unfair comparison; D is about Meghna, not the organisation. <span class="k">B</span></div></div><div class="ex"><p class="q"><span class="src">XAT-STYLE</span>Mr. Iyer still says no. What should Meghna do?</p><p class="opt">A. Hire Ritu as a contractor through an agency so the rule doesn't apply. <br>B. Accept the decision, tell Ritu honestly, and suggest she apply again when she meets the criterion; separately, propose to HR that future job descriptions allow a skills-based exception. <br>C. Escalate to the CEO immediately. <br>D. Change Ritu's experience in the records to three years. <br>E. Stop hiring until the policy changes.</p><div class="a">B accepts a decision within HR's authority, treats the candidate honestly, and fixes the cause through the proper channel. A and D get around the rule; C escalates before trying anything else; E punishes the team. <span class="k">B</span></div></div><div class="box x"><h4>In XAT</h4><p>XAT 2026 had almost this exact situation: a manager wanting to recommend a candidate who did not meet the experience criterion, then trying to get the HR head to reconsider. The best argument always uses facts from the case and addresses the listener's concern.</p></div><h2 class="di" id="di">DI and reasoning sets</h2>
+<p class="lead">XAT has no separate DILR section, but its Quant section had 3–4 sets of 3 questions in 2024–26 (about 9–13 questions), and these sets are where many marks are. The set types below come from your CAT page, with notes on how XAT and SNAP use each one.</p>
+<h3 id="d-plan">How to handle a set in XAT <span class="pill xt">XAT: ~9–13 Qs</span><span class="pill st">SNAP: ~3–5 Qs</span></h3>
+<div class="box d"><ol>
+<li><b>Read all three questions before the set.</b> They tell you which numbers matter, and one table often answers all three.</li>
+<li>There is no TITA in XAT: every question has five options and −0.25 for a wrong answer, so you can test options when the set is hard to build fully.</li>
+<li>"MOST LIKELY", "BEST can be said", "CANNOT be true": the options are close; check each against your grid.</li>
+<li>Give a set 6–7 minutes. If you have no fixed starting point after 3 minutes, move on and come back if time permits.</li>
+<li>No calculator: keep numbers as fractions, and compare by cross-multiplying.</li>
+</ol></div>
+<div class="box s"><h4>In SNAP</h4><p>SNAP has 2–5 DI questions inside its 20-question Quant section, and seating, ranking and Venn puzzles inside its 25-question reasoning section. They are shorter than XAT sets: 1 minute per question.</p></div><h3 id="d-t1">1. Linear and circular arrangement <span class="pill xt">XAT: LOW</span><span class="pill st">SNAP: HIGH</span></h3>
+<div class="box d">
+<p><b>Signal:</b> people in a row, around a table, on floors of a building, in a queue.<br>
+<b>Setup:</b> draw the slots (numbered positions or a circle). Place the person with the most fixed condition first.<br>
+<b>Trick:</b> for a circle, fix one person's seat; everything else is relative. "Opposite" only works with an even number of seats. Write two or three cases side by side when one condition splits; most cases die after one or two more rules.</p></div>
+<div class="box x"><h4>In XAT</h4><p>Rare in recent XAT papers; older DM sections had a few.</p></div>
+<div class="box s"><h4>In SNAP</h4><p>Seating in a row or around a table is a standard SNAP reasoning question, usually 2–3 questions on one arrangement.</p><div class="ex"><p class="q"><span class="src">SNAP-STYLE</span>Five people sit in a row facing north. T is in the middle. P is second to the right of T. Q is immediately to the left of T. R is not at either end. Who is at the left end?</p><p class="opt">A. P &nbsp; B. Q &nbsp; C. R &nbsp; D. S</p><div class="a">Seats 1–5 from the left: T 3, P 5, Q 2; R can't be at seat 1, so R is 4 and S is 1. <span class="k">S (D)</span></div></div></div>
+<h3 id="d-t2">2. Distribution and matching (grid) <span class="pill xt">XAT: MEDIUM</span><span class="pill st">SNAP: MEDIUM</span></h3>
+<div class="box d">
+<p><b>Signal:</b> each person has one item from each of several categories (city, job, colour).<br>
+<b>Setup:</b> a person × attribute table. Use ✓ and ✗ in a person × option grid when there are many negative clues.<br>
+<b>Trick:</b> a row or column with all ✗ except one forces that cell. Re-scan the clues after each new ✓.</p></div>
+<div class="box x"><h4>In XAT</h4><p>XAT 2024 had a set where customers used different discount coupons; the grid was customer × coupon.</p></div>
+<div class="box s"><h4>In SNAP</h4><p>Smaller matching puzzles (who likes which colour, who lives in which city), 2–3 questions.</p></div>
+<h3 id="d-t3">3. Scheduling and calendars <span class="pill xt">XAT: MEDIUM</span><span class="pill st">SNAP: LOW</span></h3>
+<div class="box d">
+<p><b>Signal:</b> meetings, exams, shifts, slots across days or hours.<br>
+<b>Setup:</b> a day × slot grid. Mark blocked slots first.<br>
+<b>Trick:</b> look for an event with the fewest possible slots. "No two consecutive days" and "before/after" rules drastically cut the options.</p></div>
+<div class="box x"><h4>In XAT</h4><p>Older XAT DM sets were mostly scheduling: interviews, deliveries, shifts with constraints.</p></div>
+<div class="box s"><h4>In SNAP</h4><p>Rare.</p></div>
+<h3 id="d-t4">4. Tournaments <span class="pill xt">XAT: LOW</span><span class="pill st">SNAP: LOW</span></h3>
+<div class="box d">
+<p><b>Signal:</b> round-robin (everyone plays everyone) or knockout.<br>
+<b>Formulas:</b> round-robin with n teams: <span class="m">n(n−1)/2</span> matches. Knockout: <span class="m">n−1</span> matches to find a winner. With 3 points for a win and 1 each for a draw, a decisive match adds 3 points and a draw adds 2, so <span class="m">total points = 3 × matches − draws</span>.<br>
+<b>Trick:</b> use the total points to find the number of draws. A results matrix (team × team) shows W/L/D at a glance.</p></div>
+<div class="box x"><h4>In XAT</h4><p>Rare. XAT 2024 had runs scored over by over in a cricket innings, which is a scoring set rather than a tournament.</p></div>
+<div class="box s"><h4>In SNAP</h4><p>Rare.</p></div>
+<h3 id="d-t5">5. Games, scoring and rounds <span class="pill xt">XAT: HIGH</span><span class="pill st">SNAP: LOW</span></h3>
+<div class="box d">
+<p><b>Signal:</b> players earn points across rounds, with rules for passing, elimination or bonuses.<br>
+<b>Setup:</b> player × round table, with a running total column.<br>
+<b>Trick:</b> work backwards from the final scores; the possible combinations of round scores are usually very few.</p></div>
+<div class="box x"><h4>In XAT</h4><p>XAT 2025 had two students' marks across eight tests; 2024 had runs per over. Expect one scoring set.</p><div class="case"><p><span class="src">XAT-STYLE</span>Asha, Bala, Chitra, Dev and Esha each scored a different whole number from 1 to 10 in a quiz. Their total is 32. Asha scored more than each of the others. Bala scored twice as much as Chitra. Dev scored exactly 1 more than Esha.</p></div>
+<div class="ex"><p class="q"><span class="src">XAT-STYLE</span>What did Dev score?</p><p class="opt">A. 4 &nbsp; B. 5 &nbsp; C. 6 &nbsp; D. 7 &nbsp; E. Cannot be determined</p><div class="a">B = 2C &lt; A ≤ 10 so C ≤ 4. A + 3C + 2E = 31. Only C = 4, B = 8, A = 9, E = 5, D = 6 works (C = 3, 2, 1 each clash). <span class="k">6 (C)</span></div></div><div class="ex"><p class="q"><span class="src">XAT-STYLE</span>Who had the second-lowest score?</p><p class="opt">A. Bala &nbsp; B. Chitra &nbsp; C. Dev &nbsp; D. Esha &nbsp; E. Cannot be determined</p><div class="a">Chitra 4, Esha 5, Dev 6, Bala 8, Asha 9. <span class="k">Esha (D)</span></div></div><div class="ex"><p class="q"><span class="src">XAT-STYLE</span>If the total had been 31, with all other conditions the same, which would be true?</p><p class="opt">A. Asha scored 9 &nbsp; B. Chitra scored 2 &nbsp; C. Dev scored 6 &nbsp; D. Bala scored 8 &nbsp; E. The scores cannot be fixed</p><div class="a">Only C = 2, B = 4, A = 10, E = 7, D = 8 works. <span class="k">B</span></div></div></div>
+<div class="box s"><h4>In SNAP</h4><p>Rare.</p></div>
+<h3 id="d-t6">6. Venn diagrams and sets <span class="pill xt">XAT: MEDIUM</span><span class="pill st">SNAP: MEDIUM</span></h3>
+<div class="box d">
+<p><b>Signal:</b> people who like A, B, C; "only", "exactly two", "at least one".<br>
+<b>Formula:</b> <span class="m">n(A∪B∪C) = A + B + C − (AB + BC + CA) + ABC</span>. "Exactly two" = sum of pair overlaps − 3·ABC.<br>
+<b>Trick:</b> label all 7 regions with variables (a–g), write the given equations, and solve from the centre (ABC) outwards. For max/min questions, push the free variable to its limit.</p></div>
+<div class="box x"><h4>In XAT</h4><p>XAT 2024 counted applicants with expertise in three fields; 2026 had specialisations. The Quant document has the formula and a solved Venn question.</p></div>
+<div class="box s"><h4>In SNAP</h4><p>SNAP asks which diagram shows the relationship between three groups.</p><div class="ex"><p class="q"><span class="src">SNAP-STYLE</span>Which description fits the groups Doctors, Women and Mothers?</p><p class="opt">A. Three separate circles &nbsp; B. Mothers inside Women, with Doctors overlapping both &nbsp; C. Women inside Mothers &nbsp; D. All three the same circle</p><div class="a">Every mother is a woman; some doctors are women and some are mothers. <span class="k">B</span></div></div></div>
+<h3 id="d-t7">7. Tables with missing data <span class="pill xt">XAT: HIGH</span><span class="pill st">SNAP: LOW</span></h3>
+<div class="box d">
+<p><b>Signal:</b> a table with some cells blank, plus row/column totals or averages.<br>
+<b>Trick:</b> fill the row or column with only one blank first. Totals = average × count. Usually the most scoring set type in the paper; pick it if you see it.</p></div>
+<div class="box x"><h4>In XAT</h4><p>XAT 2024 had a student re-entering smudged values in her notes. Fill the row or column with one blank first.</p></div>
+<div class="box s"><h4>In SNAP</h4><p>Rare.</p></div>
+<h3 id="d-t8">8. Charts and data interpretation <span class="pill xt">XAT: HIGH</span><span class="pill st">SNAP: HIGH</span></h3>
+<div class="box d">
+<p><b>Signal:</b> bar, line, pie or scatter charts, often with percentages.<br>
+<b>Trick:</b> read the axis labels and units first. Approximate (percentages to the nearest 5%) unless options are close. There is no calculator in XAT or SNAP, so compare fractions instead of dividing. Watch for "percentage points" vs "percent" and for questions asking about a change versus a level.</p></div>
+<div class="box x"><h4>In XAT</h4><p>Every recent XAT: a table of COVID patients (2023), line plots of city incomes in different years' prices (2025), a sunburst chart of employees by office and department (2026). No calculator, so compare by fractions.</p><div class="case"><p><span class="src">XAT-STYLE</span>Revenue of four stores of a retail chain (₹ lakh):</p>
+<div class="tbl"><table><tr><th>Store</th><th class="n">Q1</th><th class="n">Q2</th><th class="n">Q3</th><th class="n">Q3 profit margin</th></tr>
+<tr><td>North</td><td class="n">40</td><td class="n">44</td><td class="n">50</td><td class="n">12%</td></tr>
+<tr><td>South</td><td class="n">55</td><td class="n">52</td><td class="n">60</td><td class="n">9%</td></tr>
+<tr><td>East</td><td class="n">30</td><td class="n">36</td><td class="n">39</td><td class="n">15%</td></tr>
+<tr><td>West</td><td class="n">45</td><td class="n">45</td><td class="n">54</td><td class="n">10%</td></tr></table></div></div>
+<div class="ex"><p class="q"><span class="src">XAT-STYLE</span>Which store had the highest percentage growth in revenue from Q1 to Q3?</p><p class="opt">A. North &nbsp; B. South &nbsp; C. East &nbsp; D. West &nbsp; E. North and East equally</p><div class="a">North 25%, South ≈ 9%, East 30%, West 20%. <span class="k">East (C)</span></div></div><div class="ex"><p class="q"><span class="src">XAT-STYLE</span>Which store earned the highest profit in Q3?</p><p class="opt">A. North &nbsp; B. South &nbsp; C. East &nbsp; D. West &nbsp; E. South and West equally</p><div class="a">North 6.0, South 5.4, East 5.85, West 5.4. <span class="k">North (A)</span>: the highest margin is not the highest profit.</div></div><div class="ex"><p class="q"><span class="src">XAT-STYLE</span>What was the chain's overall profit margin in Q3, approximately?</p><p class="opt">A. 10.5% &nbsp; B. 11.2% &nbsp; C. 11.5% &nbsp; D. 12.0% &nbsp; E. None of the other options is correct</p><div class="a">22.65 / 203 ≈ <span class="k">11.2% (B)</span>. The simple average of the margins, 11.5%, is the trap.</div></div></div>
+<div class="box s"><h4>In SNAP</h4><p>One table or chart with 2–3 questions inside the Quant section. Simple percentages and ratios.</p><div class="ex"><p class="q"><span class="src">SNAP-STYLE</span>A family earns ₹60,000 a month. A pie chart shows rent as 25% and food as 30% of income. How much more is spent on food than on rent?</p><p class="opt">A. ₹2,000 &nbsp; B. ₹3,000 &nbsp; C. ₹4,000 &nbsp; D. ₹5,000</p><div class="a">5% of 60,000 = <span class="k">₹3,000 (B)</span></div></div></div>
+<h3 id="d-t9">9. Ranking, order and comparison <span class="pill xt">XAT: LOW</span><span class="pill st">SNAP: HIGH</span></h3>
+<div class="box d">
+<p><b>Signal:</b> who is taller, faster, ranked higher; positions in several lists.<br>
+<b>Setup:</b> a vertical chain with &gt; signs. Branches show uncertainty.<br>
+<b>Trick:</b> count how many people are definitely above or below someone to answer "how many possible ranks".</p></div>
+<div class="box x"><h4>In XAT</h4><p>Rare in XAT.</p></div>
+<div class="box s"><h4>In SNAP</h4><p>Position in a row or class, who is tallest or heaviest.</p><div class="ex"><p class="q"><span class="src">SNAP-STYLE</span>In a row of 40 students, Amit is 12th from the left. What is his position from the right?</p><p class="opt">A. 28th &nbsp; B. 29th &nbsp; C. 30th &nbsp; D. 27th</p><div class="a">40 − 12 + 1 = <span class="k">29th (B)</span></div></div></div>
+<h3 id="d-t10">10. Routes, networks and flows <span class="pill xt">XAT: MEDIUM</span><span class="pill st">SNAP: LOW</span></h3>
+<div class="box d">
+<p><b>Signal:</b> cities connected by roads, pipes, flights, a maze; costs or capacities on edges.<br>
+<b>Setup:</b> draw the network with weights.<br>
+<b>Trick:</b> in a flow, what goes into a node equals what goes out. For shortest path, list paths from the start in order of cost. Very few nodes ever matter.</p></div>
+<div class="box x"><h4>In XAT</h4><p>XAT 2025 had a four-question set on a road network between towns, with distances and who drove which way.</p><div class="case"><p><span class="src">XAT-STYLE</span>Five towns P, Q, R, S and T are joined by two-way roads with these lengths (km): P–Q 4, P–R 7, Q–R 2, Q–S 6, R–S 3, S–T 5, R–T 9.</p></div>
+<div class="ex"><p class="q"><span class="src">XAT-STYLE</span>What is the shortest distance from P to T?</p><p class="opt">A. 13 &nbsp; B. 14 &nbsp; C. 15 &nbsp; D. 16 &nbsp; E. 17</p><div class="a">P–Q–R–S–T = 4 + 2 + 3 + 5 = <span class="k">14 (B)</span>. Every other route is 15 or more.</div></div><div class="ex"><p class="q"><span class="src">XAT-STYLE</span>If the road Q–R is closed, what is the shortest distance from P to T?</p><p class="opt">A. 14 &nbsp; B. 15 &nbsp; C. 16 &nbsp; D. 17 &nbsp; E. 18</p><div class="a">P–Q–S–T and P–R–S–T are both 15. <span class="k">15 (B)</span></div></div></div>
+<div class="box s"><h4>In SNAP</h4><p>SNAP covers this through direction-sense questions instead (see the SNAP topics below).</p></div>
+<h3 id="d-t11">11. Quant-based LR (ratings, averages, investments) <span class="pill xt">XAT: HIGH</span><span class="pill st">SNAP: LOW</span></h3>
+<div class="box d">
+<p><b>Signal:</b> scores given by judges, averages after removing the highest and lowest, money invested in projects, shares or auctions.<br>
+<b>Trick:</b> translate each rule into an equation or an inequality. These are arithmetic in disguise, so your Quant formulas (averages, percentages, ratios) do the work. Integers and "distinct values" are strong constraints.</p></div>
+<div class="box x"><h4>In XAT</h4><p>XAT 2025 had reviewers' ratings of gadgets with averages; 2026 had loans to five farmers and an employee's profit on probation. Use the Quant formulas (averages, interest, percentages); integer and "distinct" conditions are strong clues.</p></div>
+<div class="box s"><h4>In SNAP</h4><p>Rare.</p></div>
+<h3 id="d-t12">12. Selection and committees with constraints <span class="pill xt">XAT: LOW</span><span class="pill st">SNAP: LOW</span></h3>
+<div class="box d">
+<p><b>Signal:</b> choose k people from a group; "if A is chosen, B must be", "C and D can't be together".<br>
+<b>Trick:</b> write each rule as an arrow (A → B, C ✗ D). Use the contrapositive (not B → not A). Start from the most restrictive person.</p></div>
+<div class="box x"><h4>In XAT</h4><p>Rare in recent years.</p></div>
+<div class="box s"><h4>In SNAP</h4><p>Occasionally a short "choose a team" puzzle.</p></div>
+<h3 id="d-t13">13. Truth-tellers and liars, claims <span class="pill xt">XAT: LOW</span><span class="pill st">SNAP: LOW</span></h3>
+<div class="box d">
+<p><b>Signal:</b> people always tell the truth, always lie, or alternate; statements about each other.<br>
+<b>Trick:</b> assume one person is truthful and follow the chain. A contradiction kills the case. Two statements that contradict each other mean exactly one of the speakers is lying.</p></div>
+<div class="box x"><h4>In XAT</h4><p>Rare.</p></div>
+<div class="box s"><h4>In SNAP</h4><p>Rare.</p></div>
+<h3 id="d-t14">14. Grids, maps, coordinates and processes <span class="pill xt">XAT: MEDIUM</span><span class="pill st">SNAP: LOW</span></h3>
+<div class="box d">
+<p><b>Signal:</b> a city grid, a board, a robot moving step by step, a queue or a machine process.<br>
+<b>Trick:</b> simulate the first few steps on paper and look for a cycle or pattern. Use coordinates for grids; distances are often |Δx| + |Δy| (Manhattan distance).</p></div>
+<div class="box x"><h4>In XAT</h4><p>XAT 2025 had a computer game where each button press changed a number; simulate the first few steps and look for a cycle.</p></div>
+<div class="box s"><h4>In SNAP</h4><p>Rare.</p></div>
+<h3 id="d-rules">General rules for sets</h3>
+<div class="box w"><ol>
+<li><b>Never read the whole set twice.</b> Read once while drawing the grid. Then go clue by clue.</li>
+<li>Write <b>cases</b> openly (Case 1, Case 2). Don't hold them in your head.</li>
+<li>Questions often <b>give you extra information</b>. Use it only for that question, then go back to the base grid.</li>
+<li>A question you can answer from a partly solved grid: answer it now. Many sets have 2 easy questions even if you can't finish.</li>
+<li>"Which of these <b>must</b> be true" = true in every case. "<b>Can</b> be true" = true in at least one case.</li>
+<li>If you've spent 15 minutes with fewer than 2 correct answers in a set, leave it.</li>
+</ol></div>
+<h2 class="sn" id="snap">SNAP reasoning topics (not in XAT)</h2>
+<p class="lead">SNAP's reasoning section has 25 questions, the biggest section of the test. These question types appear in SNAP but not in XAT. Priority comes from a scan of the 13 readable SNAP 2020–25 papers: the HIGH topics appeared in almost every paper.</p>
+<h3 id="s-series">Number and letter series <span class="pill xt">XAT: NONE</span><span class="pill st">SNAP: HIGH</span></h3>
+<div class="box s"><h4>Rules</h4><ul><li>Check in this order: differences, differences of differences, × or ÷, squares and cubes (n², n³, n² ± 1, n(n + 1)), two series alternating.</li><li>Letters: A = 1 … Z = 26. Remember EJOTY = 5, 10, 15, 20, 25. Opposite letters add to 27 (A–Z, B–Y).</li></ul></div>
+<div class="ex"><p class="q"><span class="src">SNAP-STYLE</span>3, 7, 15, 31, 63, ?</p><p class="opt">A. 95 &nbsp; B. 125 &nbsp; C. 127 &nbsp; D. 129</p><div class="a">× 2 + 1 each time: <span class="k">127 (C)</span></div></div><div class="ex"><p class="q"><span class="src">SNAP-STYLE</span>2, 6, 12, 20, 30, ?</p><p class="opt">A. 40 &nbsp; B. 42 &nbsp; C. 44 &nbsp; D. 48</p><div class="a">n(n + 1): 6 × 7 = <span class="k">42 (B)</span></div></div><div class="ex"><p class="q"><span class="src">SNAP-STYLE</span>B, E, I, N, ?</p><p class="opt">A. S &nbsp; B. T &nbsp; C. U &nbsp; D. R</p><div class="a">Gaps +3, +4, +5, +6: 14 + 6 = 20 = <span class="k">T (B)</span></div></div>
+<h3 id="s-coding">Coding and decoding <span class="pill xt">XAT: NONE</span><span class="pill st">SNAP: HIGH</span></h3>
+<div class="box s"><h4>Rules</h4><ul><li>Write the positions of the word and the code under each other; look for the same shift, reverse order, or mirror pairs (letters adding to 27).</li><li>For word-code sentences ("sky is blue" = "ta na po"), find the word common to two sentences and the code common to both.</li></ul></div>
+<div class="ex"><p class="q"><span class="src">SNAP-STYLE</span>If TABLE is written as UBCMF, how is CHAIR written?</p><p class="opt">A. DIBJS &nbsp; B. DGBJS &nbsp; C. BIBJS &nbsp; D. DIBHS</p><div class="a">+1 to each letter: <span class="k">DIBJS (A)</span></div></div><div class="ex"><p class="q"><span class="src">SNAP-STYLE</span>If CAT is written as XZG, how is DOG written?</p><p class="opt">A. WLT &nbsp; B. WMT &nbsp; C. XLT &nbsp; D. WLS</p><div class="a">Mirror letters (C ↔ X, A ↔ Z, T ↔ G): D ↔ W, O ↔ L, G ↔ T. <span class="k">WLT (A)</span></div></div>
+<h3 id="s-blood">Blood relations <span class="pill xt">XAT: NONE</span><span class="pill st">SNAP: HIGH</span></h3>
+<div class="box s"><h4>Rules</h4><ul><li>Draw a family tree: + for male, − for female, = for a married couple, a vertical line for parent and child.</li><li>"Only son / only daughter of my father or mother" is usually the speaker.</li><li>If a person's gender isn't given, the answer may be "cannot be determined" or "grandchild".</li></ul></div>
+<div class="ex"><p class="q"><span class="src">SNAP-STYLE</span>Pointing to a boy, Riya says, "His mother is the only daughter of my mother." How is Riya related to the boy?</p><p class="opt">A. Aunt &nbsp; B. Sister &nbsp; C. Mother &nbsp; D. Grandmother</p><div class="a">The only daughter of Riya's mother is Riya. <span class="k">Mother (C)</span></div></div><div class="ex"><p class="q"><span class="src">SNAP-STYLE</span>A is B's brother. C is A's mother. D is C's father. How is B related to D?</p><p class="opt">A. Grandson &nbsp; B. Granddaughter &nbsp; C. Grandchild &nbsp; D. Son</p><div class="a">B is C's child, so D's grandchild; B's gender isn't given. <span class="k">Grandchild (C)</span></div></div>
+<h3 id="s-dir">Direction sense <span class="pill xt">XAT: NONE</span><span class="pill st">SNAP: HIGH</span></h3>
+<div class="box s"><h4>Rules</h4><ul><li>Draw it. Facing north, right is east and left is west.</li><li>Final distance by Pythagoras; direction from the start to the end point.</li><li>Shadows: in the morning the sun is in the east, so shadows fall to the west; in the evening they fall to the east.</li></ul></div>
+<div class="ex"><p class="q"><span class="src">SNAP-STYLE</span>Kiran walks 5 km north, turns right and walks 3 km, turns right and walks 13 km, then turns left and walks 3 km. How far is he from the start, and in which direction?</p><p class="opt">A. 10 km south-east &nbsp; B. 8 km south &nbsp; C. 10 km north-east &nbsp; D. 6 km east</p><div class="a">Net 6 km east and 8 km south: <span class="k">10 km south-east (A)</span></div></div><div class="ex"><p class="q"><span class="src">SNAP-STYLE</span>Early one morning, Ravi stands facing his own shadow. Which direction is he facing?</p><p class="opt">A. East &nbsp; B. West &nbsp; C. North &nbsp; D. South</p><div class="a">The sun is in the east, so his shadow falls west, and he faces it. <span class="k">West (B)</span></div></div>
+<h3 id="s-syl">Syllogisms <span class="pill xt">XAT: NONE</span><span class="pill st">SNAP: HIGH</span></h3>
+<div class="box s"><h4>Rules</h4><ul><li>Draw circles for each statement in the most restrictive way that's still allowed.</li><li>"All A are B" → only "Some B are A" follows. "Some A are B" → "Some B are A". "No A is B" → "No B is A".</li><li>Two "some" statements give no definite link between the outer terms.</li><li>If two conclusions are "Some A are B" and "No A is B" and neither definitely follows, the answer is "either I or II".</li></ul></div>
+<div class="ex"><p class="q"><span class="src">SNAP-STYLE</span>Statements: All pens are books. Some books are bags. Conclusions: I. Some pens are bags. II. Some bags are books.</p><p class="opt">A. Only I &nbsp; B. Only II &nbsp; C. Both &nbsp; D. Neither</p><div class="a">II converts "some books are bags"; I is possible but not certain. <span class="k">Only II (B)</span></div></div><div class="ex"><p class="q"><span class="src">SNAP-STYLE</span>Statements: No cats are dogs. All dogs are pets. Conclusions: I. Some pets are not cats. II. No cat is a pet.</p><p class="opt">A. Only I &nbsp; B. Only II &nbsp; C. Both &nbsp; D. Neither</p><div class="a">The pets that are dogs are not cats, so I follows. Cats could still be pets, so II doesn't. <span class="k">Only I (A)</span></div></div>
+<h3 id="s-stmt">Statements: assumptions, conclusions, courses of action <span class="pill xt">XAT: NONE</span><span class="pill st">SNAP: MEDIUM</span></h3>
+<div class="box s"><h4>Rules</h4><ul><li><b>Assumption:</b> something the speaker must take for granted. Test: if it were false, would the statement still make sense?</li><li><b>Conclusion:</b> must follow from the statement alone, nothing extra.</li><li><b>Course of action:</b> practical, solves or reduces the problem, not extreme. (The same thinking as XAT Decision Making.)</li></ul></div>
+<div class="ex"><p class="q"><span class="src">SNAP-STYLE</span>An advertisement says: "Use our sunscreen to avoid skin damage this summer." Assumptions: I. People want to avoid skin damage. II. Other sunscreens don't work.</p><p class="opt">A. Only I &nbsp; B. Only II &nbsp; C. Both &nbsp; D. Neither</p><div class="a">The ad needs people to care about skin damage; it says nothing about other brands. <span class="k">Only I (A)</span></div></div><div class="ex"><p class="q"><span class="src">SNAP-STYLE</span>Statement: Many students in a district fail Class 10 maths. Courses of action: I. Train the district's maths teachers. II. Remove maths from the Class 10 syllabus.</p><p class="opt">A. Only I &nbsp; B. Only II &nbsp; C. Both &nbsp; D. Neither</p><div class="a">I tackles a likely cause; II is extreme. <span class="k">Only I (A)</span></div></div>
+<h3 id="s-cal">Calendar <span class="pill xt">XAT: NONE</span><span class="pill st">SNAP: HIGH</span></h3>
+<div class="box s"><h4>Rules</h4><ul><li>An ordinary year moves the day by 1; a leap year by 2.</li><li>Leap year: divisible by 4; century years only if divisible by 400 (2000 yes, 1900 no).</li><li>Odd days by month: Jan 3, Feb 0 (1 in a leap year), Mar 3, Apr 2, May 3, Jun 2, Jul 3, Aug 3, Sep 2, Oct 3, Nov 2, Dec 3.</li><li>Count leap days only if 29 February falls inside the period.</li></ul></div>
+<div class="ex"><p class="q"><span class="src">SNAP-STYLE</span>15 August 1947 was a Friday. What day of the week will 15 August 2047 be?</p><p class="opt">A. Wednesday &nbsp; B. Thursday &nbsp; C. Friday &nbsp; D. Saturday</p><div class="a">100 years with 25 leap days: 125 odd days; 125 mod 7 = 6. Friday + 6 = <span class="k">Thursday (B)</span></div></div><div class="ex"><p class="q"><span class="src">SNAP-STYLE</span>1 January 2026 is a Thursday. What day is 1 January 2027?</p><p class="opt">A. Thursday &nbsp; B. Friday &nbsp; C. Saturday &nbsp; D. Wednesday</p><div class="a">2026 is not a leap year: +1. <span class="k">Friday (B)</span></div></div>
+<h3 id="s-clock">Clocks <span class="pill xt">XAT: NONE</span><span class="pill st">SNAP: HIGH</span></h3>
+<div class="box s"><h4>Rules</h4><ul><li>Angle at H:M = <span class="m">|30H − 5.5M|</span>; if over 180°, subtract from 360°.</li><li>The minute hand gains 5.5° a minute on the hour hand. The hands overlap every 65 5/11 minutes: 11 times in 12 hours, 22 times a day.</li><li>The hands are at right angles 44 times a day and opposite 22 times a day.</li></ul></div>
+<div class="ex"><p class="q"><span class="src">SNAP-STYLE</span>What is the angle between the hands of a clock at 7:20?</p><p class="opt">A. 90° &nbsp; B. 100° &nbsp; C. 110° &nbsp; D. 120°</p><div class="a">|210 − 110| = <span class="k">100° (B)</span></div></div><div class="ex"><p class="q"><span class="src">SNAP-STYLE</span>How many times do the hands of a clock coincide in a day?</p><p class="opt">A. 20 &nbsp; B. 21 &nbsp; C. 22 &nbsp; D. 24</p><div class="a">11 times every 12 hours: <span class="k">22 (C)</span></div></div>
+<h3 id="s-cube">Cubes and dice <span class="pill xt">XAT: NONE</span><span class="pill st">SNAP: LOW</span></h3>
+<div class="box s"><h4>Rules</h4><ul><li>A painted cube cut into n × n × n small cubes: 3 faces painted = 8 (corners); 2 faces = 12(n − 2); 1 face = 6(n − 2)²; none = (n − 2)³.</li><li>Dice: two faces that share an edge can't be opposite. If one face appears in two views at the same place, the hidden faces at matching places are opposite.</li></ul></div>
+<div class="ex"><p class="q"><span class="src">SNAP-STYLE</span>A cube painted on all faces is cut into 27 equal small cubes. How many small cubes have exactly two faces painted?</p><p class="opt">A. 6 &nbsp; B. 8 &nbsp; C. 12 &nbsp; D. 1</p><div class="a">12 × (3 − 2) = <span class="k">12 (C)</span>. Only 1 has no paint.</div></div>
+<h3 id="s-analogy">Analogies and odd one out <span class="pill xt">XAT: NONE</span><span class="pill st">SNAP: MEDIUM</span></h3>
+<div class="box s"><h4>Rules</h4><ul><li>Say the relationship in a sentence ("a pen is the tool a writer uses") and test each option with the same sentence.</li><li>Number odd-one-out: check primes, squares, cubes, even/odd, digit sums.</li></ul></div>
+<div class="ex"><p class="q"><span class="src">SNAP-STYLE</span>Pen : Writer :: Scalpel : ?</p><p class="opt">A. Butcher &nbsp; B. Surgeon &nbsp; C. Painter &nbsp; D. Hospital</p><div class="a">The tool of the person's work: <span class="k">Surgeon (B)</span></div></div><div class="ex"><p class="q"><span class="src">SNAP-STYLE</span>Which is the odd one out? 27, 64, 125, 144, 216</p><p class="opt">A. 27 &nbsp; B. 64 &nbsp; C. 144 &nbsp; D. 216</p><div class="a">All are cubes except 144. <span class="k">C</span></div></div>
+
+</main>
+</div>
+
+<script>
+(function(){
+  var KEY='xat-dmdi.done.v1', done={};
+  try{done=JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catch(e){done={}}
+  function save(){try{localStorage.setItem(KEY,JSON.stringify(done))}catch(e){}}
+  var toc=document.getElementById('toc');
+  document.querySelectorAll('main h2, main h3').forEach(function(h){
+    if(!h.id) return;
+    if(h.tagName==='H2'){var p=document.createElement('p');p.textContent=h.textContent;toc.appendChild(p);return;}
+    var a=document.createElement('a');a.href='#'+h.id;
+    a.textContent=(h.childNodes[0]&&h.childNodes[0].textContent||h.textContent).trim();
+    toc.appendChild(a);
+    var lab=document.createElement('label');lab.className='done-box';
+    var cb=document.createElement('input');cb.type='checkbox';cb.checked=!!done[h.id];
+    lab.appendChild(cb);lab.appendChild(document.createTextNode('Revised'));h.appendChild(lab);
+    if(done[h.id]) a.classList.add('done');
+    cb.addEventListener('change',function(){
+      if(cb.checked) done[h.id]=1; else delete done[h.id];
+      a.classList.toggle('done',cb.checked);save();
+    });
+  });
+  var btn=document.getElementById('stBtn');
+  btn.addEventListener('click',function(){
+    var on=document.body.classList.toggle('st');
+    btn.setAttribute('aria-pressed',on?'true':'false');
+    btn.textContent='Self-test: '+(on?'on':'off');
+    if(!on) document.querySelectorAll('.a.show').forEach(function(x){x.classList.remove('show')});
+  });
+  document.addEventListener('click',function(e){
+    var a=e.target.closest('.a');
+    if(a && document.body.classList.contains('st')) a.classList.toggle('show');
+  });
+})();
+</script>
+
+</body>
+</html>

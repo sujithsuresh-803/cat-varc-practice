@@ -1,0 +1,1023 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>XAT Quant Revision</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+/* Layout: sticky section bar on top, sidebar contents on wide screens, one reading column (~70ch). */
+:root{
+  --bg:#f7f8fb; --paper:#ffffff; --ink:#18202e; --muted:#5b6578; --line:#e1e5ee;
+  --qa:#2453c7; --qa-soft:#e8eefc; --va:#13795b; --va-soft:#e3f4ec; --di:#a35a00; --di-soft:#fbf0e0;
+  --ans:#7a1fa2; --warn:#b42318; --warn-soft:#fdecea; --code:#f1f3f8;
+  --f-body:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-head:"Space Grotesk","Inter",system-ui,sans-serif;
+  --f-mono:"JetBrains Mono",ui-monospace,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#10141c; --paper:#171c26; --ink:#e6e9f0; --muted:#9aa3b5; --line:#2a3242;
+  --qa:#86a6ff; --qa-soft:#1c2744; --va:#5fd3a6; --va-soft:#14302a; --di:#f0b25e; --di-soft:#33260f;
+  --ans:#d49cf0; --warn:#ff8a80; --warn-soft:#3a1d1b; --code:#202737; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#10141c; --paper:#171c26; --ink:#e6e9f0; --muted:#9aa3b5; --line:#2a3242;
+  --qa:#86a6ff; --qa-soft:#1c2744; --va:#5fd3a6; --va-soft:#14302a; --di:#f0b25e; --di-soft:#33260f;
+  --ans:#d49cf0; --warn:#ff8a80; --warn-soft:#3a1d1b; --code:#202737; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.6}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--paper)}
+.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--paper);border-bottom:1px solid var(--line);
+  padding-block:.55rem;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));
+  display:flex;flex-wrap:wrap;gap:.5rem;align-items:center}
+.bar b{font-family:var(--f-head);margin-right:.4rem}
+.bar a{text-decoration:none;font-weight:600;font-size:.9rem;padding:.25rem .65rem;border-radius:999px}
+.bar a.qa{color:var(--qa);background:var(--qa-soft)} .bar a.va{color:var(--va);background:var(--va-soft)} .bar a.di{color:var(--di);background:var(--di-soft)}
+.bar a.ck{color:var(--warn);background:var(--warn-soft)}
+.bar button{margin-left:auto;font:600 .85rem var(--f-body);border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:8px;padding:.35rem .7rem;cursor:pointer}
+.bar button[aria-pressed="true"]{background:var(--ans);color:var(--paper);border-color:var(--ans)}
+.wrap{display:grid;grid-template-columns:250px minmax(0,1fr);gap:2rem;max-width:1180px;margin:0 auto;
+  padding-block:1.5rem 4rem;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+nav.toc{position:sticky;top:4rem;align-self:start;max-height:calc(100vh - 5rem);overflow:auto;font-size:.85rem;padding-right:.5rem}
+nav.toc p{font:600 .72rem var(--f-body);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:1rem 0 .3rem}
+nav.toc a{display:block;color:var(--ink);text-decoration:none;padding:.12rem 0;opacity:.85}
+nav.toc a:hover{opacity:1;text-decoration:underline}
+nav.toc a.done{color:var(--muted);text-decoration:line-through}
+main{min-width:0;max-width:76ch}
+@media (max-width:900px){.wrap{grid-template-columns:minmax(0,1fr)} nav.toc{display:none}}
+h1,h2,h3,h4{font-family:var(--f-head);line-height:1.2;text-wrap:balance}
+h1{font-size:2.1rem;margin:.2rem 0 .4rem}
+h2{font-size:1.65rem;margin:3rem 0 .6rem;padding-top:.6rem;border-top:3px solid currentColor}
+h2.qa{color:var(--qa)} h2.va{color:var(--va)} h2.di{color:var(--di)} h2.ck{color:var(--warn)}
+h3{font-size:1.25rem;margin:2.2rem 0 .3rem;display:flex;gap:.6rem;align-items:baseline;flex-wrap:wrap}
+h4{font-size:1rem;margin:1.4rem 0 .4rem}
+.meta{display:flex;flex-wrap:wrap;gap:.4rem;margin:.2rem 0 .8rem}
+.pill{font:600 .72rem var(--f-body);letter-spacing:.04em;padding:.12rem .5rem;border-radius:999px;border:1px solid var(--line);color:var(--muted);background:var(--paper)}
+.pill.t1{color:var(--paper);background:var(--qa);border-color:var(--qa)}
+.pill.wk{color:var(--warn);background:var(--warn-soft);border-color:transparent}
+.pill.t2{color:var(--qa);background:var(--qa-soft);border-color:transparent}
+.done-box{margin-left:auto;font:500 .8rem var(--f-body);color:var(--muted);display:flex;gap:.3rem;align-items:center;cursor:pointer}
+.lead{color:var(--muted);font-size:1.05rem}
+.box{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:.8rem 1rem;margin:.8rem 0}
+.box.f{border-left:4px solid var(--qa)}
+.box.v{border-left:4px solid var(--va)}
+.box.d{border-left:4px solid var(--di)}
+.box.w{border-left:4px solid var(--warn);background:var(--warn-soft)}
+.box h4{margin:.1rem 0 .4rem}
+.box ul,.box ol{margin:.2rem 0;padding-left:1.2rem}
+.box li{margin:.15rem 0}
+code,.m{font-family:var(--f-mono);font-size:.9em;background:var(--code);padding:.05rem .3rem;border-radius:4px}
+.ex{border-top:1px dashed var(--line);padding:.7rem 0 .4rem}
+.ex .q{margin:0 0 .35rem}
+.ex .q .src{font:600 .7rem var(--f-body);letter-spacing:.05em;color:var(--muted);border:1px solid var(--line);border-radius:4px;padding:.05rem .35rem;margin-right:.4rem;white-space:nowrap}
+.ex .ty{font-weight:600}
+.a{background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:.5rem .8rem;font-size:.95rem;transition:filter .15s}
+.a .k{color:var(--ans);font-weight:700}
+body.st .a:not(.show){filter:blur(6px);cursor:pointer;user-select:none}
+.tbl{overflow-x:auto;margin:.6rem 0}
+table{border-collapse:collapse;font-size:.9rem;font-variant-numeric:tabular-nums;min-width:100%}
+th,td{border:1px solid var(--line);padding:.3rem .55rem;text-align:left;vertical-align:top}
+th{background:var(--code);font-weight:600}
+.sent{margin:.2rem 0;padding-left:1.7rem;text-indent:-1.7rem}
+.sent b{display:inline-block;width:1.7rem;text-indent:0;color:var(--muted)}
+.opt{margin:.15rem 0}
+a{color:var(--qa)}
+:focus-visible{outline:2px solid var(--ans);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){.a{transition:none}}
+
+:root{--x:#a35a00;--x-soft:#fbf0e0;--s:#b4236b;--s-soft:#fce8f1}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--x:#f0b25e;--x-soft:#33260f;--s:#f28dbd;--s-soft:#3a1828}}
+:root[data-theme="dark"]{--x:#f0b25e;--x-soft:#33260f;--s:#f28dbd;--s-soft:#3a1828}
+body{margin:0}
+.box.x{border-left:4px solid var(--x)} .box.s{border-left:4px solid var(--s)}
+.box.x>h4{color:var(--x)} .box.s>h4{color:var(--s)}
+.pill.xt{color:var(--x);background:var(--x-soft);border-color:transparent}
+.pill.st{color:var(--s);background:var(--s-soft);border-color:transparent}
+.bar a.cur{outline:2px solid currentColor}
+.bar a.x{color:var(--x);background:var(--x-soft)} .bar a.s{color:var(--s);background:var(--s-soft)}
+.case{background:var(--paper);border:1px solid var(--line);border-left:4px solid var(--x);border-radius:10px;padding:.7rem 1rem;margin:.8rem 0}
+.case p{margin:.35rem 0}
+.poem{font-family:Georgia,"Times New Roman",serif;white-space:pre-line;font-size:1.02rem;line-height:1.55;margin:.4rem 0 .4rem 1rem}
+td.n,th.n{text-align:right}
+@media print{.bar,nav.toc,.done-box{display:none} .wrap{display:block} body.st .a{filter:none}}
+</style>
+</head>
+<body>
+
+
+<div class="bar">
+  <b>XAT + SNAP</b>
+  <a class="qa cur" href="xat-quant.html">Quant</a><a class="di" href="xat-dm-di.html">DM &amp; DI</a><a class="va" href="xat-verbal.html">Verbal</a>
+  <a class="x" href="xat-snap.html">Exam plan</a>
+  <button id="stBtn" type="button" aria-pressed="false" title="Blur every solution until you tap it">Self-test: off</button>
+</div>
+
+<div class="wrap">
+<nav class="toc" id="toc" aria-label="Contents"></nav>
+<main>
+
+<h1>XAT Quant Revision <span style="font-size:1rem;color:var(--muted)">with SNAP notes</span></h1>
+<p class="lead">Built on your CAT Quant page: same topics, same formula boxes, same CAT examples. Each topic now shows how much XAT and SNAP use it, an <b>In XAT</b> box (how XAT asks it, with a solved XAT-style question) and an <b>In SNAP</b> box (what SNAP asks, with a quick example). Four topics that XAT tests and CAT barely does are added at the end: probability, heights and distances, 3D solids and data sufficiency. DI sets are in the DM &amp; DI document.</p>
+
+<div class="box">
+<h4>The two Quant sections side by side</h4>
+<div class="tbl"><table>
+<tr><th></th><th>XAT (3 Jan)</th><th>SNAP (19 Dec)</th></tr>
+<tr><td>Questions</td><td>28 (Quant &amp; DI), inside 170 min for all of Part 1</td><td>20 (Quant, DI &amp; DS), inside 60 min for the whole test</td></tr>
+<tr><td>Marking</td><td>+1 / −0.25, five options; −0.10 per blank after 8</td><td>+1 / −0.25, four options</td></tr>
+<tr><td>Level</td><td>Medium to hard, long wordy questions, about 9–13 in sets of 3</td><td>Easy to medium; speed matters most (about 1 minute each)</td></tr>
+<tr><td>Calculator</td><td>None</td><td>None</td></tr>
+<tr><td>Biggest areas</td><td>Arithmetic, geometry, DI sets</td><td>Arithmetic, counting and probability, basic geometry</td></tr>
+</table></div>
+<p style="margin:.3rem 0 0">The <span class="pill xt">XAT: HIGH</span> <span class="pill st">SNAP: HIGH</span> tags are my estimate from reading the XAT 2023–26 papers and scanning the 13 readable SNAP 2020–25 papers. HIGH = most years, often 2+ questions; MEDIUM = most years, about 1 question; LOW = some years.</p>
+</div>
+
+<div class="box w">
+<h4>Revise in this order</h4>
+<ol>
+<li><b>Both exams, high:</b> percentages, profit and discount, interest, speed and distance, counting and probability.</li>
+<li><b>XAT high:</b> triangles, circles (with tangents), the XAT-only topics at the end.</li>
+<li><b>SNAP high:</b> ratio and ages, averages, time and work, pipes. These are quick marks in SNAP.</li>
+<li>Everything tagged LOW for both only if you have time.</li>
+</ol>
+</div>
+
+<div class="box w" id="qa-weak">
+<h4>Your weak spots, from your own attempts</h4>
+<p style="margin:.2rem 0 .4rem">From your CAT 2022 Slot 1 attempt and your 22-question timed Quant mix this week. Questions you got wrong or skipped after spending time on them: <b>Averages 3, Profit &amp; loss 3, Progressions 2</b>, then one each in Ratio, TSD, Time &amp; work, Equations, Quadratics, Functions, Inequalities (a modulus question you skipped), P&amp;C and Sets. You got most Geometry right.</p>
+<p style="margin:0">These topics are tagged <span class="pill wk">YOUR WEAK SPOT</span>, and each has an <b>Extra practice</b> block of simpler, CAT-style questions I wrote, so you can practise the basic method before the real CAT examples. Do them with Self-test on: write your answer on paper, then tap to check.</p>
+</div>
+
+<div class="box f" id="qa-cheat">
+<h4>Numbers to know by heart</h4>
+<div class="tbl"><table>
+<tr><th>Fraction</th><th>%</th><th>Fraction</th><th>%</th><th>Fraction</th><th>%</th></tr>
+<tr><td>1/2</td><td>50</td><td>1/7</td><td>14.28</td><td>1/12</td><td>8.33</td></tr>
+<tr><td>1/3</td><td>33.33</td><td>1/8</td><td>12.5</td><td>1/15</td><td>6.67</td></tr>
+<tr><td>1/4</td><td>25</td><td>1/9</td><td>11.11</td><td>1/16</td><td>6.25</td></tr>
+<tr><td>1/5</td><td>20</td><td>1/10</td><td>10</td><td>1/20</td><td>5</td></tr>
+<tr><td>1/6</td><td>16.67</td><td>1/11</td><td>9.09</td><td>1/25</td><td>4</td></tr>
+</table></div>
+<ul>
+<li>Squares: 11²=121, 12²=144, 13²=169, 14²=196, 15²=225, 16²=256, 17²=289, 18²=324, 19²=361, 21²=441, 22²=484, 23²=529, 24²=576, 25²=625.</li>
+<li>Cubes: 2³=8, 3³=27, 4³=64, 5³=125, 6³=216, 7³=343, 8³=512, 9³=729, 10³=1000, 11³=1331, 12³=1728.</li>
+<li>Powers of 2: 2¹⁰=1024, 2¹²=4096, 2¹⁵=32768. Powers of 3: 3⁵=243, 3⁶=729, 3⁸=6561.</li>
+<li>Pythagorean triples: 3-4-5, 5-12-13, 8-15-17, 7-24-25, 20-21-29, 9-40-41, 28-45-53 (and their multiples, e.g. 6-8-10).</li>
+<li>√2 ≈ 1.414, √3 ≈ 1.732, √5 ≈ 2.236, π ≈ 3.1416 (22/7).</li>
+<li>1.1² = 1.21, 1.2² = 1.44, 1.02² = 1.0404, 1.04² = 1.0816, 1.05² = 1.1025, 1.075² ≈ 1.1556, 1.2⁹ ≈ 5.16.</li>
+</ul>
+</div>
+<h2 class="qa" id="arith">Arithmetic</h2>
+<h3 id="q-pct">1. Percentages <span class="pill t1">ARITHMETIC</span><span class="pill">CAT: 10 Qs in 2022–25</span><span class="pill xt">XAT: HIGH</span><span class="pill st">SNAP: HIGH</span></h3>
+<div class="box f"><h4>Formulas</h4><ul>
+<li>Two successive changes a% and b%: net = <span class="m">a + b + ab/100</span>. (+20 then −20 = −4%.)</li>
+<li>If A is r% more than B, then B is <span class="m">r/(100+r) × 100%</span> less than A. (25% more → 20% less.)</li>
+<li>Price up r% → to keep spending the same, cut quantity by <span class="m">r/(100+r)</span>.</li>
+<li>Growth over n periods: <span class="m">P(1 + r/100)ⁿ</span>; overall from a% then b%: multiply factors (1.2 × 1.25 = 1.5).</li>
+<li>"x% of y" = "y% of x" (8% of 50 = 50% of 8 = 4).</li>
+</ul></div>
+<div class="ex"><p class="q"><span class="src">CAT 2024 S3</span><span class="ty">Successive increase.</span> After two raises, a salary is 187.5% of the original. The second raise (%) was twice the first. Find the first raise.</p>
+<div class="a">(1 + r)(1 + 2r) = 1.875. Try options: r = 0.25 → 1.25 × 1.5 = 1.875 ✓. <span class="k">25%</span></div></div>
+<div class="ex"><p class="q"><span class="src">CAT 2024 S1</span><span class="ty">Share of total.</span> Incomes 8 : 6 : 5. They pay 15%, 12%, 18% of income as rent. Next month the rent is the same and incomes rise 10%, 12%, 15%. What % of total income is rent now?</p>
+<div class="a">Take incomes 800, 600, 500. Rent = 120 + 72 + 90 = 282. New incomes = 880 + 672 + 575 = 2127. 282/2127 = <span class="k">13.26%</span></div></div>
+<div class="ex"><p class="q"><span class="src">CAT 2023 S3, 2024 S2</span><span class="ty">Selling parts of a stock.</span> Mangoes are 40% of the stock. He sells half the mangoes, 96 bananas and 40% of the apples, which is 50% of all fruit. Smallest possible stock?</p>
+<div class="a">Stock T, apples a: 0.2T + 96 + 0.4a = 0.5T → a = 0.75T − 240, bananas = 240 − 0.15T. Need a ≥ 1 (T > 320), all counts whole (T a multiple of 20). <span class="k">T = 340</span></div></div>
+<div class="ex"><p class="q"><span class="src">CAT 2024 S3</span><span class="ty">Overlap range (min/max).</span> 250 students, girls 44%–60%. 50% of boys and 80% of girls swim; 70% of boys and 60% of girls run; everyone does at least one. Min and max doing both?</p>
+<div class="a">Both = swimmers + runners − total = 1.2(250 − g) + 1.4g − 250 = 50 + 0.2g. g from 110 to 150 → <span class="k">72 and 80</span></div></div>
+<div class="ex"><p class="q"><span class="src">CAT 2023 S3</span><span class="ty">Down then up.</span> Population 1,00,000 falls y% then rises x%, with x − y = 10 and the final above 1,00,000 (x, y whole). Lowest middle-year population?</p>
+<div class="a">(100 − y)(110 + y) > 10000 → y² + 10y − 1000 < 0 → y ≤ 27. Middle year = <span class="k">73,000</span></div></div>
+<div class="ex"><p class="q"><span class="src">CAT 2025 S1</span><span class="ty">People leaving.</span> More than 10 boys. 40% of girls and 60% of boys leave; the girls left are 8 more than the boys left. Minimum class size?</p>
+<div class="a">0.6g = 0.4b + 8 → 3g = 2b + 40, and b, g must be multiples of 5. b = 25, g = 30 → <span class="k">55</span></div></div>
+<div class="box x"><h4>In XAT</h4><p>XAT puts percentages inside DI sets (growth, share of total, percentage points vs percent) and long word problems. Watch for the trap where an option is the change in percentage points instead of the percent change.</p><div class="ex"><p class="q"><span class="src">XAT-STYLE</span>A town's population rose 20% in one year and fell x% the next, ending 8% above where it started. What is x?</p><p class="opt">A. 8 &nbsp; B. 10 &nbsp; C. 12 &nbsp; D. 12.5 &nbsp; E. None of the other options is correct</p><div class="a">1.2 × (1 − x/100) = 1.08 → 1 − x/100 = 0.9 → <span class="k">x = 10 (B)</span></div></div></div>
+<div class="box s"><h4>In SNAP</h4><p>Direct one-step questions: successive change, "% more / % less", votes in an election, marks needed to pass.</p><div class="ex"><p class="q"><span class="src">SNAP-STYLE</span>A's salary is 25% more than B's. By what percentage is B's salary less than A's?</p><p class="opt">A. 20% &nbsp; B. 25% &nbsp; C. 18% &nbsp; D. 22.5%</p><div class="a">r/(100 + r) = 25/125 = <span class="k">20% (A)</span></div></div></div>
+
+<h3 id="q-pl">2. Profit, loss and discount <span class="pill t1">ARITHMETIC</span><span class="pill">CAT: 12 Qs</span><span class="pill wk">YOUR WEAK SPOT</span><span class="pill xt">XAT: HIGH</span><span class="pill st">SNAP: HIGH</span></h3>
+<div class="box f"><h4>Formulas</h4><ul>
+<li>Profit % is on <b>cost</b>; discount % is on <b>marked price</b>. SP = CP(1 + p) = MP(1 − d).</li>
+<li>MP/CP = (1 + p)/(1 − d). Example: 20% discount and 20% profit → MP = 1.5 × CP.</li>
+<li>Same SP, one at +x% and one at −x% → overall a loss of <span class="m">x²/100 %</span>.</li>
+<li>"Buy n, get m free" → discount = m/(n + m). Giving 13 for the price of 12 → price per item × 12/13.</li>
+<li>Cheating on weight: profit factor = (what you charge for)/(what you give). Combine factors by multiplying.</li>
+</ul></div>
+<div class="ex"><p class="q"><span class="src">CAT 2024 S1</span><span class="ty">Cost and price both change.</span> Price set for 40% profit. Had cost been 40% less and price ₹5 less, profit would be 50%. Original price?</p>
+<div class="a">CP = c, SP = 1.4c. New: 1.4c − 5 = 1.5 × 0.6c = 0.9c → c = 10. SP = <span class="k">₹14</span></div></div>
+<div class="ex"><p class="q"><span class="src">CAT 2023 S1</span><span class="ty">Equal selling prices.</span> A and B sold at the same price: A at 20% profit, B at 10% loss. Both prices are raised (still equal) so B makes 10% profit. Profit on A now?</p>
+<div class="a">Price 1: CP_A = 1/1.2, CP_B = 1/0.9. New price = 1.1/0.9. Profit on A = (1.1/0.9) × 1.2 − 1 = 46.7% → <span class="k">≈ 47%</span></div></div>
+<div class="ex"><p class="q"><span class="src">CAT 2024 S3</span><span class="ty">Discount saves an amount.</span> Marked for 20% profit. A 10% discount saves the buyer ₹15. Seller's profit?</p>
+<div class="a">MP = 150, cost = 150/1.2 = 125, sold at 135 → <span class="k">₹10</span></div></div>
+<div class="ex"><p class="q"><span class="src">CAT 2025 S2</span><span class="ty">Double the discount.</span> Cost ₹1650, 20% profit after a discount. Doubling the discount leaves ₹110 profit. At what discount rate does profit % equal discount %?</p>
+<div class="a">SP 1980 and 1760 → M·d = 220, M = 2200. 2200(1 − x) = 1650(1 + x) → x ≈ 14.3% → <span class="k">14</span></div></div>
+<div class="ex"><p class="q"><span class="src">CAT 2025 S1</span><span class="ty">Free items.</span> 22% discount on MP and 13 chairs for the price of 12 still gives 26% profit. Cost ₹100 each. MP?</p>
+<div class="a">12 × 0.78M = 1.26 × 1300 → 9.36M = 1638 → <span class="k">M = 175</span></div></div>
+<div class="ex"><p class="q"><span class="src">CAT 2023 S3</span><span class="ty">Cheating on length.</span> Buys at ₹100/m but gets 105 cm per metre. Sells at ₹110/m with a 5% discount, giving only 95 cm per metre. Profit?</p>
+<div class="a">Cost per real metre = 100/1.05. Revenue per real metre = 110 × 0.95/0.95 = 110. 110 × 1.05/100 − 1 = <span class="k">15.5%</span></div></div>
+<div class="ex"><p class="q"><span class="src">CAT 2024 S2</span><span class="ty">Chain of sales.</span> Bina loses 19% selling to Shyam at ₹4860. Selling at Hari's purchase price would have given her 17% profit. Shyam's profit?</p>
+<div class="a">Bina's cost = 4860/0.81 = 6000. Hari paid 6000 × 1.17 = 7020. Profit = 7020 − 4860 = <span class="k">₹2160</span></div></div>
+
+<h4>Extra practice for your weak spot</h4>
+<div class="ex"><p class="q"><span class="src">PRACTICE</span>An item is marked 40% above cost and sold at a 20% discount. Profit %?</p>
+<div class="a">Multiply factors: 1.4 × 0.8 = 1.12. <span class="k">12% profit</span></div></div>
+<div class="ex"><p class="q"><span class="src">PRACTICE</span>Two items are sold for ₹1200 each, one at 20% profit and the other at 20% loss. Overall result?</p>
+<div class="a">Same SP, same % gain and loss → always a loss of x²/100 = 400/100. (Costs 1000 + 1500 = 2500 vs SP 2400.) <span class="k">4% loss</span></div></div>
+<div class="ex"><p class="q"><span class="src">PRACTICE</span>A shopkeeper sells at cost price but uses a 900 g weight for 1 kg. Profit %?</p>
+<div class="a">Profit = (true − false)/false = 100/900. <span class="k">11.11%</span></div></div>
+<div class="ex"><p class="q"><span class="src">PRACTICE</span>Successive discounts of 20% and 10% equal what single discount?</p>
+<div class="a">1 − 0.8 × 0.9 = 0.28. Shortcut: a + b − ab/100 = 30 − 2. <span class="k">28%</span></div></div>
+<div class="ex"><p class="q"><span class="src">PRACTICE</span>Selling at ₹840 gives a 16% loss. At what price should it be sold for a 10% profit?</p>
+<div class="a">CP = 840/0.84 = 1000 → 1000 × 1.1. <span class="k">₹1100</span></div></div>
+<div class="ex"><p class="q"><span class="src">PRACTICE</span>A sells to B at 10% profit, B sells to C at 20% profit, and C pays ₹1320. What did A pay?</p>
+<div class="a">Chain of factors: 1320/(1.1 × 1.2) = 1320/1.32. <span class="k">₹1000</span></div></div>
+<div class="ex"><p class="q"><span class="src">PRACTICE</span>After a 25% discount a seller still makes 5% profit. By what % above cost was it marked?</p>
+<div class="a">Let cost = 1: M × 0.75 = 1.05 → M = 1.4. <span class="k">40%</span></div></div>
+<div class="box x"><h4>In XAT</h4><p>XAT 2024 had a food-stall pricing question and a set on discount coupons; 2023 had a buy-at-discount, sell-at-discount question. Expect one pricing or optimisation question and one in a set.</p><div class="ex"><p class="q"><span class="src">XAT-STYLE</span>A shopkeeper marks goods 40% above cost and gives two successive discounts, 10% and x%. His profit is 13.4%. Find x.</p><p class="opt">A. 8 &nbsp; B. 10 &nbsp; C. 12 &nbsp; D. 12.5 &nbsp; E. None of the other options is correct</p><div class="a">Cost 100 → marked 140 → after 10%: 126. 126 × (1 − x/100) = 113.4 → <span class="k">x = 10 (B)</span></div></div><div class="ex"><p class="q"><span class="src">XAT-STYLE</span>A stall sells 300 plates a day at ₹160. Each ₹10 increase loses 15 plates a day. Each plate costs ₹100. Which price gives the highest daily profit?</p><p class="opt">A. ₹200 &nbsp; B. ₹210 &nbsp; C. ₹220 &nbsp; D. ₹230 &nbsp; E. ₹240</p><div class="a">Profit = (60 + 10k)(300 − 15k) = 18,000 + 2,100k − 150k², highest at k = 7 → <span class="k">₹230 (D)</span>, profit ₹25,350.</div></div></div>
+<div class="box s"><h4>In SNAP</h4><p>Mark-up and discount, false weights, "cost of n = selling price of m", successive discounts.</p><div class="ex"><p class="q"><span class="src">SNAP-STYLE</span>The selling price of 12 pens equals the cost price of 15 pens. What is the profit percentage?</p><p class="opt">A. 20% &nbsp; B. 25% &nbsp; C. 30% &nbsp; D. 15%</p><div class="a">Profit = (15 − 12)/12 = <span class="k">25% (B)</span></div></div></div>
+
+<h3 id="q-int">3. Simple and compound interest <span class="pill t1">ARITHMETIC</span><span class="pill">CAT: 11 Qs</span><span class="pill xt">XAT: HIGH</span><span class="pill st">SNAP: HIGH</span></h3>
+<div class="box f"><h4>Formulas</h4><ul>
+<li>SI = <span class="m">P·r·t/100</span>. Amount grows by the same amount each year.</li>
+<li>CI amount = <span class="m">P(1 + r/100)ⁿ</span>. Half-yearly: rate r/2, periods 2n. Quarterly: r/4, 4n.</li>
+<li>Value(year 5)/Value(year 3) = (1 + r)². Successive CI amounts form a GP.</li>
+<li>CI − SI for 2 years = <span class="m">P(r/100)²</span>.</li>
+<li>Instalments: loan × (1+r)ⁿ = sum of each instalment grown to the end.</li>
+</ul></div>
+<div class="ex"><p class="q"><span class="src">CAT 2023 S1, 2024 S2</span><span class="ty">Compare two plans.</span> Anil: ₹22,000 for 6 years at 4% p.a. compounded half-yearly. Sunil: same scheme for 5 years, then 10% simple interest for 1 year. Equal final amounts. Sunil's investment?</p>
+<div class="a">22000 × 1.02¹² = P × 1.02¹⁰ × 1.1 → P = 20000 × 1.02² = <span class="k">₹20,808</span></div></div>
+<div class="ex"><p class="q"><span class="src">CAT 2025 S1</span><span class="ty">Find P and r from two SI amounts.</span> ₹13,920 after 3 years and ₹18,960 after 6.5 years at SI. Interest if invested for 2 years compounded half-yearly?</p>
+<div class="a">3.5 years of interest = 5040 → 1440/year. P = 13920 − 4320 = 9600, r = 15%. 9600 × (1.075⁴ − 1) ≈ <span class="k">₹3221</span></div></div>
+<div class="ex"><p class="q"><span class="src">CAT 2024 S3</span><span class="ty">Ratio of values.</span> ₹4000 at CI. Value after 3 years : after 5 years = 25 : 36. Minimum years to exceed ₹20,000?</p>
+<div class="a">(1 + r)² = 36/25 → 1.2. Need 1.2ⁿ > 5: 1.2⁸ ≈ 4.30, 1.2⁹ ≈ 5.16 → <span class="k">9</span></div></div>
+<div class="ex"><p class="q"><span class="src">CAT 2025 S2</span><span class="ty">Instalments.</span> ₹1000 loan repaid by ₹530 after year 1 and ₹594 after year 2, CI. Rate?</p>
+<div class="a">Try 8%: 1000 → 1080 − 530 = 550 → 550 × 1.08 = 594 ✓ → <span class="k">8%</span></div></div>
+<div class="ex"><p class="q"><span class="src">CAT 2023 S2</span><span class="ty">Part repayment.</span> ₹2 lakh at 8% compounded half-yearly. Repays ₹10,320 after year 1 and clears the rest after year 3. Total interest?</p>
+<div class="a">200000 × 1.04² = 216320 − 10320 = 206000. × 1.04⁴ ≈ 240991. Paid 251311 → interest <span class="k">≈ ₹51,311</span></div></div>
+<div class="ex"><p class="q"><span class="src">CAT 2024 S1</span><span class="ty">SI chain.</span> ₹10,000 at 5% SI for t years, then the whole amount at 6% SI for 5 years. Interests in ratio 10 : 13. Find t.</p>
+<div class="a">500t : 0.3(10000 + 500t) = 10 : 13 → 6500t = 30000 + 1500t → <span class="k">t = 6</span></div></div>
+<div class="box x"><h4>In XAT</h4><p>XAT 2025 opened with an interest-on-balance question and 2026 had a three-question loan set. Know equal instalments and part-payment questions.</p><div class="ex"><p class="q"><span class="src">XAT-STYLE</span>₹50,000 is borrowed at 10% a year, compounded yearly, and repaid in two equal instalments at the end of years 1 and 2. What is each instalment, to the nearest rupee?</p><p class="opt">A. ₹27,500 &nbsp; B. ₹28,810 &nbsp; C. ₹29,000 &nbsp; D. ₹30,250 &nbsp; E. ₹31,000</p><div class="a">50,000 = x/1.1 + x/1.21 = 2.1x/1.21 → x = 60,500/2.1 = <span class="k">₹28,810 (B)</span></div></div></div>
+<div class="box s"><h4>In SNAP</h4><p>SI rate and time, CI vs SI difference, "doubles in n years".</p><div class="ex"><p class="q"><span class="src">SNAP-STYLE</span>What is the difference between compound and simple interest on ₹10,000 for 2 years at 10% a year?</p><p class="opt">A. ₹50 &nbsp; B. ₹100 &nbsp; C. ₹110 &nbsp; D. ₹200</p><div class="a">P(r/100)² = 10,000 × 0.01 = <span class="k">₹100 (B)</span></div></div></div>
+
+<h3 id="q-ratio">4. Ratio, proportion and variation <span class="pill t1">ARITHMETIC</span><span class="pill">CAT: 10 Qs</span><span class="pill wk">YOUR WEAK SPOT</span><span class="pill xt">XAT: MEDIUM</span><span class="pill st">SNAP: HIGH</span></h3>
+<div class="box f"><h4>Formulas</h4><ul>
+<li>Write a ratio a : b as <span class="m">ak, bk</span>; then use the second condition to find k.</li>
+<li>Moving x from A to B keeps the total fixed. Use the total as the anchor.</li>
+<li>Combine A:B and B:C by making B equal (LCM).</li>
+<li>Direct variation y = kx; with a square, y = kx². Find k from one data point.</li>
+<li>Savings = income − expenditure. Write incomes and expenditures with separate multipliers if needed.</li>
+</ul></div>
+<div class="ex"><p class="q"><span class="src">CAT 2025 S3</span><span class="ty">Shift between two boxes.</span> Coins in A : B = 17 : 7. After 108 move from A to B, 37 : 20. How many more must move to make it 1 : 1?</p>
+<div class="a">(17k − 108)/(7k + 108) = 37/20 → k = 76. Total 1824, A now 1184 → move 1184 − 912 = <span class="k">272</span></div></div>
+<div class="ex"><p class="q"><span class="src">CAT 2025 S2</span><span class="ty">Two-stage change.</span> Shifts 13 : 9. After 21 move morning → afternoon, 19 : 14. New students join in 3 : 8 and the ratio becomes 5 : 4. New students?</p>
+<div class="a">k = 63 → 798 and 588. (798 + 3t)/(588 + 8t) = 5/4 → t = 9 → 11t = <span class="k">99</span></div></div>
+<div class="ex"><p class="q"><span class="src">CAT 2023 S2</span><span class="ty">Variation.</span> Price ∝ (weight)². A stone of 18 units breaks into 4 pieces with distinct whole weights. The gap between the highest and lowest possible total price is ₹2,88,000. Original price?</p>
+<div class="a">Max Σw² = 1+4+9+144 = 158 (1,2,3,12). Min = 9+16+25+36 = 86 (3,4,5,6). 72k = 288000 → k = 4000. Price = 4000 × 324 = <span class="k">₹12,96,000</span></div></div>
+<div class="ex"><p class="q"><span class="src">CAT 2025 S2</span><span class="ty">Income, expense, savings.</span> Expenditures L : M = 2 : 3. L's income : M's expenditure = 6 : 7. Savings 4 : 9. Incomes?</p>
+<div class="a">Expenses 2k, 3k. L's income 18k/7 → saves 4k/7. M saves 9k/7 → income 30k/7. Ratio <span class="k">3 : 5</span></div></div>
+<div class="ex"><p class="q"><span class="src">CAT 2024 S1</span><span class="ty">Ratio after selling.</span> 187 fruits; apples : mangoes = 5 : 2. Sells 75 apples, 26 mangoes, half the oranges; unsold apples : oranges = 3 : 2. Unsold total?</p>
+<div class="a">Apples 5k, mangoes 2k, oranges 187 − 7k. 4(5k − 75) = 3(187 − 7k) → k = 21. Unsold 30 + 16 + 20 = <span class="k">66</span></div></div>
+
+<h4>Extra practice for your weak spot</h4>
+<div class="ex"><p class="q"><span class="src">PRACTICE</span>a : b = 2 : 3 and b : c = 4 : 5. Find a : b : c.</p>
+<div class="a">Make b the same: multiply the first by 4 and the second by 3 → 8 : 12 and 12 : 15. <span class="k">8 : 12 : 15</span></div></div>
+<div class="ex"><p class="q"><span class="src">PRACTICE</span>₹7800 is shared among A, B, C so that 2A = 3B = 4C. What is A's share?</p>
+<div class="a">Set 2A = 3B = 4C = 12k → A = 6k, B = 4k, C = 3k. 13k = 7800 → k = 600. <span class="k">₹3600</span></div></div>
+<div class="ex"><p class="q"><span class="src">PRACTICE</span>Incomes are in the ratio 5 : 4 and expenses 3 : 2. Each saves ₹2000. Find the incomes.</p>
+<div class="a">5x − 3y = 2000 and 4x − 2y = 2000 → x = y = 1000. <span class="k">₹5000 and ₹4000</span></div></div>
+<div class="ex"><p class="q"><span class="src">PRACTICE</span>What number added to each of 6, 14, 18 and 38 makes them proportional?</p>
+<div class="a">(6 + x)(38 + x) = (14 + x)(18 + x) → 228 + 44x = 252 + 32x. Check: 8 : 16 = 20 : 40. Or test the options. <span class="k">2</span></div></div>
+<div class="ex"><p class="q"><span class="src">PRACTICE</span>A bag has ₹1, 50 p and 25 p coins in the ratio 2 : 3 : 4, worth ₹180 in all. How many 25 p coins?</p>
+<div class="a">One 'set' (2 + 3 + 4 coins) is worth 2 + 1.5 + 1 = ₹4.5. 180/4.5 = 40 sets → 4 × 40. <span class="k">160</span></div></div>
+<div class="box x"><h4>In XAT</h4><p>Usually inside a longer problem: partnerships, wages, sharing a bill, or the ratios in a DI set.</p><div class="ex"><p class="q"><span class="src">XAT-STYLE</span>A and B start a business with ₹40,000 and ₹60,000. After 4 months A adds ₹20,000. The year's profit is ₹34,000. What is A's share?</p><p class="opt">A. ₹14,000 &nbsp; B. ₹15,000 &nbsp; C. ₹16,000 &nbsp; D. ₹17,000 &nbsp; E. ₹18,000</p><div class="a">Capital × months: A = 40k × 4 + 60k × 8 = 640k; B = 60k × 12 = 720k. A's share = 640/1360 × 34,000 = <span class="k">₹16,000 (C)</span></div></div></div>
+<div class="box s"><h4>In SNAP</h4><p>Ages, partnership, dividing an amount in a ratio, coins of different values. Very common and quick.</p><div class="ex"><p class="q"><span class="src">SNAP-STYLE</span>The ages of two sisters are in the ratio 3 : 5. In 6 years the ratio will be 2 : 3. What are their ages now?</p><p class="opt">A. 12, 20 &nbsp; B. 18, 30 &nbsp; C. 15, 25 &nbsp; D. 21, 35</p><div class="a">(3x + 6)/(5x + 6) = 2/3 → 9x + 18 = 10x + 12 → x = 6: <span class="k">18 and 30 (B)</span></div></div></div>
+
+<h3 id="q-mix">5. Mixtures and alligation <span class="pill t1">ARITHMETIC</span><span class="pill">CAT: 12 Qs</span><span class="pill xt">XAT: MEDIUM</span><span class="pill st">SNAP: MEDIUM</span></h3>
+<div class="box f"><h4>Formulas</h4><ul>
+<li><b>Alligation:</b> mixing a cheaper c and a dearer d to get mean m: quantity ratio = <span class="m">(d − m) : (m − c)</span>.</li>
+<li><b>Replacement:</b> remove x from V and refill with the other liquid, n times. What remains of the original = <span class="m">V(1 − x/V)ⁿ</span>.</li>
+<li>Track the <b>pure</b> component (acid, milk). Adding water changes only the total.</li>
+<li>Price of a mixture is a weighted average of the prices of its parts.</li>
+</ul></div>
+<div class="ex"><p class="q"><span class="src">CAT 2024 S1</span><span class="ty">Repeated replacement.</span> A glass of milk; two-thirds poured out and replaced with water, four times in all. Milk : water?</p>
+<div class="a">Milk left = (1/3)⁴ = 1/81 → <span class="k">1 : 80</span></div></div>
+<div class="ex"><p class="q"><span class="src">CAT 2023 S2</span><span class="ty">How many replacements.</span> 40 L milk; replace 4 L with water each time. Smallest number of times until milk < water?</p>
+<div class="a">40 × 0.9ⁿ < 20 → 0.9ⁿ < 0.5. 0.9⁶ ≈ 0.53, 0.9⁷ ≈ 0.48 → <span class="k">7</span></div></div>
+<div class="ex"><p class="q"><span class="src">CAT 2023 S1</span><span class="ty">Two replacements, ratio given.</span> Coffee replaced twice by cocoa; final coffee : cocoa = 16 : 9. Cocoa in first mix : second mix?</p>
+<div class="a">(1 − f)² = 16/25 → f = 1/5. Cocoa 1/5 then 9/25 → <span class="k">5 : 9</span></div></div>
+<div class="ex"><p class="q"><span class="src">CAT 2024 S2</span><span class="ty">Add water, then acid.</span> Add 2 L water → 50% acid. Then add 15 L acid → 80% acid. Original water : acid?</p>
+<div class="a">a = w + 2 and a + 15 = 0.8(a + w + 17) → a + 7 = 4w. w = 3, a = 5 → <span class="k">3 : 5</span></div></div>
+<div class="ex"><p class="q"><span class="src">CAT 2025 S2</span><span class="ty">Prices of two mixtures.</span> Mixture with 16% coffee costs ₹240/kg; with 36% coffee ₹320/kg. A new mix costs ₹376/kg. Coffee in 10 kg?</p>
+<div class="a">20% more coffee adds ₹80 → coffee − cocoa = ₹400/kg. Cocoa = 240 − 0.16 × 400 = 176. 176 + 400f = 376 → f = 0.5 → <span class="k">5 kg</span></div></div>
+<div class="ex"><p class="q"><span class="src">CAT 2025 S3</span><span class="ty">Two-vessel transfer.</span> A: 60 L alcohol, B: 60 L water. V litres A → B, stir, V litres back. A now has alcohol : water = 15 : 4. Find V.</p>
+<div class="a">A ends with alcohol 3600/(60 + V) and water 60V/(60 + V) → ratio 60 : V = 15 : 4 → <span class="k">V = 16</span></div></div>
+<div class="ex"><p class="q"><span class="src">CAT 2025 S1</span><span class="ty">Three-step replacement.</span> 200 L, 30% acid. Replace 20% with water, then 10% with acid, then 15% with water. Final acid %?</p>
+<div class="a">60 → 48 → 48 × 0.9 + 20 = 63.2 → 63.2 × 0.85 = 53.72 L → <span class="k">≈ 27%</span></div></div>
+<div class="box x"><h4>In XAT</h4><p>XAT 2023 had a water-lime-sugar mixture. Alligation is the fastest tool.</p><div class="ex"><p class="q"><span class="src">XAT-STYLE</span>Jar A has milk and water in the ratio 7 : 3; jar B in the ratio 2 : 3. How many litres from A must be mixed with 10 litres from B to get milk and water in the ratio 3 : 2?</p><p class="opt">A. 10 &nbsp; B. 15 &nbsp; C. 20 &nbsp; D. 25 &nbsp; E. 30</p><div class="a">Milk fractions 0.7 and 0.4, target 0.6. A : B = 0.2 : 0.1 = 2 : 1 → <span class="k">20 litres (C)</span></div></div></div>
+<div class="box s"><h4>In SNAP</h4><p>Alligation and repeated replacement.</p><div class="ex"><p class="q"><span class="src">SNAP-STYLE</span>A can holds 40 litres of milk. 4 litres are taken out and replaced with water, and this is done twice. How much milk is left?</p><p class="opt">A. 32 L &nbsp; B. 32.4 L &nbsp; C. 33 L &nbsp; D. 34.2 L</p><div class="a">40 × (1 − 4/40)² = 40 × 0.81 = <span class="k">32.4 L (B)</span></div></div></div>
+
+<h3 id="q-avg">6. Averages <span class="pill t1">ARITHMETIC</span><span class="pill">CAT: 17 Qs: the most common arithmetic topic</span><span class="pill wk">YOUR WEAK SPOT</span><span class="pill xt">XAT: MEDIUM</span><span class="pill st">SNAP: HIGH</span></h3>
+<div class="box f"><h4>Formulas</h4><ul>
+<li>Sum = average × count. Work with <b>sums</b>, not averages.</li>
+<li>A newcomer changes the average by (newcomer − old average)/(new count).</li>
+<li>Weighted average of groups = Σ(count × avg)/Σcount. Overlapping groups: add the sums and subtract the overlap.</li>
+<li>Average of an AP = (first + last)/2.</li>
+</ul></div>
+<div class="ex"><p class="q"><span class="src">CAT 2024 S1</span><span class="ty">Chain of averages.</span> Avg of first 2 is 1 more than the 1st; avg of first 3 is 2 more than avg of first 2; avg of 4 is 3 more than avg of 3. Largest − smallest?</p>
+<div class="a">b = a + 2; first-3 avg = a + 3 → c = a + 7; first-4 avg = a + 6 → d = a + 15 → <span class="k">15</span></div></div>
+<div class="ex"><p class="q"><span class="src">CAT 2024 S2</span><span class="ty">Overlapping groups.</span> 40 employees. Avg of first 30 = 40k, last 30 = 60k, first 10 + last 10 = 50k. Next year the first 10 go up 100%, the last 10 up 200%. New overall avg?</p>
+<div class="a">F + M = 12L, M + L = 18L, F + L = 10L → F = 2L, M = 10L, L = 8L. New: 4 + 10 + 24 = 38L ÷ 40 = <span class="k">₹95,000</span></div></div>
+<div class="ex"><p class="q"><span class="src">CAT 2023 S3</span><span class="ty">Newcomer.</span> D joins A, B, C and the avg drops by x. If E joins instead, it rises by 2x. E is 12 kg heavier than D. Find x.</p>
+<div class="a">(E − D)/4 = 3x → 3 = 3x → <span class="k">x = 1</span></div></div>
+<div class="ex"><p class="q"><span class="src">CAT 2023 S1</span><span class="ty">Range of totals.</span> 4 girls + 6 boys average 24; all girls equal, all boys equal; boy ≤ girl ≤ 2 × boy. How many integer values can the total of 2 girls and 6 boys take?</p>
+<div class="a">2g + 3b = 120 → b from 120/7 to 24. Total = 120 + 3b from 171.4 to 192 → integers 172–192 = <span class="k">21</span></div></div>
+<div class="ex"><p class="q"><span class="src">CAT 2025 S2</span><span class="ty">Day-wise averages.</span> Avg 60 for the first 7 days, 63 for 8 days. Day 9 sells 11 less than day 8, and days 2–9 average 66. Day 1?</p>
+<div class="a">Day 8 = 504 − 420 = 84, day 9 = 73. Days 1–9 = 577; days 2–9 = 528 → <span class="k">49</span></div></div>
+<div class="ex"><p class="q"><span class="src">CAT 2025 S3</span><span class="ty">Group raise.</span> 5 managers + 25 engineers average ₹60,000. A 20% raise for managers only lifts the overall average by 5%. Engineers' average?</p>
+<div class="a">5% of 18L = 90,000 = 20% of managers' total → 4.5L. Engineers 13.5L ÷ 25 = <span class="k">₹54,000</span></div></div>
+<div class="ex"><p class="q"><span class="src">CAT 2024 S3</span><span class="ty">Change some numbers.</span> Three numbers average 28. Smallest +7, largest −10: the new mean is 2 more than the middle, and largest − smallest = 64. Original largest?</p>
+<div class="a">New mean 27 = middle + 2 → b = 25. c − a = 81 and a + c = 59 → <span class="k">c = 70</span></div></div>
+
+<h4>Extra practice for your weak spot</h4>
+<div class="ex"><p class="q"><span class="src">PRACTICE</span>The average of 5 numbers is 24. After one number is removed, the average of the rest is 22. What number was removed?</p>
+<div class="a">Work with totals, never averages: 5 × 24 − 4 × 22 = 120 − 88. <span class="k">32</span></div></div>
+<div class="ex"><p class="q"><span class="src">PRACTICE</span>A batsman's average after 20 innings is 42. He scores 84 in the 21st innings. What is his new average?</p>
+<div class="a">Shortcut: the new score is 42 above the average, spread over 21 innings → rise of 42/21 = 2. <span class="k">44</span></div></div>
+<div class="ex"><p class="q"><span class="src">PRACTICE</span>A class of 40 students has an average weight of 50 kg. When the teacher is included, the average rises by 0.5 kg. What does the teacher weigh?</p>
+<div class="a">Teacher = old average + (new count × rise) = 50 + 41 × 0.5. <span class="k">70.5 kg</span></div></div>
+<div class="ex"><p class="q"><span class="src">PRACTICE</span>The average of 11 results is 50. The first 6 average 49 and the last 6 average 52. What is the 6th result?</p>
+<div class="a">The 6th is counted twice: 6 × 49 + 6 × 52 − 11 × 50 = 294 + 312 − 550. <span class="k">56</span></div></div>
+<div class="ex"><p class="q"><span class="src">PRACTICE</span>Section A (30 students) averages 60 and section B (20 students) averages 75. What is the combined average?</p>
+<div class="a">Weighted average = (30 × 60 + 20 × 75)/50 = 3300/50. Check: it lies nearer 60 because A is bigger. <span class="k">66</span></div></div>
+<div class="ex"><p class="q"><span class="src">PRACTICE</span>The average of 7 consecutive odd numbers is 33. What is the largest?</p>
+<div class="a">For an evenly spaced list the average is the middle term. Middle = 33, three steps of 2 above it: 33 + 6. <span class="k">39</span></div></div>
+<div class="ex"><p class="q"><span class="src">PRACTICE</span>The average age of 8 men rises by 2 years when two of them, aged 21 and 23, are replaced by two women. What is the average age of the women?</p>
+<div class="a">Total rises by 8 × 2 = 16. Women's total = 21 + 23 + 16 = 60, so each averages 30. <span class="k">30</span></div></div>
+<div class="box x"><h4>In XAT</h4><p>XAT 2025 had a set on employee ratings and 2023 asked about the averages of five students' marks. Always switch to sums.</p><div class="ex"><p class="q"><span class="src">XAT-STYLE</span>Ten employees have an average rating of 42. Without the top-rated employee the average is 40. Without the lowest-rated one as well, the remaining eight average 41. What is the difference between the highest and lowest ratings?</p><p class="opt">A. 24 &nbsp; B. 26 &nbsp; C. 28 &nbsp; D. 30 &nbsp; E. 32</p><div class="a">420 − 360 = 60 (top); 360 − 328 = 32 (lowest). <span class="k">28 (C)</span></div></div></div>
+<div class="box s"><h4>In SNAP</h4><p>Removing or adding one value, average age of a family or team, average speed.</p><div class="ex"><p class="q"><span class="src">SNAP-STYLE</span>The average of five numbers is 20. When one number is removed, the average becomes 18. Which number was removed?</p><p class="opt">A. 22 &nbsp; B. 26 &nbsp; C. 28 &nbsp; D. 30</p><div class="a">100 − 4 × 18 = <span class="k">28 (C)</span></div></div></div>
+
+<h3 id="q-work">7. Time and work, pipes <span class="pill t1">ARITHMETIC</span><span class="pill">CAT: 14 Qs</span><span class="pill wk">YOUR WEAK SPOT</span><span class="pill xt">XAT: LOW</span><span class="pill st">SNAP: HIGH</span></h3>
+<div class="box f"><h4>Formulas</h4><ul>
+<li>Take the total work as the LCM of the times. Rate = work/time. Rates add; a drain pipe is negative.</li>
+<li>Efficiency ratio a : b means time ratio b : a.</li>
+<li>Man-hours: <span class="m">M₁D₁H₁/W₁ = M₂D₂H₂/W₂</span>.</li>
+<li>Alternating days: work out one full cycle, then the remainder day by day.</li>
+<li>Work rates in HP ⇔ times in AP.</li>
+</ul></div>
+<div class="ex"><p class="q"><span class="src">CAT 2023 S1</span><span class="ty">HP / AP rates.</span> Daily work of Amal, Sunil, Kamal in HP; Kamal takes twice Amal's time. Amal 4 days + Sunil 9 days + Kamal 16 days = job. Sunil alone?</p>
+<div class="a">Times in AP: T, 1.5T, 2T. 4/T + 9/1.5T + 16/2T = 18/T = 1 → T = 18 → Sunil <span class="k">27 days</span></div></div>
+<div class="ex"><p class="q"><span class="src">CAT 2024 S1</span><span class="ty">Hours × days.</span> Renu: 15 days × 4 h. Seema: 8 days × 5 h. Seema works twice Renu's hours/day; Renu works twice Seema's days. Renu works 2 h/day. Seema's days?</p>
+<div class="a">Work = 60 Renu-hours = 40 Seema-hours. 4d/60 + 4d/40 = 1 → <span class="k">d = 6</span></div></div>
+<div class="ex"><p class="q"><span class="src">CAT 2024 S2</span><span class="ty">Regroup to find rates.</span> A + V = 150 days, V + S = 100 days. A 75 days, then V 135 days, then S 45 days finishes it. If A works daily, V every 2nd day, S every 3rd day, how many days?</p>
+<div class="a">75(A + V) + 15V + 45(V + S) = 1 → V = 1/300, A = 1/300, S = 2/300. Per 6 days: 6 + 3 + 4 = 13 units. 23 cycles = 299 units in 138 days, +1 day → <span class="k">139</span></div></div>
+<div class="ex"><p class="q"><span class="src">CAT 2023 S3</span><span class="ty">"Cannot be" from inequalities.</span> All three together take more than 7 days; R + G take less than 15 days. All work 6 days, then Rakshita alone 3 days. Her time alone cannot be?</p>
+<div class="a">6(r₁ + r₃) + 9r₂ = 1. r₁ + r₃ > 1/15 → T > 15. R < 1/7 → T < 21. Options 16, 21, 20, 17 → <span class="k">21</span></div></div>
+<div class="ex"><p class="q"><span class="src">CAT 2025 S2</span><span class="ty">Efficiency multiples.</span> Ankita = 2 × Bipin = 4 × Chandan. All start; Bipin leaves after 20 days; done in 60 days. Chandan alone?</p>
+<div class="a">Rates 4c, 2c, c. 20 × 7c + 40 × 5c = 340c = 1 → <span class="k">340 days</span></div></div>
+<div class="ex"><p class="q"><span class="src">CAT 2024 S3</span><span class="ty">Rotation.</span> Sam 20 days; Mohit 2× Sam and 3× Ayna. Days rotate S+M, S+A, M+A. Sam's share of the work?</p>
+<div class="a">Per 60 units: S 3, M 6, A 2. Cycle = 22. After 6 days 44; day 7 (+9) 53; day 8 (+5) 58; day 9 finishes. Sam worked 6 days × 3 = 18/60 = <span class="k">3/10</span></div></div>
+<div class="ex"><p class="q"><span class="src">CAT 2025 S1</span><span class="ty">Cheapest within a deadline.</span> A, V, T take 24, 21, 15 days and charge ₹2160, 2400, 2160 per day. Done in ≤ 10 days, minimum cost?</p>
+<div class="a">Whole-task cost: A 51840, V 50400, T 32400. T for 10 days does 2/3 (₹21,600); V does 1/3 in 7 days (₹16,800) → <span class="k">₹38,400</span></div></div>
+<div class="ex"><p class="q"><span class="src">CAT 2025 S3</span><span class="ty">Pipe ratios.</span> Pipe flow rates 4 : 9 : 36; A alone fills in 15 h. All three together, in minutes?</p>
+<div class="a">Time = 15 × 4/49 h = 3600/49 min ≈ <span class="k">73</span></div></div>
+
+<h4>Extra practice for your weak spot</h4>
+<div class="ex"><p class="q"><span class="src">PRACTICE</span>A can finish a job in 12 days and B in 18. How long together?</p>
+<div class="a">Use LCM = 36 units: A does 3/day, B 2/day → 36/5. <span class="k">7.2 days</span></div></div>
+<div class="ex"><p class="q"><span class="src">PRACTICE</span>A and B together take 10 days; A alone takes 15. How long does B take alone?</p>
+<div class="a">LCM 30: together 3/day, A 2/day → B 1/day. <span class="k">30 days</span></div></div>
+<div class="ex"><p class="q"><span class="src">PRACTICE</span>Pipe A fills a tank in 20 min, pipe B in 30 min, and pipe C empties it in 15 min. All three are opened. Time to fill?</p>
+<div class="a">LCM 60 units: +3 +2 −4 = 1 unit/min. <span class="k">60 min</span></div></div>
+<div class="ex"><p class="q"><span class="src">PRACTICE</span>12 men can finish a job in 20 days. They work for 5 days and then 3 men leave. Total days taken?</p>
+<div class="a">Work = 240 man-days. Done 60, left 180 with 9 men = 20 more days → 5 + 20. <span class="k">25 days</span></div></div>
+<div class="ex"><p class="q"><span class="src">PRACTICE</span>A is twice as efficient as B. Together they finish in 14 days. How long would A take alone?</p>
+<div class="a">Rates 2 : 1, total 3 units/day × 14 = 42 units → A: 42/2. <span class="k">21 days</span></div></div>
+<div class="ex"><p class="q"><span class="src">PRACTICE</span>A alone takes 10 days and B 15. Working together they earn ₹5000. What is A's share?</p>
+<div class="a">Wages split in the ratio of work done = ratio of rates = 3 : 2 (LCM 30). <span class="k">₹3000</span></div></div>
+<div class="box x"><h4>In XAT</h4><p>Less common in recent XAT papers, but appears inside sets (scheduling who works when).</p><div class="ex"><p class="q"><span class="src">XAT-STYLE</span>A can finish a job in 12 days and B in 18 days. They start together, but A leaves 3 days before the job is finished. How many days does it take in all?</p><p class="opt">A. 8 &nbsp; B. 9 &nbsp; C. 10 &nbsp; D. 10.5 &nbsp; E. 12</p><div class="a">(T − 3)/12 + T/18 = 1 → 5T = 45 → <span class="k">T = 9 (B)</span></div></div></div>
+<div class="box s"><h4>In SNAP</h4><p>Pipes and cisterns, people working together, efficiency. Usually one question.</p><div class="ex"><p class="q"><span class="src">SNAP-STYLE</span>Pipe A fills a tank in 6 hours and pipe B empties it in 9 hours. If both are opened together, how long does it take to fill the empty tank?</p><p class="opt">A. 12 h &nbsp; B. 15 h &nbsp; C. 18 h &nbsp; D. 3.6 h</p><div class="a">1/6 − 1/9 = 1/18 → <span class="k">18 hours (C)</span></div></div></div>
+
+<h3 id="q-tsd">8. Time, speed and distance <span class="pill t1">ARITHMETIC</span><span class="pill">CAT: 15 Qs</span><span class="pill wk">YOUR WEAK SPOT</span><span class="pill xt">XAT: HIGH</span><span class="pill st">SNAP: HIGH</span></h3>
+<div class="box f"><h4>Formulas</h4><ul>
+<li>D = S × T. km/h → m/s multiply by 5/18.</li>
+<li>Same distance: speed ratio = inverse of time ratio. Average speed for equal distances = <span class="m">2xy/(x + y)</span>.</li>
+<li>Relative speed: opposite directions add, same direction subtract.</li>
+<li><b>After meeting</b>, if they take t₁ and t₂ to finish: <span class="m">S₁/S₂ = √(t₂/t₁)</span> and time to meet = <span class="m">√(t₁t₂)</span>.</li>
+<li>Boats: downstream b + r, upstream b − r. b = (down + up)/2, r = (down − up)/2.</li>
+<li>"Speed +6 saves 4 h, −6 costs 6 h" type: write (v + a)(t − b) = vt and solve two linear equations.</li>
+</ul></div>
+<div class="ex"><p class="q"><span class="src">CAT 2023 S1</span><span class="ty">After meeting.</span> After meeting, Arvind takes 6 h to reach B and Surbhi 24 h to reach A. Arvind's speed 54 km/h. Distance AB?</p>
+<div class="a">Speed ratio √(24/6) = 2 → Surbhi 27. Meet time √(6 × 24) = 12 h. (54 + 27) × 12 = <span class="k">972 km</span></div></div>
+<div class="ex"><p class="q"><span class="src">CAT 2024 S1</span><span class="ty">Cross, then a time gap.</span> 45 km apart; they cross after 1.5 h; Anil reaches 1 h 15 min after Sunil. Anil's speed?</p>
+<div class="a">Speeds sum to 30. Test options: 12 → 45/12 − 45/18 = 3.75 − 2.5 = 1.25 ✓ → <span class="k">12 km/h</span></div></div>
+<div class="ex"><p class="q"><span class="src">CAT 2024 S3</span><span class="ty">Faster/slower.</span> +6 km/h saves 4 h; −6 km/h costs 6 h. Distance?</p>
+<div class="a">6t − 4v = 24 and v − t = 6 → t = 24, v = 30 → <span class="k">720 km</span></div></div>
+<div class="ex"><p class="q"><span class="src">CAT 2024 S2</span><span class="ty">Schedule.</span> Leaves 9 am. At 60 km/h it is 3.5 h late. Next day it covers 2/3 of the route in 1/3 of the scheduled time and the rest at 40 km/h, on time. Scheduled arrival?</p>
+<div class="a">D/120 = 2T/3 → D = 80T. 80T/60 = T + 3.5 → T = 10.5 h → <span class="k">7:30 pm</span></div></div>
+<div class="ex"><p class="q"><span class="src">CAT 2025 S2</span><span class="ty">Boats.</span> Sneha rows at 6 km/h; 14 km upstream takes 48 min more than downstream. Rita rows at 5 km/h and makes a 100-minute round trip. Total distance?</p>
+<div class="a">14/(6 − r) − 14/(6 + r) = 0.8 → r = 1. Rita: d/4 + d/6 = 5/3 → d = 4 → <span class="k">8 km</span></div></div>
+<div class="ex"><p class="q"><span class="src">CAT 2023 S2</span><span class="ty">Three people meet.</span> Ravi at 40 km/h; Vijay 54 m behind; Ashok 225 m ahead, coming the other way at 50 km/h. Vijay's speed so all three meet together?</p>
+<div class="a">Ravi and Ashok meet in 225/25 = 9 s. Vijay must gain 54 m in 9 s = 6 m/s = 21.6 km/h → <span class="k">61.6 km/h</span></div></div>
+<div class="ex"><p class="q"><span class="src">CAT 2025 S3</span><span class="ty">Stop and speed up.</span> 5 pm to 11 pm. After a 20-min stop he must go 3 km/h faster to be on time; a 30-min stop would need 5 km/h faster. Speed?</p>
+<div class="a">Remaining time T: 3T = v/3 + 1 and 5T = v/2 + 2.5 → <span class="k">v = 15</span></div></div>
+<div class="ex"><p class="q"><span class="src">CAT 2023 S1</span><span class="ty">Odometer puzzle.</span> 8-hour trip, ≤ 110 km/h. Odometer palindromic before and after, ending at 26862. Max average speed?</p>
+<div class="a">Start ≥ 25982. Palindromes 26762, 26662, …, 26062 (25952 too far). 800 km/8 h = <span class="k">100 km/h</span></div></div>
+<div class="ex"><p class="q"><span class="src">CAT 2025 S3</span><span class="ty">Walk and run.</span> Running is 40% faster than walking. Walk B→C = 3.5 h = run B→A. Walk A→B plus run B→C, in minutes?</p>
+<div class="a">BC = 210w, AB = 294w. Walk AB 294 min + run BC 150 min = <span class="k">444</span></div></div>
+
+<h4>Extra practice for your weak spot</h4>
+<div class="ex"><p class="q"><span class="src">PRACTICE</span>A car goes from P to Q at 60 km/h and returns at 40 km/h. Average speed?</p>
+<div class="a">Equal distances → 2ab/(a + b) = 4800/100. Never (60 + 40)/2. <span class="k">48 km/h</span></div></div>
+<div class="ex"><p class="q"><span class="src">PRACTICE</span>A 240 m train passes a pole in 12 s. How long does it take to cross a 360 m platform?</p>
+<div class="a">Speed = 20 m/s. Distance = train + platform = 600 m. <span class="k">30 s</span></div></div>
+<div class="ex"><p class="q"><span class="src">PRACTICE</span>Trains of 150 m and 100 m run towards each other at 54 and 36 km/h. Time to cross each other?</p>
+<div class="a">Opposite → add: 90 km/h = 25 m/s (× 5/18). Distance = 250 m. <span class="k">10 s</span></div></div>
+<div class="ex"><p class="q"><span class="src">PRACTICE</span>A boat goes 30 km downstream in 2 h and 18 km upstream in 2 h. Speed of the stream?</p>
+<div class="a">Down 15, up 9. Boat = (15 + 9)/2 = 12, stream = (15 − 9)/2. <span class="k">3 km/h</span></div></div>
+<div class="ex"><p class="q"><span class="src">PRACTICE</span>Walking at 4/5 of his usual speed, a man is 15 minutes late. What is his usual time?</p>
+<div class="a">Speed × 4/5 → time × 5/4, so the extra quarter of the usual time is 15 min. <span class="k">60 min</span></div></div>
+<div class="ex"><p class="q"><span class="src">PRACTICE</span>A and B are 300 km apart and drive towards each other at 40 and 60 km/h. Where do they meet?</p>
+<div class="a">Time = 300/100 = 3 h. A covers 40 × 3. Distances split in the ratio of speeds, 2 : 3. <span class="k">120 km from A's start</span></div></div>
+<div class="ex"><p class="q"><span class="src">PRACTICE</span>Two runners on a 600 m circular track run at 5 and 7 m/s. When do they first meet if they run in the same direction, and if they run in opposite directions?</p>
+<div class="a">Same direction: track/difference = 600/2. Opposite: track/sum = 600/12. <span class="k">300 s and 50 s</span></div></div>
+<div class="box x"><h4>In XAT</h4><p>Every XAT paper: different speeds in two directions (2026), two paths between gates (2026), a circular pool with a current (2026), dustbins on a circular path (2025), a delayed flight (2024). Draw a timeline.</p><div class="ex"><p class="q"><span class="src">XAT-STYLE</span>A cyclist and a car leave P together for Q, 60 km away. The car is 4 times as fast. It reaches Q, waits 10 minutes, drives back, and meets the cyclist 26 km from P. What is the cyclist's speed?</p><p class="opt">A. 12 km/h &nbsp; B. 15 km/h &nbsp; C. 16 km/h &nbsp; D. 18 km/h &nbsp; E. 20 km/h</p><div class="a">26/v = 94/(4v) + 1/6 → 2.5/v = 1/6 → <span class="k">15 km/h (B)</span></div></div><div class="ex"><p class="q"><span class="src">XAT-STYLE</span>Two runners start together on a 400 m track at 5 m/s and 3 m/s in opposite directions. At how many distinct points do they meet?</p><p class="opt">A. 2 &nbsp; B. 4 &nbsp; C. 6 &nbsp; D. 8 &nbsp; E. 15</p><div class="a">Ratio 5 : 3 → 5 + 3 = <span class="k">8 points (D)</span>. Same direction it would be 5 − 3 = 2.</div></div></div>
+<div class="box s"><h4>In SNAP</h4><p>Trains (pole, platform, two trains), boats and streams, average speed. Learn 1 km/h = 5/18 m/s.</p><div class="ex"><p class="q"><span class="src">SNAP-STYLE</span>A boat goes 16 km/h downstream and 10 km/h upstream. What is the speed of the stream?</p><p class="opt">A. 2 km/h &nbsp; B. 3 km/h &nbsp; C. 4 km/h &nbsp; D. 6 km/h</p><div class="a">(16 − 10)/2 = <span class="k">3 km/h (B)</span></div></div><div class="ex"><p class="q"><span class="src">SNAP-STYLE</span>A 240 m train passes a pole in 12 s. How long does it take to cross a 360 m platform?</p><p class="opt">A. 18 s &nbsp; B. 24 s &nbsp; C. 30 s &nbsp; D. 36 s</p><div class="a">Speed 20 m/s; 600/20 = <span class="k">30 s (C)</span></div></div></div>
+
+<h2 class="qa" id="alg">Algebra</h2>
+<h3 id="q-eq">9. Equations (linear, integer, perfect squares) <span class="pill t1">ALGEBRA</span><span class="pill">CAT: 23 Qs: the most common topic overall</span><span class="pill wk">YOUR WEAK SPOT</span><span class="pill xt">XAT: MEDIUM</span><span class="pill st">SNAP: MEDIUM</span></h3>
+<div class="box f"><h4>Formulas and tricks</h4><ul>
+<li><b>Sum of squares = 0</b> → each square = 0. When you see x², y² and xy terms with a "= 0" or "= negative", try completing squares.</li>
+<li>Two equations, three unknowns, asked for one expression: write it as p(eq 1) + q(eq 2) and match coefficients.</li>
+<li>a₁x + b₁y = c₁, a₂x + b₂y = c₂: <b>infinite</b> solutions if a₁/a₂ = b₁/b₂ = c₁/c₂; <b>none</b> if a₁/a₂ = b₁/b₂ ≠ c₁/c₂.</li>
+<li>Modulus systems: try the sign cases (x ≥ 0 / x < 0) and throw out contradictions.</li>
+<li>Natural-number equations: isolate one variable, use divisibility, test small values.</li>
+</ul></div>
+<div class="ex"><p class="q"><span class="src">CAT 2023 S1</span><span class="ty">Complete the square.</span> x² + (x − 2y − 1)² = −4y(x + y). Find x − 2y.</p>
+<div class="a">(x + 2y)² + (x − 2y − 1)² = 0 → x − 2y = <span class="k">1</span></div></div>
+<div class="ex"><p class="q"><span class="src">CAT 2024 S2</span><span class="ty">Complete the square.</span> 4x² + 4y² − 4xy − 6y + 3 = 0. Find 4x + 5y.</p>
+<div class="a">(2x − y)² + 3(y − 1)² = 0 → y = 1, x = 1/2 → <span class="k">7</span></div></div>
+<div class="ex"><p class="q"><span class="src">CAT 2024 S1</span><span class="ty">Two equations → squares.</span> 4(x² + y² + z²) = a and 4(x − y − z) = 3 + a. Find a.</p>
+<div class="a">Subtract: (2x − 1)² + (2y + 1)² + (2z + 1)² = 0 → x = ½, y = z = −½ → a = <span class="k">3</span></div></div>
+<div class="ex"><p class="q"><span class="src">CAT 2025 S1</span><span class="ty">Linear combination.</span> a − 6b + 6c = 4 and 6a + 3b − 3c = 50. Find 2a + 3b − 3c.</p>
+<div class="a">p(eq 1) + q(eq 2): p + 6q = 2, −6p + 3q = 3 → p = −4/13, q = 5/13. Value = (−16 + 250)/13 = <span class="k">18</span></div></div>
+<div class="ex"><p class="q"><span class="src">CAT 2024 S2</span><span class="ty">Modulus system.</span> |x| + x + y = 15 and x + |y| − y = 20. Find x − y.</p>
+<div class="a">x < 0 and y ≥ 0 both lead to contradictions. So 2x + y = 15, x − 2y = 20 → x = 10, y = −5 → <span class="k">15</span></div></div>
+<div class="ex"><p class="q"><span class="src">CAT 2023 S3</span><span class="ty">Infinitely many solutions.</span> x + y = 4 and (a + 5)x + (b² − 15)y = 8b. Max ab?</p>
+<div class="a">a + 5 = b² − 15 = 2b → b = 5 or −3, a = 5 or −11 → ab = 25 or 33 → <span class="k">33</span></div></div>
+<div class="ex"><p class="q"><span class="src">CAT 2025 S2</span><span class="ty">Natural numbers.</span> Distinct natural a, b, c with 3ac = 8(a + b). Smallest 3a + 2b + c?</p>
+<div class="a">b = a(3c − 8)/8. a = 2, c = 4 → b = 1. 6 + 2 + 4 = <span class="k">12</span></div></div>
+<div class="ex"><p class="q"><span class="src">CAT 2025 S2</span><span class="ty">Factor pairs.</span> Integers m, n with (m + 2n)(2m + n) = 27. Max 2m − 3n?</p>
+<div class="a">Try factor pairs of 27 (including negatives) that give integer m, n: (−9, −3) → m = 1, n = −5 → 2 + 15 = <span class="k">17</span></div></div>
+<div class="ex"><p class="q"><span class="src">CAT 2025 S3</span><span class="ty">Digits as unknowns.</span> 4-digit abcd: a + b + c = 15, b + c + d = 16, c = d + 6. Largest − smallest?</p>
+<div class="a">d = a + 1, d ∈ {2, 3} → 1682 and 2493 → <span class="k">811</span></div></div>
+
+<h4>Extra practice for your weak spot</h4>
+<div class="ex"><p class="q"><span class="src">PRACTICE</span>3 pens and 5 notebooks cost ₹89; 5 pens and 3 notebooks cost ₹79. Price of a pen?</p>
+<div class="a">Add: 8(p + n) = 168 → p + n = 21. Subtract: 2(n − p) = 10 → n − p = 5. <span class="k">₹8</span></div></div>
+<div class="ex"><p class="q"><span class="src">PRACTICE</span>A two-digit number has digit sum 9. Reversing it increases the number by 27. Find it.</p>
+<div class="a">Reversal changes the number by 9 × (difference of digits) → b − a = 3, a + b = 9. <span class="k">36</span></div></div>
+<div class="ex"><p class="q"><span class="src">PRACTICE</span>A father is 3 times his son's age. In 10 years he will be twice the son's age. Son's age now?</p>
+<div class="a">3s + 10 = 2(s + 10) → s = 10. Or test options: 10 and 30 → 20 and 40 ✓. <span class="k">10</span></div></div>
+<div class="box x"><h4>In XAT</h4><p>Linear systems with conditions (2024 asked when a system has a unique solution; 2025 asked what BEST can be said about x and y), and counting integer solutions.</p><div class="ex"><p class="q"><span class="src">XAT-STYLE</span>How many pairs of positive integers (x, y) satisfy 3x + 5y = 100?</p><p class="opt">A. 5 &nbsp; B. 6 &nbsp; C. 7 &nbsp; D. 8 &nbsp; E. 20</p><div class="a">y must be 2, 5, 8, 11, 14 or 17. <span class="k">6 (B)</span></div></div></div>
+<div class="box s"><h4>In SNAP</h4><p>Simple word problems turned into one or two equations.</p><div class="ex"><p class="q"><span class="src">SNAP-STYLE</span>Two numbers add up to 50 and differ by 14. What is the larger number?</p><p class="opt">A. 30 &nbsp; B. 32 &nbsp; C. 34 &nbsp; D. 36</p><div class="a">(50 + 14)/2 = <span class="k">32 (B)</span></div></div></div>
+
+<h3 id="q-quad">10. Quadratic equations <span class="pill t1">ALGEBRA</span><span class="pill">CAT: 14 Qs</span><span class="pill wk">YOUR WEAK SPOT</span><span class="pill xt">XAT: LOW</span><span class="pill st">SNAP: LOW</span></h3>
+<div class="box f"><h4>Formulas</h4><ul>
+<li>ax² + bx + c = 0: sum α + β = <span class="m">−b/a</span>, product αβ = <span class="m">c/a</span>.</li>
+<li>Real roots: D = b² − 4ac ≥ 0; no real roots: D < 0; equal roots: D = 0.</li>
+<li>α² + β² = (α + β)² − 2αβ. 1/α + 1/β = (α + β)/αβ. α³ + β³ = (α + β)³ − 3αβ(α + β). (α − β)² = (α + β)² − 4αβ.</li>
+<li>If r is a known root of a cubic, divide by (x − r) to get the quadratic.</li>
+<li><b>Common root</b> of two quadratics: eliminate x² (multiply and subtract) to get the root directly.</li>
+<li>Integer roots: list factor pairs of the product that add up to the sum.</li>
+</ul></div>
+<div class="ex"><p class="q"><span class="src">CAT 2023 S1</span><span class="ty">Known root of a cubic.</span> x³ + (2r + 1)x² + (4r − 1)x + 2 = 0 has root −2; the other roots are real. Min non-negative integer r?</p>
+<div class="a">= (x + 2)(x² + (2r − 1)x + 1). D ≥ 0: (2r − 1)² ≥ 4 → r ≥ 1.5 → <span class="k">2</span></div></div>
+<div class="ex"><p class="q"><span class="src">CAT 2023 S1</span><span class="ty">Roots become roots of another equation.</span> 2x² − 6x + k = 0 has roots α, β; α + β and αβ are roots of x² + px + p = 0. Find 8(k − p).</p>
+<div class="a">3 + k/2 = −p and 3k/2 = p → k = −3/2, p = −9/4 → 8 × 3/4 = <span class="k">6</span></div></div>
+<div class="ex"><p class="q"><span class="src">CAT 2023 S3</span><span class="ty">Reciprocals of roots.</span> x² + bx + c = 0; difference of reciprocals of roots = 1/3, sum of squares of reciprocals = 5/9. Max b + c?</p>
+<div class="a">u, v reciprocals: uv = 2/9, u + v = ±1 → c = 9/2, b = ∓9/2 → max <span class="k">9</span></div></div>
+<div class="ex"><p class="q"><span class="src">CAT 2024 S2</span><span class="ty">Symmetric expression.</span> 3x² + λx − 1 = 0, 1/α² + 1/β² = 15. Find (α³ + β³)².</p>
+<div class="a">λ² + 6 = 15 → (α + β)² = 1. α³ + β³ = s(s² + 1) = 2s → squared = <span class="k">4</span></div></div>
+<div class="ex"><p class="q"><span class="src">CAT 2024 S1</span><span class="ty">Common root.</span> x² + mx + 9, x² + nx + 17, x² + (m + n)x + 35 share a negative root. 2m + 3n?</p>
+<div class="a">(1st + 2nd) − 3rd: α² − 9 = 0 → α = −3. m = 6, n = 26/3 → 12 + 26 = <span class="k">38</span></div></div>
+<div class="ex"><p class="q"><span class="src">CAT 2025 S1</span><span class="ty">Integer roots.</span> Non-negative k for which x² − 5x + k = 0 has only integer roots?</p>
+<div class="a">Roots add to 5 with product ≥ 0: (0,5), (1,4), (2,3) → k = 0, 4, 6 → <span class="k">3</span></div></div>
+<div class="ex"><p class="q"><span class="src">CAT 2023 S2</span><span class="ty">No real roots, then minimise.</span> Largest integer k with (x − 1)² + 2kx + 11 = 0 having no real roots; min of k/(4y) + 9y for y > 0?</p>
+<div class="a">(k − 1)² < 12 → k = 4. 1/y + 9y ≥ 2√9 = <span class="k">6</span></div></div>
+
+<h4>Extra practice for your weak spot</h4>
+<div class="ex"><p class="q"><span class="src">PRACTICE</span>The roots of x² − 7x + k = 0 differ by 3. Find k.</p>
+<div class="a">(α − β)² = (α + β)² − 4αβ → 9 = 49 − 4k. Roots 5 and 2. <span class="k">10</span></div></div>
+<div class="ex"><p class="q"><span class="src">PRACTICE</span>α and β are roots of x² − 5x + 3 = 0. Find α² + β².</p>
+<div class="a">(α + β)² − 2αβ = 25 − 6. <span class="k">19</span></div></div>
+<div class="ex"><p class="q"><span class="src">PRACTICE</span>For which k does x² + kx + 16 = 0 have equal roots?</p>
+<div class="a">Discriminant = 0 → k² = 64. <span class="k">k = ±8</span></div></div>
+<div class="ex"><p class="q"><span class="src">PRACTICE</span>How many integer values of k make both roots of x² − 6x + k = 0 real and positive?</p>
+<div class="a">Real: 36 − 4k ≥ 0 → k ≤ 9. Both positive: sum 6 > 0 and product k > 0 → k = 1 to 9. <span class="k">9</span></div></div>
+<div class="box x"><h4>In XAT</h4><p>XAT 2024 used the roots of a cubic as radii of circles. Know sum and product of roots.</p><div class="ex"><p class="q"><span class="src">XAT-STYLE</span>For how many values of k does x² − kx + 16 = 0 have two distinct positive integer roots?</p><p class="opt">A. 1 &nbsp; B. 2 &nbsp; C. 3 &nbsp; D. 4 &nbsp; E. 5</p><div class="a">Pairs (1, 16) and (2, 8) give k = 17 and 10; (4, 4) is not distinct. <span class="k">2 (B)</span></div></div></div>
+<div class="box s"><h4>In SNAP</h4><p>Rare: finding roots, or which value satisfies an equation. Substitute the options.</p></div>
+
+<h3 id="q-log">11. Logs, surds and indices <span class="pill t1">ALGEBRA</span><span class="pill">CAT: 14 Qs</span><span class="pill xt">XAT: LOW</span><span class="pill st">SNAP: LOW</span></h3>
+<div class="box f"><h4>Formulas</h4><ul>
+<li>log(ab) = log a + log b; log(aⁿ) = n log a; <span class="m">log_{aᵐ} b = (1/m) log_a b</span>; log_a b = 1/log_b a.</li>
+<li>Chain: <span class="m">log_a b · log_b c · log_c d = log_a d</span>.</li>
+<li>log_a x defined only for x > 0, base > 0 and ≠ 1. log of base <1 (like ¼) is positive only when 0 < x < 1.</li>
+<li>Exponent equations: put t = a^(something) to get a quadratic in t. Remember t > 0.</li>
+<li>Surds: <span class="m">√(a + 2√b) = √x + √y</span> where x + y = a, xy = b. For √a ± √b with a − b known: (√a + √b)(√a − √b) = a − b.</li>
+<li>x + 1/x = t → x² + 1/x² = t² − 2, x³ + 1/x³ = t³ − 3t.</li>
+<li>Match powers: write every base as primes (12 = 2²·3, 20 = 2²·5, 243 = 3⁵) and equate the exponents of each prime.</li>
+</ul></div>
+<div class="ex"><p class="q"><span class="src">CAT 2024 S3</span><span class="ty">Chain of logs.</span> 3ᵃ = 4, 4ᵇ = 5, 5ᶜ = 6, 6ᵈ = 7, 7ᵉ = 8, 8ᶠ = 9. abcdef?</p>
+<div class="a">log₃4 · log₄5 · … · log₈9 = log₃9 = <span class="k">2</span></div></div>
+<div class="ex"><p class="q"><span class="src">CAT 2024 S1</span><span class="ty">Change of base.</span> 4log₁₀x + 4log₁₀₀x + 8log₁₀₀₀x = 13. ⌊x⌋?</p>
+<div class="a">L(4 + 2 + 8/3) = 13 → L = 1.5 → x = 10^1.5 ≈ 31.6 → <span class="k">31</span></div></div>
+<div class="ex"><p class="q"><span class="src">CAT 2023 S2</span><span class="ty">Change of base.</span> log_√3(x) + log_x25/log_x0.008 = 16/3. log₃(3x²)?</p>
+<div class="a">2log₃x − 2/3 = 16/3 → log₃x = 3 → 1 + 6 = <span class="k">7</span></div></div>
+<div class="ex"><p class="q"><span class="src">CAT 2023 S2</span><span class="ty">Exponent → perfect square.</span> 2^(4x²) − 2^(2x²+x+16) + 2^(2x+30) = 0. Sum of x?</p>
+<div class="a">a = 2^(2x²), c = 2^(x+15): (a − c)² = 0 → 2x² = x + 15 → sum = <span class="k">1/2</span></div></div>
+<div class="ex"><p class="q"><span class="src">CAT 2025 S2</span><span class="ty">Substitution.</span> 9^(x²+2x−3) − 4·3^(x²+2x−2) + 27 = 0. Product of all x?</p>
+<div class="a">t² − 12t + 27 = 0 → t = 3 or 9 → x² + 2x − 4 = 0 or x² + 2x − 5 = 0 → (−4)(−5) = <span class="k">20</span></div></div>
+<div class="ex"><p class="q"><span class="src">CAT 2024 S3</span><span class="ty">Sum of x from 10ˣ.</span> 10ˣ + 4/10ˣ = 91/2. Sum of x?</p>
+<div class="a">Product of the t-roots = 4 → x₁ + x₂ = log 4 = <span class="k">2 log₁₀2</span></div></div>
+<div class="ex"><p class="q"><span class="src">CAT 2023 S1</span><span class="ty">Pair of surds.</span> √(5x + 9) + √(5x − 9) = 3(2 + √2). √(10x + 9)?</p>
+<div class="a">Difference of squares 18 → a − b = 18/(sum) = 3(2 − √2). a = 6 → x = 27/5 → √63 = <span class="k">3√7</span></div></div>
+<div class="ex"><p class="q"><span class="src">CAT 2024 S2</span><span class="ty">Same idea.</span> √(x + 6√2) − √(x − 6√2) = 2√2. x?</p>
+<div class="a">Sum = 12√2/(2√2) = 6 → first root = 3 + √2 → x + 6√2 = 11 + 6√2 → <span class="k">11</span></div></div>
+<div class="ex"><p class="q"><span class="src">CAT 2024 S1</span><span class="ty">Square root of a surd.</span> a + b√n is the positive root of 29 − 12√5. Max a + b + n?</p>
+<div class="a">(2√5 − 3)² = 29 − 12√5. Write 2√5 = 1·√20 → −3 + 1 + 20 = <span class="k">18</span></div></div>
+<div class="ex"><p class="q"><span class="src">CAT 2023 S3</span><span class="ty">x + 1/x powers.</span> x⁸ + x⁻⁸ = 47. x⁹ + x⁻⁹?</p>
+<div class="a">Step down: 7 → 3 → x + 1/x = √5. Cube rule twice: 2√5, then (2√5)³ − 3(2√5) = <span class="k">34√5</span></div></div>
+<div class="ex"><p class="q"><span class="src">CAT 2025 S3</span><span class="ty">Match prime powers.</span> 12^(12x)·4^(24x+12)·5^(2y) = 8^(4z)·20^(12x)·243^(3x−6). x + y + z?</p>
+<div class="a">3s: 12x = 15x − 30 → x = 10. 5s: 2y = 120 → y = 60. 2s: 744 = 12z + 240 → z = 42 → <span class="k">112</span></div></div>
+<div class="ex"><p class="q"><span class="src">CAT 2025 S3</span><span class="ty">Variable base.</span> log_(x−3)(x² − 9) = log_(x−3)(x + 1) + 2. Sum of valid x?</p>
+<div class="a">x + 3 = (x − 3)(x + 1) → x² − 3x − 6 = 0. Base needs x > 3, x ≠ 4 → only <span class="k">(3 + √33)/2</span></div></div>
+<div class="box x"><h4>In XAT</h4><p>Rarely asked directly in XAT recently. Revise only the rules in the box above.</p></div>
+<div class="box s"><h4>In SNAP</h4><p>Simplifying powers and surds sometimes appears.</p><div class="ex"><p class="q"><span class="src">SNAP-STYLE</span>If 4^(x + 1) = 64, what is x?</p><p class="opt">A. 1 &nbsp; B. 2 &nbsp; C. 3 &nbsp; D. 4</p><div class="a">64 = 4³ → x + 1 = 3 → <span class="k">x = 2 (B)</span></div></div></div>
+
+<h3 id="q-prog">12. Progressions and series <span class="pill t1">ALGEBRA</span><span class="pill">CAT: 15 Qs</span><span class="pill wk">YOUR WEAK SPOT</span><span class="pill xt">XAT: MEDIUM</span><span class="pill st">SNAP: MEDIUM</span></h3>
+<div class="box f"><h4>Formulas</h4><ul>
+<li>AP: aₙ = a + (n − 1)d; Sₙ = n/2 (2a + (n − 1)d) = n × (first + last)/2. Middle-term trick: a₄ + a₇ + a₁₀ = 3a₇.</li>
+<li>GP: aₙ = arⁿ⁻¹; Sₙ = a(rⁿ − 1)/(r − 1); infinite sum (|r| < 1) = <span class="m">a/(1 − r)</span>. Three GP terms: a/r, a, ar.</li>
+<li>Common terms of two APs form an AP with difference = LCM of the two differences.</li>
+<li>1 + 3 + 5 + … (n terms) = n². 1 + 2 + … + n = n(n + 1)/2. Σn² = n(n + 1)(2n + 1)/6.</li>
+<li>Recurrence aₙ = 2aₙ₋₁ + 3 → add 3 to both sides: aₙ + 3 doubles each time.</li>
+</ul></div>
+<div class="ex"><p class="q"><span class="src">CAT 2024 S1</span><span class="ty">AP condition.</span> x₅ = −4 and 2x₆ + 2x₉ = x₁₁ + x₁₃. x₁₀₀?</p>
+<div class="a">4a + 26d = 2a + 22d → a = −2d. x₅ = 2d = −4 → d = −2, a = 4 → 4 − 198 = <span class="k">−194</span></div></div>
+<div class="ex"><p class="q"><span class="src">CAT 2025 S3</span><span class="ty">AP sums.</span> 4th + 7th + 10th = 99; sum of 14 terms = 497. Sum of first 5?</p>
+<div class="a">a₇ = 33; 7(a₇ + a₈) = 497 → a₈ = 38, d = 5, a = 3 → S₅ = <span class="k">65</span></div></div>
+<div class="ex"><p class="q"><span class="src">CAT 2023 S2</span><span class="ty">Common terms.</span> aₙ = 13 + 6(n − 1), bₙ = 15 + 7(n − 1). Largest 3-digit common term?</p>
+<div class="a">≡ 1 mod 6 and ≡ 1 mod 7 → ≡ 1 mod 42: 42 × 23 + 1 = <span class="k">967</span></div></div>
+<div class="ex"><p class="q"><span class="src">CAT 2023 S3</span><span class="ty">Sum of common terms.</span> aₙ = 46 + 8n, bₙ = 98 + 4n, n ≤ 100. Sum of common terms?</p>
+<div class="a">Common: 102, 110, …, 494 (50 terms) → 50 × 596/2 = <span class="k">14,900</span></div></div>
+<div class="ex"><p class="q"><span class="src">CAT 2025 S2</span><span class="ty">GP from sums.</span> Decreasing GP: a₁ + a₂ + a₃ = 52, a₁a₂ + a₂a₃ + a₃a₁ = 624. Infinite sum?</p>
+<div class="a">The pair-product sum = a₂ × 52 → a₂ = 12. 12/r + 12 + 12r = 52 → r = 1/3, a₁ = 36 → 36/(2/3) = <span class="k">54</span></div></div>
+<div class="ex"><p class="q"><span class="src">CAT 2024 S2</span><span class="ty">Split into two GPs.</span> Σ (1/5)ⁿ[(1/5)ⁿ − (1/7)ⁿ].</p>
+<div class="a">Σ(1/25)ⁿ − Σ(1/35)ⁿ = 1/24 − 1/34 = <span class="k">5/408</span></div></div>
+<div class="ex"><p class="q"><span class="src">CAT 2023 S1</span><span class="ty">Recurrence.</span> a₁ = 2, aₙ = 2aₙ₋₁ + 3. First n with aₙ > 10⁶?</p>
+<div class="a">aₙ + 3 = 5·2ⁿ⁻¹ → 2ⁿ⁻¹ > 200000 → n − 1 = 18 → <span class="k">19</span></div></div>
+<div class="ex"><p class="q"><span class="src">CAT 2025 S1</span><span class="ty">Balance point.</span> In {1, 3, …, 57}, the sum below k equals the sum above k. k?</p>
+<div class="a">Total 29² = 841. (j − 1)² = 841 − j² → j = 21 → k = <span class="k">41</span></div></div>
+<div class="ex"><p class="q"><span class="src">CAT 2024 S1</span><span class="ty">Floor of roots.</span> Σ⌊√n⌋ for n = 1 to 50.</p>
+<div class="a">Value k appears 2k + 1 times: 3 + 10 + 21 + 36 + 55 + 78 + 7×2 = <span class="k">217</span></div></div>
+
+<h4>Extra practice for your weak spot</h4>
+<div class="ex"><p class="q"><span class="src">PRACTICE</span>In an AP the 5th term is 17 and the 12th is 45. Sum of the first 20 terms?</p>
+<div class="a">7d = 28 → d = 4, a = 1. S = 20/2 × (2 + 19 × 4) = 10 × 78. <span class="k">780</span></div></div>
+<div class="ex"><p class="q"><span class="src">PRACTICE</span>The sum of the first n terms of an AP is 3n² + 2n. Find the 10th term.</p>
+<div class="a">Tₙ = Sₙ − Sₙ₋₁ = 320 − 261. Shortcut: Tₙ = 6n − 1 (coefficient of n² doubled). <span class="k">59</span></div></div>
+<div class="ex"><p class="q"><span class="src">PRACTICE</span>A GP has 3rd term 12 and 6th term 96. Sum of the first 8 terms?</p>
+<div class="a">r³ = 8 → r = 2, a = 3. S = 3(2⁸ − 1). <span class="k">765</span></div></div>
+<div class="ex"><p class="q"><span class="src">PRACTICE</span>An infinite GP has first term 5 and sum 20. Find r.</p>
+<div class="a">S = a/(1 − r) → 1 − r = 1/4. <span class="k">3/4</span></div></div>
+<div class="ex"><p class="q"><span class="src">PRACTICE</span>How many multiples of 7 lie between 100 and 500?</p>
+<div class="a">First 105, last 497: (497 − 105)/7 + 1. <span class="k">57</span></div></div>
+<div class="ex"><p class="q"><span class="src">PRACTICE</span>Three numbers in AP have sum 27 and product 504. The largest?</p>
+<div class="a">Take a − d, a, a + d: a = 9, 9(81 − d²) = 504 → d² = 25 → 4, 9, 14. <span class="k">14</span></div></div>
+<div class="ex"><p class="q"><span class="src">PRACTICE</span>Sum of the first 15 odd numbers? Sum of the squares 1² to 10²?</p>
+<div class="a">1 + 3 + … (n terms) = n². Σn² = n(n + 1)(2n + 1)/6 = 10 × 11 × 21/6. <span class="k">225 and 385</span></div></div>
+<div class="box x"><h4>In XAT</h4><p>XAT 2024 had students per class in an AP; XAT 2026 had circle radii in an AP. Usually combined with another topic.</p><div class="ex"><p class="q"><span class="src">XAT-STYLE</span>An auditorium has 20 rows. The first has 15 seats and each row has 2 more than the one in front. How many seats in total?</p><p class="opt">A. 600 &nbsp; B. 640 &nbsp; C. 680 &nbsp; D. 700 &nbsp; E. 720</p><div class="a">10 × (30 + 38) = <span class="k">680 (C)</span></div></div></div>
+<div class="box s"><h4>In SNAP</h4><p>nth term and sum of an AP; standard sums (first n odd numbers = n²).</p><div class="ex"><p class="q"><span class="src">SNAP-STYLE</span>What is the sum of the first 20 odd numbers?</p><p class="opt">A. 380 &nbsp; B. 400 &nbsp; C. 420 &nbsp; D. 441</p><div class="a">n² = <span class="k">400 (B)</span></div></div></div>
+
+<h3 id="q-ineq">13. Inequalities and modulus <span class="pill t2">ALGEBRA</span><span class="pill">CAT: 8 Qs, plus about 8 more that need it</span><span class="pill wk">YOUR WEAK SPOT</span><span class="pill xt">XAT: LOW</span><span class="pill st">SNAP: LOW</span></h3>
+<p class="lead">In 2022–25, 8 questions were tagged to this topic, and about 8 more (in Equations, Coordinate geometry, Functions) turned on the same skills. Every one of them used one of the eight tools below. Learn the tool, then watch it work on the real CAT question.</p>
+
+<div class="box f" id="q-ineq-tools"><h4>Tool 1. The sign chart (any polynomial or fraction inequality)</h4><ol>
+<li>Move everything to one side: <span class="m">expression &gt; 0</span> (or ≥, &lt;, ≤).</li>
+<li><b>Never cross-multiply</b> by something that could be negative. Subtract and combine into one fraction instead.</li>
+<li>Factor the top and the bottom. Mark every zero of either on a number line (the critical points).</li>
+<li>Rightmost interval: the sign of the leading terms (usually +). Moving left, the sign <b>flips at each critical point</b>, except at a squared factor like (x − a)², where it does not flip.</li>
+<li>Pick the intervals you need. Include zeros of the top for ≥ or ≤. Never include zeros of the bottom.</li>
+</ol>
+<p style="margin:.3rem 0 0"><b>Mini example:</b> (x − 2)(x + 1)/(x − 4) ≥ 0. Points −1, 2, 4. Signs from the right: + | − | + | −. Answer: −1 ≤ x ≤ 2 or x &gt; 4.</p></div>
+
+<div class="box f"><h4>Tool 2. Modulus = distance on the number line</h4><ul>
+<li>|x − a| is the distance from x to a. So |x − a| &lt; k means a − k &lt; x &lt; a + k, and |x − a| &gt; k means x &lt; a − k or x &gt; a + k.</li>
+<li><b>|x − a| + |x − b| ≥ |a − b|</b>, with equality exactly when x is between a and b. So |x − a| + |x − b| = c has <b>no</b> solution if c &lt; |a − b|, <b>infinitely many</b> (the whole segment) if c = |a − b|, and exactly <b>two</b> if c &gt; |a − b|.</li>
+<li>A sum like |x − 1| + |x − 4| + |x − 6| is smallest at the <b>median</b> point (here x = 4).</li>
+<li>|x − a| − |x − b| always lies between −|a − b| and +|a − b|.</li>
+</ul></div>
+
+<div class="box f"><h4>Tool 3. Case split</h4><ol>
+<li>Find where each modulus is zero. These points cut the line into intervals.</li>
+<li>In each interval, every modulus has a fixed sign: remove the bars with that sign.</li>
+<li>Solve, then <b>keep only answers that lie inside that interval</b>. This check is where most marks are lost.</li>
+<li>For |A| = B, B must be ≥ 0. Throw out any answer that makes B negative.</li>
+<li>For a system with |x| and |y|, try x ≥ 0 or x &lt; 0 and look for a contradiction. One case usually dies at once.</li>
+</ol></div>
+
+<div class="box f"><h4>Tool 4. Identities that turn modulus into algebra</h4><ul>
+<li><span class="m">√(x²) = |x|</span> and <span class="m">x² = |x|²</span> (so equations in |x| and x² become a quadratic in t = |x|).</li>
+<li><span class="m">|x + y| + |x − y| = 2·max(|x|, |y|)</span></li>
+<li><span class="m">max(a, b) − min(a, b) = |a − b|</span> and <span class="m">max(a, b) + min(a, b) = a + b</span></li>
+<li><span class="m">|a + b| ≤ |a| + |b|</span>, equal when a and b have the same sign.</li>
+<li>A perfect square under a root: √((t + 1)²) = |t + 1|, so it gives two cases.</li>
+</ul></div>
+
+<div class="box f"><h4>Tool 5. Quadratics: sign and range</h4><ul>
+<li>ax² + bx + c with a &gt; 0: <b>always positive if D = b² − 4ac &lt; 0</b>; negative only between the roots if D &gt; 0.</li>
+<li>Real roots need D ≥ 0. Use this when a question says "other roots are real".</li>
+<li><b>Range of y = (linear or quadratic)/(quadratic):</b> write it as a quadratic in x with y as a constant, then demand D ≥ 0 and solve for y.</li>
+</ul></div>
+
+<div class="box f"><h4>Tool 6. AM–GM for minimum values</h4><ul>
+<li>For positive a, b: <span class="m">a + b ≥ 2√(ab)</span>, equality when a = b. So <span class="m">x + k/x ≥ 2√k</span> for x &gt; 0.</li>
+<li>For positive numbers with a fixed product, the sum is smallest when they are all equal: x + y + z ≥ 3∛(xyz).</li>
+</ul></div>
+
+<div class="box f"><h4>Tool 7. Logs and powers</h4><ul>
+<li>log<sub>b</sub>A &gt; log<sub>b</sub>B means A &gt; B if b &gt; 1, but <b>A &lt; B if 0 &lt; b &lt; 1</b> (the sign flips). Always also need A, B &gt; 0.</li>
+<li>log<sub>b</sub>A &gt; 0 means A &gt; 1 if b &gt; 1, and 0 &lt; A &lt; 1 if b &lt; 1.</li>
+<li>Comparing powers like 5ⁿ⁻¹ and 3ⁿ⁺¹: test n = 1, 2, 3… The bigger base wins after a point, and the gap only grows.</li>
+</ul></div>
+
+<div class="box f"><h4>Tool 8. Regions and counting integer points</h4><ul>
+<li><b>|x| + |y| = k</b> is a diamond (a square turned 45°) with diagonals 2k. Area inside = 2k². Integer points on it = 4k; on or inside it = 2k² + 2k + 1.</li>
+<li><b>max(|x|, |y|) = k</b> is a square with sides 2k. Integer points on it = 8k; on or inside = (2k + 1)².</li>
+<li>To count integer pairs, <b>fix the smaller variable</b>, count the other, and write a small table. Don't try to do it in your head.</li>
+<li>For an area bounded by modulus lines: remove the bars over the allowed x-range, draw the lines, and use the trapezium or triangle formula.</li>
+</ul></div>
+
+<div class="box w"><h4>Exam shortcuts for this topic</h4><ul>
+<li>MCQ with intervals as options: <b>plug in</b> x = 0, 1, −1, a large number and a critical point. Two or three tests usually leave one option.</li>
+<li>Options differ only in [ vs (? Test the endpoint itself.</li>
+<li>If you find yourself multiplying both sides by an expression in x, stop and subtract instead.</li>
+</ul></div>
+
+<h4>Every CAT 2022–25 question that needed these tools, solved step by step</h4>
+<div class="ex"><p class="q"><span class="src">CAT 2024 S2</span><span class="ty">Fraction inequality · Tool 1.</span> Find all real x with 1/(x + 5) ≤ 1/(2x − 3).</p>
+<div class="a">Step 1: subtract, don't cross-multiply: 1/(x + 5) − 1/(2x − 3) ≤ 0.<br>Step 2: one fraction: [(2x − 3) − (x + 5)] / [(x + 5)(2x − 3)] = (x − 8) / [(x + 5)(2x − 3)] ≤ 0.<br>Step 3: critical points −5, 3/2, 8. Signs from the right: + on x &gt; 8, − on (3/2, 8), + on (−5, 3/2), − below −5.<br>Step 4: want ≤ 0 → the two negative intervals, plus x = 8 (top zero). −5 and 3/2 make the bottom zero, so they are out.<br>Trap: cross-multiplying gives 2x − 3 ≥ x + 5 → x ≥ 8, which is the opposite of the right answer.<br><span class="k">Answer: x &lt; −5 or 3/2 &lt; x ≤ 8</span></div></div>
+<div class="ex"><p class="q"><span class="src">CAT 2025 S2</span><span class="ty">Modulus inequality · Tool 3.</span> Solve x² − |x + 9| + x &gt; 0.</p>
+<div class="a">|x + 9| changes at x = −9, so two cases.<br>Case x ≥ −9: |x + 9| = x + 9 → x² + x − x − 9 = x² − 9 &gt; 0 → x &lt; −3 or x &gt; 3. Inside this case: −9 ≤ x &lt; −3 or x &gt; 3.<br>Case x &lt; −9: |x + 9| = −(x + 9) → x² + 2x + 9 &gt; 0. D = 4 − 36 &lt; 0, so it is always true (Tool 5): all x &lt; −9 work.<br>Join the pieces: x &lt; −3 or x &gt; 3.<br><span class="k">Answer: (−∞, −3) ∪ (3, ∞)</span></div></div>
+<div class="ex"><p class="q"><span class="src">CAT 2023 S1</span><span class="ty">Modulus equation · Tool 4.</span> How many integers x satisfy 2|x|(x² + 1) = 5x²?</p>
+<div class="a">x = 0 works. For x ≠ 0, write x² = |x|² and let t = |x| &gt; 0: 2t(t² + 1) = 5t² → divide by t: 2t² − 5t + 2 = 0 → (2t − 1)(t − 2) = 0 → t = 2 or 1/2.<br>Integers: |x| = 2 → x = ±2. With 0, that is three.<br><span class="k">Answer: 3</span></div></div>
+<div class="ex"><p class="q"><span class="src">CAT 2022 S1</span><span class="ty">Modulus = distance · Tool 2.</span> Find the largest real a for which |x + a| + |x − 1| = 2 has infinitely many solutions in x.</p>
+<div class="a">|x + a| is the distance from x to −a, and |x − 1| the distance to 1. Their sum is at least the gap between −a and 1, which is |a + 1|, and it equals that for every x between them (a whole segment, so infinitely many x).<br>Infinitely many solutions → 2 = |a + 1| → a = 1 or a = −3. If 2 were bigger than the gap there would be only 2 solutions; if smaller, none.<br>Largest: a = 1.<br><span class="k">Answer: 1</span></div></div>
+<div class="ex"><p class="q"><span class="src">CAT 2022 S1</span><span class="ty">Maximum of a modulus sum · Tools 2 and 3. <i>You skipped this one in your attempt.</i></span> 0 ≤ a ≤ x ≤ 100 and f(x) = |x − a| + |x − 100| + |x − a − 50|. The maximum of f(x) is 100. Find a. (Options 25, 100, 50, 0.)</p>
+<div class="a">The condition a ≤ x ≤ 100 removes two bars: |x − a| = x − a and |x − 100| = 100 − x. Their sum is 100 − a, a constant.<br>So f(x) = 100 − a + |x − a − 50|. On the interval [a, 100] the last term is largest at an end: at x = a it is 50; at x = 100 it is |50 − a|, which is at most 50.<br>Max f = 100 − a + 50 = 150 − a = 100 → a = 50.<br>Quick check by options: a = 50 → 150 − 50 = 100 ✓.<br><span class="k">Answer: 50</span></div></div>
+<div class="ex"><p class="q"><span class="src">CAT 2024 S2</span><span class="ty">System with modulus · Tool 3.</span> |x| + x + y = 15 and x + |y| − y = 20. Find x − y. (Options 20, 10, 15, 5.)</p>
+<div class="a">Try x &lt; 0: |x| + x = 0, so y = 15. Then the second equation: x + 15 − 15 = 20 → x = 20, which is not negative. Contradiction, so x ≥ 0 and the first equation is 2x + y = 15.<br>Try y ≥ 0: |y| − y = 0, so x = 20, then y = 15 − 40 = −25, not ≥ 0. Contradiction, so y &lt; 0 and the second equation is x − 2y = 20.<br>Solve: y = 15 − 2x → x − 30 + 4x = 20 → x = 10, y = −5. Check both equations ✓.<br><span class="k">Answer: x − y = 15</span></div></div>
+<div class="ex"><p class="q"><span class="src">CAT 2024 S3</span><span class="ty">Lattice points · Tools 4 and 8.</span> How many integer pairs (x, y) satisfy |x + y| + |x − y| = 2?</p>
+<div class="a">Identity: |x + y| + |x − y| = 2·max(|x|, |y|). So max(|x|, |y|) = 1: the boundary of the square from −1 to 1.<br>Points: (±1, −1), (±1, 0), (±1, 1), (0, ±1). Formula check: 8k with k = 1.<br><span class="k">Answer: 8</span></div></div>
+<div class="ex"><p class="q"><span class="src">CAT 2024 S3</span><span class="ty">max − min · Tool 4.</span> How many real x satisfy max{x, 2} − min{x, 2} = |x + 2| − |x − 2|?</p>
+<div class="a">max − min of two numbers = the gap between them = |x − 2|. So |x − 2| = |x + 2| − |x − 2| → |x + 2| = 2|x − 2|.<br>x + 2 = 2(x − 2) → x = 6. x + 2 = −2(x − 2) → x = 2/3.<br>Check: x = 6: 4 = 8 − 4 ✓. x = 2/3: 4/3 = 8/3 − 4/3 ✓.<br><span class="k">Answer: 2</span></div></div>
+<div class="ex"><p class="q"><span class="src">CAT 2023 S2</span><span class="ty">Area bounded by modulus lines · Tool 8.</span> Find the area of the quadrilateral bounded by the y-axis, the line x = 5 and the lines |x − y| − |x − 5| = 2.</p>
+<div class="a">Between x = 0 and x = 5, |x − 5| = 5 − x. So |x − y| = 7 − x → y − x = ±(7 − x) → <b>y = 7</b> or <b>y = 2x − 7</b>.<br>Corners: on x = 0: y = 7 and y = −7. On x = 5: y = 7 and y = 3.<br>It is a trapezium with vertical parallel sides 14 (from −7 to 7) and 4 (from 3 to 7), 5 apart: ½ × (14 + 4) × 5.<br><span class="k">Answer: 45</span></div></div>
+<div class="ex"><p class="q"><span class="src">CAT 2023 S2</span><span class="ty">Fraction inequality, two variables · Tool 1.</span> For non-zero real x, y with y ≠ 3 and x/y &lt; (x + 3)/(y − 3), which condition must hold?</p>
+<div class="a">Subtract: (x + 3)/(y − 3) − x/y &gt; 0 → [y(x + 3) − x(y − 3)] / [y(y − 3)] &gt; 0 → 3(x + y) / [y(y − 3)] &gt; 0.<br>If y &lt; 0, then y and y − 3 are both negative, so the bottom is positive. The top must be positive too: x + y &gt; 0, i.e. −x &lt; y.<br>That matches the option "if y &lt; 0, then −x &lt; y". Options that cross-multiplied without thinking about signs are traps.<br><span class="k">Answer: y &lt; 0 ⇒ −x &lt; y</span></div></div>
+<div class="ex"><p class="q"><span class="src">CAT 2023 S3</span><span class="ty">Comparing powers · Tool 7.</span> n is any natural number with 5ⁿ⁻¹ &lt; 3ⁿ⁺¹. Find the least integer m such that 3ⁿ⁺¹ &lt; 2ⁿ⁺ᵐ for every such n.</p>
+<div class="a">Find the allowed n by testing: n = 5: 5⁴ = 625 &lt; 3⁶ = 729 ✓. n = 6: 5⁵ = 3125 &gt; 3⁷ = 2187 ✗, and the gap only grows. So n = 1 to 5.<br>The hardest case is n = 5: 729 &lt; 2⁵⁺ᵐ needs 2⁵⁺ᵐ ≥ 1024 = 2¹⁰ → m ≥ 5. (m = 4 gives 512, too small.)<br>m = 5 also works for n = 1 to 4 (e.g. n = 4: 243 &lt; 512).<br><span class="k">Answer: 5</span></div></div>
+<div class="ex"><p class="q"><span class="src">CAT 2025 S1</span><span class="ty">Counting integer pairs · Tool 8.</span> How many integer pairs (x, y) satisfy x &gt; y ≥ 3 and x + y &lt; 14?</p>
+<div class="a">Fix y (the smaller one) and count x: y &lt; x ≤ 13 − y.<br>y = 3: x = 4 to 10 → 7. y = 4: x = 5 to 9 → 5. y = 5: x = 6 to 8 → 3. y = 6: x = 7 → 1. y = 7: x must be &gt; 7 and ≤ 6 → none.<br>Total 7 + 5 + 3 + 1.<br><span class="k">Answer: 16</span></div></div>
+<div class="ex"><p class="q"><span class="src">CAT 2025 S1</span><span class="ty">Log with base below 1 · Tool 7.</span> How many integers n satisfy log<sub>1/4</sub>(n² − 7n + 11) &gt; 0?</p>
+<div class="a">Base 1/4 &lt; 1, so log &gt; 0 means 0 &lt; n² − 7n + 11 &lt; 1.<br>For an integer n, n² − 7n + 11 is an integer, and no integer lies strictly between 0 and 1. (Check: n = 3 or 4 gives −1, so even the closest values fail.)<br><span class="k">Answer: 0</span></div></div>
+<div class="ex"><p class="q"><span class="src">CAT 2025 S3</span><span class="ty">Range by discriminant · Tool 5.</span> Find the range of f(x) = (2x − 3)/(2x² + 4x − 6) for real x.</p>
+<div class="a">Let y = f(x): 2yx² + (4y − 2)x + (3 − 6y) = 0 must have a real x.<br>D ≥ 0: (4y − 2)² − 8y(3 − 6y) = 64y² − 40y + 4 ≥ 0 → 16y² − 10y + 1 ≥ 0 → (8y − 1)(2y − 1) ≥ 0 → y ≤ 1/8 or y ≥ 1/2.<br>Both ends are reached: x = 3 gives 3/24 = 1/8, and x = 0 gives −3/−6 = 1/2.<br><span class="k">Answer: (−∞, 1/8] ∪ [1/2, ∞)</span></div></div>
+<div class="ex"><p class="q"><span class="src">CAT 2025 S3</span><span class="ty">Perfect square under a root · Tools 4 and 5.</span> f(x) = (x² + 3x)(x² + 3x + 2). Find the sum of all real roots of √(f(x) + 1) = 9701.</p>
+<div class="a">Let t = x² + 3x. f + 1 = t(t + 2) + 1 = (t + 1)², so √(f + 1) = |t + 1| = 9701 → t = 9700 or t = −9702.<br>x² + 3x + 9702 = 0: D = 9 − 4 × 9702 &lt; 0, no real roots.<br>x² + 3x − 9700 = 0: D &gt; 0, two real roots, sum −3.<br>Trap: counting both quadratics gives −6.<br><span class="k">Answer: −3</span></div></div>
+<div class="ex"><p class="q"><span class="src">CAT 2023 S1</span><span class="ty">Real roots need D ≥ 0 · Tool 5.</span> x³ + (2r + 1)x² + (4r − 1)x + 2 = 0 has −2 as a root. If the other two roots are real, find the least non-negative integer r.</p>
+<div class="a">Divide by (x + 2): the cubic = (x + 2)(x² + (2r − 1)x + 1).<br>Other roots real → D ≥ 0: (2r − 1)² − 4 ≥ 0 → |2r − 1| ≥ 2 → r ≥ 3/2 or r ≤ −1/2.<br>Least non-negative integer: r = 2. (r = 0 and r = 1 give D = −3.)<br><span class="k">Answer: 2</span></div></div>
+<h4>Extra practice for your weak spot</h4>
+<div class="ex"><p class="q"><span class="src">PRACTICE</span>How many integers satisfy |2x − 3| &lt; 5?</p>
+<div class="a">−5 &lt; 2x − 3 &lt; 5 → −1 &lt; x &lt; 4 → 0, 1, 2, 3. <span class="k">4</span></div></div>
+<div class="ex"><p class="q"><span class="src">PRACTICE</span>Solve (x − 1)(x + 2)/(x − 3) ≥ 0.</p>
+<div class="a">Points −2, 1, 3. Signs from the right: + | − | + | −. Include −2 and 1, exclude 3. <span class="k">−2 ≤ x ≤ 1 or x &gt; 3</span></div></div>
+<div class="ex"><p class="q"><span class="src">PRACTICE</span>Minimum value of |x − 1| + |x − 4| + |x − 6|?</p>
+<div class="a">Smallest at the median, x = 4: 3 + 0 + 2. <span class="k">5</span></div></div>
+<div class="ex"><p class="q"><span class="src">PRACTICE</span>How many integer pairs satisfy |x| + |y| ≤ 2?</p>
+<div class="a">2k² + 2k + 1 with k = 2 → 8 + 4 + 1. (Or count: 1 + 3 + 5 + 3 + 1.) <span class="k">13</span></div></div>
+<div class="ex"><p class="q"><span class="src">PRACTICE</span>Solve |x − 2| = 2x + 1.</p>
+<div class="a">Case x ≥ 2: x − 2 = 2x + 1 → x = −3, not ≥ 2, reject. Case x &lt; 2: 2 − x = 2x + 1 → x = 1/3 ✓ (and 2x + 1 &gt; 0 ✓). <span class="k">x = 1/3</span></div></div>
+<div class="ex"><p class="q"><span class="src">PRACTICE</span>How many integers satisfy x² − 5x + 6 &lt; 0?</p>
+<div class="a">(x − 2)(x − 3) &lt; 0 → 2 &lt; x &lt; 3. No integer fits. <span class="k">0</span></div></div>
+<div class="ex"><p class="q"><span class="src">PRACTICE</span>Minimum of x + 9/x for x &gt; 0?</p>
+<div class="a">AM–GM: ≥ 2√9 = 6, at x = 3. <span class="k">6</span></div></div>
+<div class="box x"><h4>In XAT</h4><p>Occasional modulus question; more often the idea shows up as "BEST can be said about x" ranges.</p><div class="ex"><p class="q"><span class="src">XAT-STYLE</span>Which values of x satisfy |x − 2| + |x + 3| = 7?</p><p class="opt">A. 3 only &nbsp; B. −4 only &nbsp; C. 3 and −4 &nbsp; D. −3 and 2 &nbsp; E. No real value</p><div class="a">Between −3 and 2 the sum is always 5. Outside: 2x + 1 = 7 or −2x − 1 = 7. <span class="k">C</span></div></div></div>
+<div class="box s"><h4>In SNAP</h4><p>Very rare.</p></div>
+
+<h3 id="q-fn">14. Functions <span class="pill t2">ALGEBRA</span><span class="pill">CAT: 10 Qs</span><span class="pill xt">XAT: LOW</span><span class="pill st">SNAP: MEDIUM</span></h3>
+<div class="box f"><h4>Formulas</h4><ul>
+<li>f(x) + k·f(1/x) = g(x): replace x by 1/x to get a second equation, then solve the pair for f(x).</li>
+<li>f(xy) = f(x)f(y) + f(x) + f(y): put g = f + 1 → g(xy) = g(x)g(y).</li>
+<li>Range of y = (linear)/(quadratic): write as a quadratic in x and need discriminant ≥ 0.</li>
+<li>Domain of f(g(x)): x must be in the domain of g, and g(x) in the domain of f.</li>
+<li>Rewrite f(3x + 2y, 2x − 5y) as f(u, v) by solving for x in terms of u and v.</li>
+</ul></div>
+<div class="ex"><p class="q"><span class="src">CAT 2024 S3</span><span class="ty">f(x) and f(1/x).</span> f(x) + 2f(1/x) = 3x. Sum of x with f(x) = 3.</p>
+<div class="a">f(x) = 2/x − x. 2/x − x = 3 → x² + 3x − 2 = 0 → sum <span class="k">−3</span></div></div>
+<div class="ex"><p class="q"><span class="src">CAT 2024 S2</span><span class="ty">Multiplicative.</span> f(xy) = f(x)f(y) + f(x) + f(y), f(prime) = 1. f(160000)?</p>
+<div class="a">g = f + 1 multiplies, g(prime) = 2. 160000 = 2⁸·5⁴ → 12 primes → 2¹² − 1 = <span class="k">4095</span></div></div>
+<div class="ex"><p class="q"><span class="src">CAT 2023 S3</span><span class="ty">Change variables.</span> f(3x + 2y, 2x − 5y) = 19x. x with f(x, 2x) = 27?</p>
+<div class="a">5u + 2v = 19x → f(u, v) = 5u + 2v. f(x, 2x) = 9x = 27 → <span class="k">3</span></div></div>
+<div class="ex"><p class="q"><span class="src">CAT 2025 S3</span><span class="ty">Range.</span> f(x) = (2x − 3)/(2x² + 4x − 6).</p>
+<div class="a">2yx² + (4y − 2)x + (3 − 6y) = 0, D ≥ 0 → (8y − 1)(2y − 1) ≥ 0 → <span class="k">(−∞, 1/8] ∪ [1/2, ∞)</span></div></div>
+<div class="ex"><p class="q"><span class="src">CAT 2025 S2</span><span class="ty">Domain of a composition.</span> f = x/(2x − 1), g = x/(x − 1). Domain of f(g(x)) + g(f(x)) excludes?</p>
+<div class="a">x ≠ 1, g(x) ≠ ½ → x ≠ −1; x ≠ ½, f(x) ≠ 1 → x ≠ 1 → <span class="k">−1, ½, 1</span></div></div>
+<div class="box x"><h4>In XAT</h4><p>Rare in XAT. Skip if short of time.</p></div>
+<div class="box s"><h4>In SNAP</h4><p>SNAP likes "operator" questions: a new symbol is defined, and you apply it step by step.</p><div class="ex"><p class="q"><span class="src">SNAP-STYLE</span>If a # b = a² − b, what is 3 # (2 # 1)?</p><p class="opt">A. 3 &nbsp; B. 6 &nbsp; C. 8 &nbsp; D. 9</p><div class="a">2 # 1 = 4 − 1 = 3; 3 # 3 = 9 − 3 = <span class="k">6 (B)</span></div></div></div>
+
+<h3 id="q-max">15. Maxima and minima <span class="pill t2">ALGEBRA</span><span class="pill">CAT: 7 Qs</span><span class="pill xt">XAT: MEDIUM</span><span class="pill st">SNAP: LOW</span></h3>
+<div class="box f"><h4>Formulas</h4><ul>
+<li><b>AM ≥ GM:</b> (a + b)/2 ≥ √(ab), equal when a = b. So ax + b/x ≥ 2√(ab).</li>
+<li>For a fixed product, a sum is smallest when the parts are equal; for a fixed sum, a product is largest when the parts are equal.</li>
+<li>Quadratic ax² + bx + c has its min (a > 0) or max (a < 0) at x = −b/2a.</li>
+<li>Integers: if the ideal equal split isn't an integer, use the nearest integers.</li>
+</ul></div>
+<div class="ex"><p class="q"><span class="src">CAT 2025 S2</span><span class="ty">Integers near equal.</span> Integers a + b + c + d = 46. Min (a − b)² + (a − c)² + (a − d)²?</p>
+<div class="a">46/4 = 11.5 isn't whole; 0 and 1 are impossible. a = 12, b = c = 11, d = 12 → <span class="k">2</span></div></div>
+<div class="ex"><p class="q"><span class="src">CAT 2024 S2</span><span class="ty">Bound from a condition.</span> a > 10 ≥ b ≥ c > 0 and log₈(a + b)/log₂c + log₂₇(a − b)/log₃c = 2/3. Greatest integer a?</p>
+<div class="a">(1/3)log_c(a² − b²) = 2/3 → a² = b² + c² ≤ 200 → <span class="k">14</span></div></div>
+<div class="ex"><p class="q"><span class="src">CAT 2025 S1</span><span class="ty">Min of one vs max of other.</span> c with min of x² − 4cx + 8c above max of −x² + 3cx − 2c?</p>
+<div class="a">−4c² + 8c > 9c²/4 − 2c → 0 < c < 1.6 → <span class="k">½</span></div></div>
+<div class="ex"><p class="q"><span class="src">CAT 2023 S2</span><span class="ty">Max − min of an expression.</span> p² + q² − 29 = 2pq − 20 = 52 − 2pq. Max − min of p³ − q³?</p>
+<div class="a">(p − q)² = 9, pq = 18 → p³ − q³ = ±3(9 + 54) = ±189 → <span class="k">378</span></div></div>
+<div class="box x"><h4>In XAT</h4><p>XAT asks "what is the MAXIMUM / MINIMUM possible" a lot, both in pricing questions and in sets (2026 asked for the maximum possible total loan). Push one variable to its limit and check the conditions still hold.</p></div>
+<div class="box s"><h4>In SNAP</h4><p>Rare beyond simple "maximum area for a fixed perimeter".</p></div>
+
+<h2 class="qa" id="geo">Geometry</h2>
+<h3 id="q-tri">16. Triangles <span class="pill t2">GEOMETRY</span><span class="pill">CAT: 11 Qs</span><span class="pill xt">XAT: HIGH</span><span class="pill st">SNAP: MEDIUM</span></h3>
+<div class="box f"><h4>Formulas</h4><ul>
+<li>Area = ½·base·height = ½ab·sin C = <span class="m">√(s(s−a)(s−b)(s−c))</span>, s = (a + b + c)/2.</li>
+<li>Inradius <span class="m">r = Area/s</span>; in a right triangle <span class="m">r = (a + b − c)/2</span>. Circumradius <span class="m">R = abc/(4·Area)</span>; right triangle R = hypotenuse/2.</li>
+<li>Equilateral side a: height (√3/2)a, area (√3/4)a², r = a/(2√3), R = a/√3.</li>
+<li>Similar triangles: sides in ratio k → areas in ratio k². Same height → areas ∝ bases.</li>
+<li>Midpoint triangle has 1/4 of the area. Centroid splits each median 2 : 1; the three medians make 6 equal small triangles.</li>
+<li>Angle bisector from A divides BC in the ratio AB : AC.</li>
+<li>Mass points (cevians AD, BE meet at T): give masses so each segment ratio balances; BD : DC = mass C : mass B.</li>
+<li>Isosceles with equal sides b and base a: height = √(b² − a²/4).</li>
+</ul></div>
+<div class="ex"><p class="q"><span class="src">CAT 2024 S1</span><span class="ty">Inradius, right triangle.</span> Rectangle 56 × 45, E is the midpoint of CD. Inradius of △ADE?</p>
+<div class="a">Legs 45 and 28 → hypotenuse 53 (28-45-53). r = (45 + 28 − 53)/2 = <span class="k">10</span></div></div>
+<div class="ex"><p class="q"><span class="src">CAT 2025 S3</span><span class="ty">All altitudes.</span> AB = AC = 50, BC = 80. Sum of the three altitudes?</p>
+<div class="a">Height to BC = 30, area 1200. Other two = 2400/50 = 48 each → <span class="k">126</span></div></div>
+<div class="ex"><p class="q"><span class="src">CAT 2024 S3</span><span class="ty">Midpoints and medians.</span> Area of ABC = 1440. Medians cut the midline segments at X, Y, Z. Area of XYZ?</p>
+<div class="a">X, Y, Z are midpoints of the medial triangle's sides → 1440/4/4 = <span class="k">90</span></div></div>
+<div class="ex"><p class="q"><span class="src">CAT 2023 S1</span><span class="ty">Areas with a common height.</span> Right △ABC, AB = 5, BC = 12. P, Q on BC with areas ABP, ABQ, ABC in AP and [ABC] = 1.5[ABP]. PQ?</p>
+<div class="a">Areas ∝ bases: BP = 8, BQ = 10 → <span class="k">2</span></div></div>
+<div class="ex"><p class="q"><span class="src">CAT 2025 S3</span><span class="ty">Similar triangles.</span> AB = AC = 12, AD = 8 with D on BC; E on AD extended with ∠AEB = ∠ACB. AE?</p>
+<div class="a">△ABD ~ △AEB → AE = AB²/AD = 144/8 = <span class="k">18</span></div></div>
+<div class="ex"><p class="q"><span class="src">CAT 2025 S2</span><span class="ty">Mass points.</span> AD : AT = 4 : 3, BE : BT = 5 : 4. BD : CD?</p>
+<div class="a">AT : TD = 3 : 1 → b + c = 3a. BT : TE = 4 : 1 → a + c = 4b. b = 4a/5, c = 11a/5 → BD : DC = c : b = <span class="k">11 : 4</span></div></div>
+<div class="ex"><p class="q"><span class="src">CAT 2023 S3</span><span class="ty">Angles in an isosceles triangle.</span> AB = AC, altitudes AD and BE meet at O, ∠AOB = 105°. AD/BE?</p>
+<div class="a">∠OAE = 15° → ∠A = 30°. AD = AB cos 15°, BE = AB sin 30° → <span class="k">2 cos 15°</span></div></div>
+<div class="box x"><h4>In XAT</h4><p>Triangular plots of land (2024, 2026), two circles inside a right triangle (2024), triangles in coordinate form (2023).</p><div class="ex"><p class="q"><span class="src">XAT-STYLE</span>A right-angled triangular plot has legs of 20 m and 21 m. A circular fountain touches all three sides. What is its radius?</p><p class="opt">A. 5 m &nbsp; B. 6 m &nbsp; C. 7 m &nbsp; D. 7.5 m &nbsp; E. 8 m</p><div class="a">Hypotenuse 29. r = (20 + 21 − 29)/2 = <span class="k">6 m (B)</span></div></div><div class="ex"><p class="q"><span class="src">XAT-STYLE</span>A right-angled triangular field has legs of 30 m and 40 m. A rectangular shed has two sides along the legs and one corner on the hypotenuse. What is its largest possible area?</p><p class="opt">A. 240 m² &nbsp; B. 300 m² &nbsp; C. 320 m² &nbsp; D. 360 m² &nbsp; E. 600 m²</p><div class="a">Half the triangle's area: <span class="k">300 m² (B)</span></div></div></div>
+<div class="box s"><h4>In SNAP</h4><p>Pythagoras, area formulas, similar triangles. One question at most.</p><div class="ex"><p class="q"><span class="src">SNAP-STYLE</span>What is the area of an equilateral triangle of side 6 cm?</p><p class="opt">A. 9√3 &nbsp; B. 12√3 &nbsp; C. 18 &nbsp; D. 6√3</p><div class="a">(√3/4) × 36 = <span class="k">9√3 cm² (A)</span></div></div></div>
+
+<h3 id="q-circ">17. Circles <span class="pill t2">GEOMETRY</span><span class="pill">CAT: 9 Qs</span><span class="pill xt">XAT: HIGH</span><span class="pill st">SNAP: MEDIUM</span></h3>
+<div class="box f"><h4>Formulas</h4><ul>
+<li>Chord subtending θ at the centre: length <span class="m">2r sin(θ/2)</span>; distance from centre <span class="m">r cos(θ/2)</span>.</li>
+<li>Minor segment area = <span class="m">(θ/360)πr² − ½r² sin θ</span>.</li>
+<li>The angle in a semicircle is 90°. Tangent ⟂ radius. Two tangents from a point are equal.</li>
+<li>Cyclic quadrilateral: opposite angles sum to 180°; diagonals AC, BD meeting at E give △AEB ~ △DEC and △AED ~ △BEC.</li>
+<li>Intersecting chords: AE·EC = BE·ED. Tangent–secant: PT² = PA·PB.</li>
+<li>Angle between two tangents from P is θ → distance OP = r/sin(θ/2).</li>
+<li>Circle touching PQ, PR and a third tangent AB: ∠AOB = 90° − ∠P/2.</li>
+</ul></div>
+<div class="ex"><p class="q"><span class="src">CAT 2024 S3</span><span class="ty">Segment area.</span> Chord 10√3 subtends 120° at the centre. Smaller region?</p>
+<div class="a">2r sin 60° = 10√3 → r = 10. 100π/3 − 25√3 = <span class="k">25(4π/3 − √3)</span></div></div>
+<div class="ex"><p class="q"><span class="src">CAT 2025 S1</span><span class="ty">Parallel chords.</span> r = 6√2, ∠PQC = 45°, distances of PQ and SR from the centre 3 : 2 (opposite sides). Area of PQRS?</p>
+<div class="a">PQ = 12 at distance 6; SR at distance 4 → half-chord √56 → SR = 4√14. ½(12 + 4√14) × 10 = <span class="k">20(3 + √14)</span></div></div>
+<div class="ex"><p class="q"><span class="src">CAT 2023 S1</span><span class="ty">Cyclic quadrilateral.</span> AB : CD = 2 : 1, BC : AD = 5 : 4. AE : CE?</p>
+<div class="a">AE/DE = 2, DE/CE = 4/5 → <span class="k">8 : 5</span></div></div>
+<div class="ex"><p class="q"><span class="src">CAT 2024 S2</span><span class="ty">Three equal touching circles.</span> Ratio of the outer and inner circles touching all three?</p>
+<div class="a">Centre-to-centre circumradius 2r/√3. (2/√3 + 1) : (2/√3 − 1) = <span class="k">7 + 4√3 : 1</span></div></div>
+<div class="ex"><p class="q"><span class="src">CAT 2023 S1</span><span class="ty">Locus.</span> Circle x² + y² + 4x − 6y − 3 = 0. Points from which the tangents meet at 60°. Where does this locus touch x = 6?</p>
+<div class="a">Centre (−2, 3), r = 4. OP = 4/sin 30° = 8 → circle of radius 8 → <span class="k">(6, 3)</span></div></div>
+<div class="ex"><p class="q"><span class="src">CAT 2023 S3</span><span class="ty">Rectangle in a semicircle.</span> Largest rectangle in a semicircle of radius 2: longer side : shorter side?</p>
+<div class="a">Half-width = height = r/√2 → sides 2x and x → <span class="k">2 : 1</span></div></div>
+<div class="box x"><h4>In XAT</h4><p>2026 had soldiers on three concentric circles and two touching circles with a tangent; 2024 had concentric circles and circles inside a triangle. Learn the tangent-length formulas.</p><div class="ex"><p class="q"><span class="src">XAT-STYLE</span>Two circles of radii 8 cm and 3 cm have centres 13 cm apart. What is the length of the direct common tangent?</p><p class="opt">A. 10 &nbsp; B. 11 &nbsp; C. 12 &nbsp; D. 4√3 &nbsp; E. 13</p><div class="a">√(13² − 5²) = <span class="k">12 cm (C)</span>. 4√3 is the transverse tangent.</div></div></div>
+<div class="box s"><h4>In SNAP</h4><p>Circumference, area, wheels and revolutions, sectors.</p><div class="ex"><p class="q"><span class="src">SNAP-STYLE</span>A wheel of radius 35 cm covers 1.1 km. How many revolutions does it make? (π = 22/7)</p><p class="opt">A. 400 &nbsp; B. 450 &nbsp; C. 500 &nbsp; D. 550</p><div class="a">Circumference 220 cm; 110,000/220 = <span class="k">500 (C)</span></div></div></div>
+
+<h3 id="q-poly">18. Polygons and quadrilaterals <span class="pill t2">GEOMETRY</span><span class="pill">CAT: 10 Qs</span><span class="pill xt">XAT: MEDIUM</span><span class="pill st">SNAP: MEDIUM</span></h3>
+<div class="box f"><h4>Formulas</h4><ul>
+<li>Interior angle sum (n − 2)180°; each exterior angle of a regular polygon = 360°/n; diagonals = <span class="m">n(n − 3)/2</span>.</li>
+<li>Regular hexagon side a: area <span class="m">(3√3/2)a²</span> = 6 equilateral triangles; long diagonal 2a.</li>
+<li>Regular octagon: interior angle 135°; a diagonal skipping one vertex² = 2a² + √2·a².</li>
+<li>Trapezium area = ½(sum of parallel sides) × height. A circle fits inside a quadrilateral only if the opposite sides add up equal.</li>
+<li>Rhombus: d₁² + d₂² = 4a², area = d₁d₂/2. Parallelogram: diagonals bisect each other; 4th vertex S = P + R − Q.</li>
+<li>Trapezium with sides AD, BC extended to meet at E: △EDC ~ △EAB with ratio CD/AB.</li>
+</ul></div>
+<div class="ex"><p class="q"><span class="src">CAT 2023 S3</span><span class="ty">Angles.</span> Interior angle exceeds exterior by 120°. Diagonals?</p>
+<div class="a">Exterior 30° → n = 12 → 12 × 9/2 = <span class="k">54</span></div></div>
+<div class="ex"><p class="q"><span class="src">CAT 2025 S2</span><span class="ty">Hexagon pieces.</span> P, Q midpoints of AB and CD. Area of PBCQ : hexagon?</p>
+<div class="a">Side 2: PQ = 3, BC = 2, height √3/2 → 5√3/4. Hexagon 6√3 → <span class="k">5 : 24</span></div></div>
+<div class="ex"><p class="q"><span class="src">CAT 2024 S3</span><span class="ty">Octagon.</span> Regular octagon side 6. Area of square ACEG?</p>
+<div class="a">AC² = 36 + 36 − 72 cos 135° = 72 + 36√2 → <span class="k">36(2 + √2)</span></div></div>
+<div class="ex"><p class="q"><span class="src">CAT 2025 S3</span><span class="ty">Trapezium with an incircle.</span> AB ∥ DC, AD ⟂ AB, AB = 3DC, incircle radius 3. Area?</p>
+<div class="a">Height 6. BC = 4x − 6 and BC² = 36 + 4x² → x = 4 → ½(12 + 4) × 6 = <span class="k">48</span></div></div>
+<div class="ex"><p class="q"><span class="src">CAT 2025 S1</span><span class="ty">Rhombus.</span> Side 36, area 396. |d₁ − d₂|?</p>
+<div class="a">d₁d₂ = 792, d₁² + d₂² = 5184 → (d₁ − d₂)² = 3600 → <span class="k">60</span></div></div>
+<div class="ex"><p class="q"><span class="src">CAT 2024 S2</span><span class="ty">Extended sides.</span> AB = 2, CD = 1, perimeter of ABCD = 6. Perimeter of △AEB?</p>
+<div class="a">D, C are midpoints of EA, EB. AD + BC = 3 → 2 + 2 × 3 = <span class="k">8</span></div></div>
+<div class="ex"><p class="q"><span class="src">CAT 2023 S2</span><span class="ty">Areas in GP.</span> Rectangle 9 × 6; P, Q on BC; areas ABP, APQ, AQCD in GP with AQCD = 4·ABP. BP : PQ : QC?</p>
+<div class="a">Ratio 2 → total = 7·ABP = 54. BP = 12/7, PQ = 24/7, QC = 6/7 → <span class="k">2 : 4 : 1</span></div></div>
+<div class="box x"><h4>In XAT</h4><p>Plots of land with the same perimeter but different shapes (2025), a quadrilateral with two right angles (2025), a rectangular ground (2024).</p><div class="ex"><p class="q"><span class="src">XAT-STYLE</span>Two plots have the same perimeter of 80 m. One is a square; the other is a 25 m × 15 m rectangle. How much more area does the square have?</p><p class="opt">A. 15 m² &nbsp; B. 20 m² &nbsp; C. 25 m² &nbsp; D. 30 m² &nbsp; E. 50 m²</p><div class="a">400 − 375 = <span class="k">25 m² (C)</span>. For a fixed perimeter, the square always has the largest area.</div></div></div>
+<div class="box s"><h4>In SNAP</h4><p>Interior and exterior angles, number of diagonals, areas of rectangles and parallelograms.</p><div class="ex"><p class="q"><span class="src">SNAP-STYLE</span>Each interior angle of a regular polygon is 140°. How many sides does it have?</p><p class="opt">A. 7 &nbsp; B. 8 &nbsp; C. 9 &nbsp; D. 10</p><div class="a">Exterior angle 40°; 360/40 = <span class="k">9 (C)</span></div></div></div>
+
+<h3 id="q-coord">19. Coordinate geometry and mensuration <span class="pill t2">GEOMETRY</span><span class="pill">CAT: 7 Qs</span><span class="pill xt">XAT: LOW</span><span class="pill st">SNAP: LOW</span></h3>
+<div class="box f"><h4>Formulas</h4><ul>
+<li>Distance √((x₂ − x₁)² + (y₂ − y₁)²). Midpoint average. Slope (y₂ − y₁)/(x₂ − x₁).</li>
+<li>Circle x² + y² + 2gx + 2fy + c = 0: centre (−g, −f), radius √(g² + f² − c).</li>
+<li>Distance from (x₀, y₀) to ax + by + c = 0: |ax₀ + by₀ + c|/√(a² + b²).</li>
+<li>Regions with |x − y|, |x − 5| etc.: remove the modulus for the strip you are in, then draw the lines and find the shape.</li>
+<li>Box a × b × c: surface 2(ab + bc + ca), edges 4(a + b + c), space diagonal √(a² + b² + c²) = diameter of the sphere around it. Sphere volume (4/3)πr³.</li>
+</ul></div>
+<div class="ex"><p class="q"><span class="src">CAT 2025 S1</span><span class="ty">Parallelogram vertex.</span> P(−3, −2), Q(1, −5), R(9, 1). Where does SQ cut the x-axis?</p>
+<div class="a">S = P + R − Q = (5, 4). From S, y falls 9 while x falls 4; y = 0 after a 16/9 fall in x → <span class="k">29/9</span></div></div>
+<div class="ex"><p class="q"><span class="src">CAT 2024 S2</span><span class="ty">Inradius from coordinates.</span> (1, 2), (7, 2), (1, 10).</p>
+<div class="a">Right triangle 6-8-10 → (6 + 8 − 10)/2 = <span class="k">2</span></div></div>
+<div class="ex"><p class="q"><span class="src">CAT 2023 S2</span><span class="ty">Region area.</span> Bounded by the y-axis, x = 5 and |x − y| − |x − 5| = 2.</p>
+<div class="a">For 0 ≤ x ≤ 5: y = 7 or y = 2x − 7. Trapezium with sides 14 and 4, width 5 → <span class="k">45</span></div></div>
+<div class="ex"><p class="q"><span class="src">CAT 2024 S1</span><span class="ty">Annulus cut by a line.</span> y ≥ x + 4 and −4 ≤ x² + y² + 4(x − y) ≤ 0.</p>
+<div class="a">Centre (−2, 2), radii 2 and 2√2 → annulus 4π. The line passes through the centre → half = <span class="k">2π</span></div></div>
+<div class="ex"><p class="q"><span class="src">CAT 2024 S1</span><span class="ty">Box in a sphere.</span> Surface 846, edge total 144. Sphere volume?</p>
+<div class="a">a + b + c = 36, a² + b² + c² = 1296 − 846 = 450 → diameter 15√2 → <span class="k">1125√2 π</span></div></div>
+<div class="box x"><h4>In XAT</h4><p>XAT 2023 had a triangle given by coordinates. Learn the area formula. Solids are in the XAT-only topics below.</p><div class="ex"><p class="q"><span class="src">XAT-STYLE</span>A triangle has vertices (0, 0), (6, 0) and (2, k), and area 12. Which values of k are possible?</p><p class="opt">A. 4 only &nbsp; B. −4 only &nbsp; C. 4 or −4 &nbsp; D. 2 or −2 &nbsp; E. 6 or −6</p><div class="a">½ × 6 × |k| = 12 → <span class="k">k = ±4 (C)</span></div></div></div>
+<div class="box s"><h4>In SNAP</h4><p>Rare: distance between two points at most.</p></div>
+
+<h2 class="qa" id="num">Number system</h2>
+<h3 id="q-fact">20. Factors, divisibility, HCF and LCM <span class="pill t2">NUMBER SYSTEM</span><span class="pill">CAT: 8 Qs</span><span class="pill xt">XAT: MEDIUM</span><span class="pill st">SNAP: MEDIUM</span></h3>
+<div class="box f"><h4>Formulas</h4><ul>
+<li>N = pᵃqᵇrᶜ has <span class="m">(a + 1)(b + 1)(c + 1)</span> factors. Odd number of factors ⇔ perfect square.</li>
+<li>Exactly 4 factors: p·q or p³. Exactly 15 factors: p¹⁴ or p⁴q². Exactly 3 factors: p².</li>
+<li>Factors of a particular form: restrict the exponents (no 3s for "not divisible by 3"; even exponents for squares).</li>
+<li>Mod 3: 2 ≡ −1, 5 ≡ −1, 7 ≡ 1. Useful for "factors of the form 3r + 1".</li>
+<li>If k divides two expressions, it divides any combination of them.</li>
+<li>mⁿ = 2ᵃ3ᵇ: n must divide both a and b.</li>
+</ul></div>
+<div class="ex"><p class="q"><span class="src">CAT 2023 S2</span><span class="ty">Exactly 4 factors.</span> Positive integers below 50 with exactly two factors besides 1 and itself?</p>
+<div class="a">p³: 8, 27. pq: 2×(3,5,7,11,13,17,19,23), 3×(5,7,11,13), 5×7 → 2 + 8 + 4 + 1 = <span class="k">15</span></div></div>
+<div class="ex"><p class="q"><span class="src">CAT 2023 S3</span><span class="ty">Exactly 15 factors.</span> Sum of the two smallest numbers with 15 factors.</p>
+<div class="a">p⁴q²: 2⁴·3² = 144, 2²·3⁴ = 324 → <span class="k">468</span></div></div>
+<div class="ex"><p class="q"><span class="src">CAT 2023 S1</span><span class="ty">Divides a power.</span> Least n with 168 | 1134ⁿ; least m with 1134ⁿ | 168ᵐ. m + n?</p>
+<div class="a">168 = 2³·3·7, 1134 = 2·3⁴·7 → n = 3. 1134³ has 3¹² → m = 12 → <span class="k">15</span></div></div>
+<div class="ex"><p class="q"><span class="src">CAT 2025 S2</span><span class="ty">Factors of a form.</span> Divisors of 2⁶·3⁵·5³·7² of the form 3r + 1?</p>
+<div class="a">No 3s; need a + c even (2 and 5 are −1 mod 3): 4·2 + 3·2 = 14 pairs × 3 choices for 7 → <span class="k">42</span></div></div>
+<div class="ex"><p class="q"><span class="src">CAT 2023 S3</span><span class="ty">LCM conditions.</span> Weekly coins A : B = 3 : 4; A's 5 weeks a multiple of 7; B's 3 weeks a multiple of 24. Min for A per week?</p>
+<div class="a">15k multiple of 7 → 7 | k; 12k multiple of 24 → k even → k = 14 → <span class="k">42</span></div></div>
+<div class="ex"><p class="q"><span class="src">CAT 2025 S1</span><span class="ty">Digit rules + factors.</span> 3-digit N, non-zero distinct digits, none a perfect square, exactly one prime. Factors of the smallest N?</p>
+<div class="a">Allowed 2, 3, 5, 6, 7, 8 → the two non-primes must be 6 and 8 → 268 = 2²·67 → <span class="k">6</span></div></div>
+<div class="box x"><h4>In XAT</h4><p>Divisibility of a number with missing digits (by 44 in 2026), LCM and GCD (2024, 2025), the largest GCD of numbers with a fixed sum (2023).</p><div class="ex"><p class="q"><span class="src">XAT-STYLE</span>How many five-digit numbers of the form 3a5b2 are divisible by 72?</p><p class="opt">A. 1 &nbsp; B. 2 &nbsp; C. 3 &nbsp; D. 4 &nbsp; E. None of the other options is correct</p><div class="a">By 8: b = 1, 5, 9. By 9: a = 7, 3, 8 respectively. <span class="k">3 (C)</span>: 37512, 33552, 38592.</div></div><div class="ex"><p class="q"><span class="src">XAT-STYLE</span>Two numbers between 50 and 150 have HCF 12 and LCM 360. What is their sum?</p><p class="opt">A. 120 &nbsp; B. 132 &nbsp; C. 144 &nbsp; D. 156 &nbsp; E. 204</p><div class="a">ab = 30 with a, b coprime; only 60 and 72 fit. <span class="k">132 (B)</span></div></div></div>
+<div class="box s"><h4>In SNAP</h4><p>HCF and LCM word problems (bells, traffic lights, cutting into equal pieces).</p><div class="ex"><p class="q"><span class="src">SNAP-STYLE</span>Three bells ring every 6, 8 and 12 minutes. They ring together now. After how many minutes will they next ring together?</p><p class="opt">A. 12 &nbsp; B. 24 &nbsp; C. 36 &nbsp; D. 48</p><div class="a">LCM(6, 8, 12) = <span class="k">24 (B)</span></div></div></div>
+
+<h3 id="q-rem">21. Remainders, powers and digits <span class="pill t2">NUMBER SYSTEM</span><span class="pill">CAT: 15 Qs</span><span class="pill xt">XAT: MEDIUM</span><span class="pill st">SNAP: MEDIUM</span></h3>
+<div class="box f"><h4>Formulas</h4><ul>
+<li><b>Fermat:</b> for prime p not dividing a, <span class="m">a^(p−1) ≡ 1 (mod p)</span>. So reduce the power mod (p − 1).</li>
+<li>1001 = 7 × 11 × 13, so <span class="m">10³ ≡ −1</span> mod 7, 11 and 13, and 10⁶ ≡ 1.</li>
+<li>Look for a power that gives ±1: 3⁵ = 243 ≡ 1 (mod 11); 2¹⁰ = 1024 ≡ 1 (mod 11).</li>
+<li>Negative remainders are allowed in working: 10 ≡ −1 (mod 11).</li>
+<li>2ᵃ × 5ᵇ: pair them into 10s; whatever is left over gives the leading digits.</li>
+<li>10ⁿ − k: write it as a block of 9s with the last digits changed (10²⁵ − 123 = 99…9877).</li>
+</ul></div>
+<div class="ex"><p class="q"><span class="src">CAT 2024 S1</span><span class="ty">Fermat.</span> 10¹⁰⁰ mod 7.</p>
+<div class="a">10 ≡ 3, 3⁶ ≡ 1, 100 = 96 + 4 → 3⁴ = 81 ≡ <span class="k">4</span></div></div>
+<div class="ex"><p class="q"><span class="src">CAT 2024 S2</span><span class="ty">Small cycle.</span> 3³³³ mod 11.</p>
+<div class="a">3⁵ ≡ 1, 333 = 330 + 3 → 27 ≡ <span class="k">5</span></div></div>
+<div class="ex"><p class="q"><span class="src">CAT 2024 S3</span><span class="ty">1001 trick.</span> 10⁶⁸ mod 13.</p>
+<div class="a">10⁶ ≡ 1, 68 = 66 + 2 → 100 ≡ <span class="k">9</span></div></div>
+<div class="ex"><p class="q"><span class="src">CAT 2023 S2</span><span class="ty">Exponents.</span> aᵐbⁿ = 144¹⁴⁵ with a, b > 1. Max n − m?</p>
+<div class="a">2⁵⁸⁰·3²⁹⁰: b = 2, n = 580; a = 3²⁹⁰, m = 1 → <span class="k">579</span></div></div>
+<div class="ex"><p class="q"><span class="src">CAT 2024 S2</span><span class="ty">Perfect power.</span> mⁿ = 2²⁵·3⁴⁰, n > 1. m − n?</p>
+<div class="a">n | gcd(25, 40) → n = 5, m = 2⁵·3⁸ = 209952 → <span class="k">209947</span> (printed as option B, 109947, a typo)</div></div>
+<div class="ex"><p class="q"><span class="src">CAT 2025 S2</span><span class="ty">Digit sum.</span> Digits of 625⁶⁵ × 128³⁶.</p>
+<div class="a">5²⁶⁰ × 2²⁵² = 5⁸ × 10²⁵² = 390625 × 10²⁵² → <span class="k">25</span></div></div>
+<div class="ex"><p class="q"><span class="src">CAT 2025 S3</span><span class="ty">Digit sum.</span> 10⁵⁰ + 10²⁵ − 123.</p>
+<div class="a">1 followed by …, then twenty-two 9s and 877: 1 + 198 + 22 = <span class="k">221</span></div></div>
+<div class="ex"><p class="q"><span class="src">CAT 2023 S3</span><span class="ty">Counting powers.</span> Exactly 41 powers of 2 lie strictly between 8ᵐ and 8ⁿ. Min m + n?</p>
+<div class="a">3n − 3m − 1 = 41 → n − m = 14 → m = 1, n = 15 → <span class="k">16</span></div></div>
+<div class="ex"><p class="q"><span class="src">CAT 2025 S1</span><span class="ty">Compare exponents.</span> aₖ = 3ᵏ. Smallest m with a₁¹a₂²…a₂₀²⁰ < a₂₁a₂₂…a₂₀₊ₘ.</p>
+<div class="a">Σk² to 20 = 2870. (20 + m)(21 + m)/2 − 210 > 2870 → <span class="k">m = 58</span></div></div>
+<div class="box x"><h4>In XAT</h4><p>Digits and multiples (2026: which numbers can be reached by multiplying by 10 or 15), largest common factor of numbers with a fixed sum.</p><div class="ex"><p class="q"><span class="src">XAT-STYLE</span>Six distinct positive integers add up to 1,050. What is the largest possible value of their HCF?</p><p class="opt">A. 30 &nbsp; B. 35 &nbsp; C. 42 &nbsp; D. 50 &nbsp; E. 70</p><div class="a">g divides 1,050 and 1,050/g ≥ 1 + 2 + … + 6 = 21, so g ≤ 50, and 50 divides 1,050. <span class="k">50 (D)</span></div></div></div>
+<div class="box s"><h4>In SNAP</h4><p>Units digit of a large power, simple remainders.</p><div class="ex"><p class="q"><span class="src">SNAP-STYLE</span>What is the units digit of 3^2027?</p><p class="opt">A. 1 &nbsp; B. 3 &nbsp; C. 7 &nbsp; D. 9</p><div class="a">Cycle 3, 9, 7, 1; 2027 leaves remainder 3 when divided by 4 → <span class="k">7 (C)</span></div></div></div>
+
+<h2 class="qa" id="modern">Counting and sets</h2>
+<h3 id="q-pc">22. Permutations, combinations and sets <span class="pill t2">MODERN MATHS</span><span class="pill">CAT: 10 Qs</span><span class="pill xt">XAT: MEDIUM</span><span class="pill st">SNAP: HIGH</span></h3>
+<div class="box f"><h4>Formulas</h4><ul>
+<li>nPr = n!/(n − r)! (order matters), nCr = n!/(r!(n − r)!) (order doesn't).</li>
+<li>Independent choices multiply (and); separate cases add (or).</li>
+<li>Numbers with distinct digits: first digit 9 choices (no 0), then 9, 8, 7, …</li>
+<li>Sum of all numbers made from k distinct digits used once = (k − 1)! × (sum of digits) × 111…1 (k ones).</li>
+<li>Onto functions from n to 3 elements: 3ⁿ − 3·2ⁿ + 3.</li>
+<li>Three sets: total = A + B + C − (pairs) + (all three) + none. "Pairs" counted with the triple inside.</li>
+<li>Integer pairs with conditions: fix one variable, count the other, add.</li>
+</ul></div>
+<div class="ex"><p class="q"><span class="src">CAT 2023 S1</span><span class="ty">Distinct digits.</span> Natural numbers up to 1000 with non-repeating digits.</p>
+<div class="a">9 + 81 + 648 = <span class="k">738</span> (1000 repeats)</div></div>
+<div class="ex"><p class="q"><span class="src">CAT 2024 S3</span><span class="ty">Distinct digits, upper limit.</span> Up to 500.</p>
+<div class="a">9 + 81 + 4 × 9 × 8 = <span class="k">378</span></div></div>
+<div class="ex"><p class="q"><span class="src">CAT 2024 S1</span><span class="ty">Sum of arrangements.</span> All 4-digit numbers from distinct non-zero a, b, c, d add to 153310 + n (n a digit). a + b + c + d + n?</p>
+<div class="a">6 × 1111 × S = 6666S. 6666 × 23 = 153318 → n = 8 → <span class="k">31</span></div></div>
+<div class="ex"><p class="q"><span class="src">CAT 2024 S1</span><span class="ty">Onto functions.</span> From a 6-element set onto {1, 8, 27}.</p>
+<div class="a">3⁶ − 3·2⁶ + 3 = <span class="k">540</span></div></div>
+<div class="ex"><p class="q"><span class="src">CAT 2024 S2</span><span class="ty">Paths.</span> PQ 3, QS 4, PR 4 paths; P→S via Q, R or Q-then-R = 62 ways; Q→R directly, via P or via S = 27. Direct Q–R paths?</p>
+<div class="a">12 + 4y + 3xy = 62 and x + 12 + 4y = 27 → y = 2, x = <span class="k">7</span></div></div>
+<div class="ex"><p class="q"><span class="src">CAT 2025 S1</span><span class="ty">Choices with "up to".</span> 5 sandwiches × 4 breads × 2 sizes, plus up to 2 of 6 sauces.</p>
+<div class="a">40 × (1 + 6 + 15) = <span class="k">880</span></div></div>
+<div class="ex"><p class="q"><span class="src">CAT 2025 S1</span><span class="ty">Counting pairs.</span> Integer pairs with x > y ≥ 3 and x + y < 14.</p>
+<div class="a">y = 3: 7, y = 4: 5, y = 5: 3, y = 6: 1 → <span class="k">16</span></div></div>
+<div class="ex"><p class="q"><span class="src">CAT 2025 S3</span><span class="ty">Three-set Venn.</span> 150 students: Physics 75, Maths 111, Chemistry 40, all ≥ 1 subject, at least 1 takes all three. P∩C = C∩M = half of P∩M. Max physics-but-not-maths?</p>
+<div class="a">226 − 4x + t = 150 → t = 4x − 76, 1 ≤ t ≤ x → x ≥ 20. 75 − 2x is largest at x = 20 → <span class="k">35</span></div></div>
+<p class="lead" style="margin-top:1.5rem">That is all of Quant. Practise any topic from the real papers on your site: <a href="https://sujithsuresh-803.github.io/cat-varc-practice/#qpyq" target="_blank" rel="noopener">Quant PYQ → Practice by sub-topic</a> (every question now has a worked solution).</p>
+<div class="box x"><h4>In XAT</h4><p>Sets of specialisations or subjects as Venn diagrams (2024, 2026), lock codes (2023, 2026), seating with restrictions.</p><div class="ex"><p class="q"><span class="src">XAT-STYLE</span>Of 100 students, 40 are in music, 40 in drama and 50 in sports. 25 are in exactly two clubs and 5 in all three. How many are in no club?</p><p class="opt">A. 0 &nbsp; B. 5 &nbsp; C. 10 &nbsp; D. 15 &nbsp; E. 20</p><div class="a">At least one = 130 − 25 − 2 × 5 = 95. <span class="k">5 (B)</span></div></div><div class="ex"><p class="q"><span class="src">XAT-STYLE</span>In how many ways can 6 people sit at a round table if two of them must not sit next to each other?</p><p class="opt">A. 48 &nbsp; B. 60 &nbsp; C. 72 &nbsp; D. 96 &nbsp; E. 120</p><div class="a">120 − 4! × 2 = <span class="k">72 (C)</span></div></div></div>
+<div class="box s"><h4>In SNAP</h4><p>Arrangements of letters in a word (with repeats), selecting a committee, handshakes, simple Venn diagrams.</p><div class="ex"><p class="q"><span class="src">SNAP-STYLE</span>In how many ways can the letters of LEVEL be arranged?</p><p class="opt">A. 30 &nbsp; B. 60 &nbsp; C. 120 &nbsp; D. 20</p><div class="a">5!/(2! × 2!) = <span class="k">30 (A)</span></div></div></div>
+
+
+<h2 class="qa" id="xonly">XAT-only topics</h2>
+<p class="lead">CAT rarely asks these, so they weren't in the CAT page. XAT does.</p>
+
+<h3 id="q-prob">23. Probability <span class="pill t2">MODERN MATHS</span><span class="pill xt">XAT: MEDIUM</span><span class="pill st">SNAP: HIGH</span></h3>
+<div class="box f"><h4>Formulas</h4><ul>
+<li>P(event) = favourable / total, when outcomes are equally likely.</li>
+<li>P(A or B) = P(A) + P(B) − P(A and B). Independent events: P(A and B) = P(A) × P(B).</li>
+<li>P(at least one) = 1 − P(none).</li>
+<li>Conditional: P(A | B) = P(A and B) / P(B). For "a test says yes, what is the chance it's true", take 1,000 cases and split by the base rate first.</li>
+<li>Two dice: 36 outcomes; sum 7 is most likely (6 ways). A deck: 52 cards, 4 suits of 13, 12 face cards.</li>
+</ul></div>
+<div class="box x"><h4>In XAT</h4><p>XAT 2026 asked a base-rate question about three kinds of candidates. Draw the tree.</p><div class="ex"><p class="q"><span class="src">XAT-STYLE</span>2% of the chips from a plant are defective. A test flags 95% of defective chips and also wrongly flags 5% of good chips. A chip is flagged. What is the probability, approximately, that it is defective?</p><p class="opt">A. 2% &nbsp; B. 19% &nbsp; C. 28% &nbsp; D. 50% &nbsp; E. 95%</p><div class="a">Out of 1,000: 20 defective, 19 flagged; 980 good, 49 flagged. 19/68 ≈ <span class="k">28% (C)</span></div></div><div class="ex"><p class="q"><span class="src">XAT-STYLE</span>Two fair dice are thrown. What is the probability that the sum is a prime number?</p><p class="opt">A. 1/3 &nbsp; B. 5/12 &nbsp; C. 1/2 &nbsp; D. 7/18 &nbsp; E. 4/9</p><div class="a">Sums 2, 3, 5, 7, 11: 1 + 2 + 4 + 6 + 2 = 15 ways → <span class="k">5/12 (B)</span></div></div></div><div class="box s"><h4>In SNAP</h4><p>Coins, dice, cards and balls from a bag. Appeared in every readable paper.</p><div class="ex"><p class="q"><span class="src">SNAP-STYLE</span>A coin is tossed three times. What is the probability of at least one head?</p><p class="opt">A. 1/2 &nbsp; B. 3/4 &nbsp; C. 7/8 &nbsp; D. 1/8</p><div class="a">1 − 1/8 = <span class="k">7/8 (C)</span></div></div><div class="ex"><p class="q"><span class="src">SNAP-STYLE</span>A card is drawn from a standard deck. What is the probability that it is a king or a heart?</p><p class="opt">A. 17/52 &nbsp; B. 4/13 &nbsp; C. 1/4 &nbsp; D. 1/13</p><div class="a">13 hearts + 4 kings − 1 (king of hearts) = 16; 16/52 = <span class="k">4/13 (B)</span></div></div></div>
+
+<h3 id="q-hd">24. Heights and distances <span class="pill t2">GEOMETRY</span><span class="pill xt">XAT: MEDIUM</span><span class="pill st">SNAP: LOW</span></h3>
+<div class="box f"><h4>Formulas</h4><ul>
+<li>tan θ = height / horizontal distance. tan 30° = 1/√3 ≈ 0.577, tan 45° = 1, tan 60° = √3 ≈ 1.732.</li>
+<li>sin 30° = ½, sin 60° = √3/2, cos 30° = √3/2, cos 60° = ½.</li>
+<li>Moving back by d changes the angle from α to β: <span class="m">d = h(cot β − cot α)</span>.</li>
+<li>If the observer's eye height is given, the triangle uses (height − eye height). Add it back at the end.</li>
+</ul></div>
+<div class="box x"><h4>In XAT</h4><p>XAT 2026 opened with an archer aiming at the top of a tree, with eye height given.</p><div class="ex"><p class="q"><span class="src">XAT-STYLE</span>From a point on level ground, the angle of elevation of a tower's top is 60°. After walking 20 m directly away, it is 30°. The observer's eyes are 1.5 m above the ground. What is the tower's height, approximately?</p><p class="opt">A. 17.3 m &nbsp; B. 18.8 m &nbsp; C. 20.0 m &nbsp; D. 21.5 m &nbsp; E. 25.4 m</p><div class="a">20 = h(√3 − 1/√3) = 2h/√3 → h = 10√3 ≈ 17.32 above eye level; + 1.5 = <span class="k">≈ 18.8 m (B)</span>. A is the trap.</div></div></div><div class="box s"><h4>In SNAP</h4><p>Occasional, and simple: one angle, one triangle.</p><div class="ex"><p class="q"><span class="src">SNAP-STYLE</span>A 10 m ladder leans against a wall and makes a 60° angle with the ground. How far is its foot from the wall?</p><p class="opt">A. 5 m &nbsp; B. 5√3 m &nbsp; C. 10 m &nbsp; D. 8 m</p><div class="a">10 × cos 60° = <span class="k">5 m (A)</span></div></div></div>
+
+<h3 id="q-3d">25. Solids (3D mensuration) <span class="pill t2">GEOMETRY</span><span class="pill xt">XAT: MEDIUM</span><span class="pill st">SNAP: MEDIUM</span></h3>
+<div class="box f"><h4>Formulas</h4><ul>
+<li>Cuboid: volume lbh, surface 2(lb + bh + hl), diagonal √(l² + b² + h²). Cube: a³, 6a², a√3.</li>
+<li>Cylinder: πr²h, curved surface 2πrh. Cone: ⅓πr²h, slant l = √(r² + h²), curved surface πrl.</li>
+<li>Frustum: <span class="m">⅓πh(R² + Rr + r²)</span>. Sphere: 4/3 πr³, surface 4πr². Hemisphere: ⅔πr³.</li>
+<li>Melting and recasting: the volume stays the same. Number of small solids = big volume / small volume.</li>
+<li>Shortest path along the surface of a box from one corner to the opposite corner: <span class="m">√(l² + (b + h)²)</span>, with l the longest edge.</li>
+</ul></div>
+<div class="box x"><h4>In XAT</h4><p>XAT 2025 had a trophy made of a frustum and another solid; XAT 2023 had an ant crawling on a box.</p><div class="ex"><p class="q"><span class="src">XAT-STYLE</span>A room is 12 m × 4 m × 3 m. An ant walks on the walls and floor from one bottom corner to the diagonally opposite top corner. What is the shortest distance?</p><p class="opt">A. 13 m &nbsp; B. √193 m &nbsp; C. √241 m &nbsp; D. √265 m &nbsp; E. 19 m</p><div class="a">√(12² + 7²) = <span class="k">√193 ≈ 13.9 m (B)</span>. 13 m is the straight line through the air.</div></div><div class="ex"><p class="q"><span class="src">XAT-STYLE</span>A cone has base radius 6 cm and height 8 cm. What is its curved surface area?</p><p class="opt">A. 48π &nbsp; B. 60π &nbsp; C. 96π &nbsp; D. 100π &nbsp; E. 120π</p><div class="a">Slant √(36 + 64) = 10; πrl = <span class="k">60π cm² (B)</span></div></div></div><div class="box s"><h4>In SNAP</h4><p>Volume and surface of a cylinder, cone or sphere; melting one solid into others.</p><div class="ex"><p class="q"><span class="src">SNAP-STYLE</span>A sphere of radius 3 cm is melted and recast into cones of radius 3 cm and height 1 cm. How many cones are made?</p><p class="opt">A. 6 &nbsp; B. 9 &nbsp; C. 12 &nbsp; D. 18</p><div class="a">Sphere 36π; each cone 3π; <span class="k">12 (C)</span></div></div></div>
+
+<h3 id="q-ds">26. Data sufficiency <span class="pill t2">REASONING</span><span class="pill xt">XAT: LOW</span><span class="pill st">SNAP: LOW</span></h3>
+<div class="box f"><h4>How to answer</h4><ul>
+<li>You don't need the value, only whether it can be found.</li>
+<li>Test statement 1 alone, then statement 2 alone (forget statement 1), then both.</li>
+<li>Try a positive number, a negative number and zero before calling a statement sufficient.</li>
+<li>A yes/no question is answered if the answer is always yes or always no.</li>
+</ul></div>
+<div class="box x"><h4>In XAT</h4><p>XAT 2023 had two DS questions with five options: A = 1 alone, B = 2 alone, C = both together, D = each alone, E = not even together.</p>
+<div class="ex"><p class="q"><span class="src">XAT-STYLE</span>Is x &gt; y? (1) x² &gt; y² &nbsp; (2) x + y &gt; 0</p><div class="a">Each alone fails (try x = −3, y = 1 for (1)). Together: (x − y)(x + y) &gt; 0 with x + y &gt; 0 → x &gt; y. <span class="k">C</span></div></div><div class="ex"><p class="q"><span class="src">XAT-STYLE</span>What is the remainder when n is divided by 6? (1) n leaves remainder 5 when divided by 12. (2) n leaves remainder 2 when divided by 3.</p><div class="a">(1) gives remainder 5. (2) allows 2 or 5. <span class="k">A</span></div></div></div><div class="box s"><h4>In SNAP</h4><p>Sometimes 1–2 questions, with four options (1 alone, 2 alone, both, neither). Read the options on screen, as SNAP's wording varies.</p></div>
+
+</main>
+</div>
+
+<script>
+(function(){
+  var KEY='xat-quant.done.v1', done={};
+  try{done=JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catch(e){done={}}
+  function save(){try{localStorage.setItem(KEY,JSON.stringify(done))}catch(e){}}
+  var toc=document.getElementById('toc');
+  document.querySelectorAll('main h2, main h3').forEach(function(h){
+    if(!h.id) return;
+    if(h.tagName==='H2'){var p=document.createElement('p');p.textContent=h.textContent;toc.appendChild(p);return;}
+    var a=document.createElement('a');a.href='#'+h.id;
+    a.textContent=(h.childNodes[0]&&h.childNodes[0].textContent||h.textContent).trim();
+    toc.appendChild(a);
+    var lab=document.createElement('label');lab.className='done-box';
+    var cb=document.createElement('input');cb.type='checkbox';cb.checked=!!done[h.id];
+    lab.appendChild(cb);lab.appendChild(document.createTextNode('Revised'));h.appendChild(lab);
+    if(done[h.id]) a.classList.add('done');
+    cb.addEventListener('change',function(){
+      if(cb.checked) done[h.id]=1; else delete done[h.id];
+      a.classList.toggle('done',cb.checked);save();
+    });
+  });
+  var btn=document.getElementById('stBtn');
+  btn.addEventListener('click',function(){
+    var on=document.body.classList.toggle('st');
+    btn.setAttribute('aria-pressed',on?'true':'false');
+    btn.textContent='Self-test: '+(on?'on':'off');
+    if(!on) document.querySelectorAll('.a.show').forEach(function(x){x.classList.remove('show')});
+  });
+  document.addEventListener('click',function(e){
+    var a=e.target.closest('.a');
+    if(a && document.body.classList.contains('st')) a.classList.toggle('show');
+  });
+})();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,566 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>XAT Verbal Revision</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+/* Layout: sticky section bar on top, sidebar contents on wide screens, one reading column (~70ch). */
+:root{
+  --bg:#f7f8fb; --paper:#ffffff; --ink:#18202e; --muted:#5b6578; --line:#e1e5ee;
+  --qa:#2453c7; --qa-soft:#e8eefc; --va:#13795b; --va-soft:#e3f4ec; --di:#a35a00; --di-soft:#fbf0e0;
+  --ans:#7a1fa2; --warn:#b42318; --warn-soft:#fdecea; --code:#f1f3f8;
+  --f-body:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-head:"Space Grotesk","Inter",system-ui,sans-serif;
+  --f-mono:"JetBrains Mono",ui-monospace,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#10141c; --paper:#171c26; --ink:#e6e9f0; --muted:#9aa3b5; --line:#2a3242;
+  --qa:#86a6ff; --qa-soft:#1c2744; --va:#5fd3a6; --va-soft:#14302a; --di:#f0b25e; --di-soft:#33260f;
+  --ans:#d49cf0; --warn:#ff8a80; --warn-soft:#3a1d1b; --code:#202737; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#10141c; --paper:#171c26; --ink:#e6e9f0; --muted:#9aa3b5; --line:#2a3242;
+  --qa:#86a6ff; --qa-soft:#1c2744; --va:#5fd3a6; --va-soft:#14302a; --di:#f0b25e; --di-soft:#33260f;
+  --ans:#d49cf0; --warn:#ff8a80; --warn-soft:#3a1d1b; --code:#202737; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.6}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--paper)}
+.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--paper);border-bottom:1px solid var(--line);
+  padding-block:.55rem;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));
+  display:flex;flex-wrap:wrap;gap:.5rem;align-items:center}
+.bar b{font-family:var(--f-head);margin-right:.4rem}
+.bar a{text-decoration:none;font-weight:600;font-size:.9rem;padding:.25rem .65rem;border-radius:999px}
+.bar a.qa{color:var(--qa);background:var(--qa-soft)} .bar a.va{color:var(--va);background:var(--va-soft)} .bar a.di{color:var(--di);background:var(--di-soft)}
+.bar a.ck{color:var(--warn);background:var(--warn-soft)}
+.bar button{margin-left:auto;font:600 .85rem var(--f-body);border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:8px;padding:.35rem .7rem;cursor:pointer}
+.bar button[aria-pressed="true"]{background:var(--ans);color:var(--paper);border-color:var(--ans)}
+.wrap{display:grid;grid-template-columns:250px minmax(0,1fr);gap:2rem;max-width:1180px;margin:0 auto;
+  padding-block:1.5rem 4rem;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+nav.toc{position:sticky;top:4rem;align-self:start;max-height:calc(100vh - 5rem);overflow:auto;font-size:.85rem;padding-right:.5rem}
+nav.toc p{font:600 .72rem var(--f-body);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:1rem 0 .3rem}
+nav.toc a{display:block;color:var(--ink);text-decoration:none;padding:.12rem 0;opacity:.85}
+nav.toc a:hover{opacity:1;text-decoration:underline}
+nav.toc a.done{color:var(--muted);text-decoration:line-through}
+main{min-width:0;max-width:76ch}
+@media (max-width:900px){.wrap{grid-template-columns:minmax(0,1fr)} nav.toc{display:none}}
+h1,h2,h3,h4{font-family:var(--f-head);line-height:1.2;text-wrap:balance}
+h1{font-size:2.1rem;margin:.2rem 0 .4rem}
+h2{font-size:1.65rem;margin:3rem 0 .6rem;padding-top:.6rem;border-top:3px solid currentColor}
+h2.qa{color:var(--qa)} h2.va{color:var(--va)} h2.di{color:var(--di)} h2.ck{color:var(--warn)}
+h3{font-size:1.25rem;margin:2.2rem 0 .3rem;display:flex;gap:.6rem;align-items:baseline;flex-wrap:wrap}
+h4{font-size:1rem;margin:1.4rem 0 .4rem}
+.meta{display:flex;flex-wrap:wrap;gap:.4rem;margin:.2rem 0 .8rem}
+.pill{font:600 .72rem var(--f-body);letter-spacing:.04em;padding:.12rem .5rem;border-radius:999px;border:1px solid var(--line);color:var(--muted);background:var(--paper)}
+.pill.t1{color:var(--paper);background:var(--qa);border-color:var(--qa)}
+.pill.wk{color:var(--warn);background:var(--warn-soft);border-color:transparent}
+.pill.t2{color:var(--qa);background:var(--qa-soft);border-color:transparent}
+.done-box{margin-left:auto;font:500 .8rem var(--f-body);color:var(--muted);display:flex;gap:.3rem;align-items:center;cursor:pointer}
+.lead{color:var(--muted);font-size:1.05rem}
+.box{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:.8rem 1rem;margin:.8rem 0}
+.box.f{border-left:4px solid var(--qa)}
+.box.v{border-left:4px solid var(--va)}
+.box.d{border-left:4px solid var(--di)}
+.box.w{border-left:4px solid var(--warn);background:var(--warn-soft)}
+.box h4{margin:.1rem 0 .4rem}
+.box ul,.box ol{margin:.2rem 0;padding-left:1.2rem}
+.box li{margin:.15rem 0}
+code,.m{font-family:var(--f-mono);font-size:.9em;background:var(--code);padding:.05rem .3rem;border-radius:4px}
+.ex{border-top:1px dashed var(--line);padding:.7rem 0 .4rem}
+.ex .q{margin:0 0 .35rem}
+.ex .q .src{font:600 .7rem var(--f-body);letter-spacing:.05em;color:var(--muted);border:1px solid var(--line);border-radius:4px;padding:.05rem .35rem;margin-right:.4rem;white-space:nowrap}
+.ex .ty{font-weight:600}
+.a{background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:.5rem .8rem;font-size:.95rem;transition:filter .15s}
+.a .k{color:var(--ans);font-weight:700}
+body.st .a:not(.show){filter:blur(6px);cursor:pointer;user-select:none}
+.tbl{overflow-x:auto;margin:.6rem 0}
+table{border-collapse:collapse;font-size:.9rem;font-variant-numeric:tabular-nums;min-width:100%}
+th,td{border:1px solid var(--line);padding:.3rem .55rem;text-align:left;vertical-align:top}
+th{background:var(--code);font-weight:600}
+.sent{margin:.2rem 0;padding-left:1.7rem;text-indent:-1.7rem}
+.sent b{display:inline-block;width:1.7rem;text-indent:0;color:var(--muted)}
+.opt{margin:.15rem 0}
+a{color:var(--qa)}
+:focus-visible{outline:2px solid var(--ans);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){.a{transition:none}}
+
+.src{font:600 .7rem var(--f-body);letter-spacing:.05em;color:var(--muted);border:1px solid var(--line);border-radius:4px;padding:.05rem .35rem;margin-right:.4rem;white-space:nowrap}
+.case.v{border-left-color:var(--va)} .pill.hot{color:var(--warn);background:var(--warn-soft);border-color:transparent}
+h2.sn{color:var(--s)} div.opt{margin:.15rem 0 .15rem .2rem}
+
+:root{--x:#a35a00;--x-soft:#fbf0e0;--s:#b4236b;--s-soft:#fce8f1}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--x:#f0b25e;--x-soft:#33260f;--s:#f28dbd;--s-soft:#3a1828}}
+:root[data-theme="dark"]{--x:#f0b25e;--x-soft:#33260f;--s:#f28dbd;--s-soft:#3a1828}
+body{margin:0}
+.box.x{border-left:4px solid var(--x)} .box.s{border-left:4px solid var(--s)}
+.box.x>h4{color:var(--x)} .box.s>h4{color:var(--s)}
+.pill.xt{color:var(--x);background:var(--x-soft);border-color:transparent}
+.pill.st{color:var(--s);background:var(--s-soft);border-color:transparent}
+.bar a.cur{outline:2px solid currentColor}
+.bar a.x{color:var(--x);background:var(--x-soft)} .bar a.s{color:var(--s);background:var(--s-soft)}
+.case{background:var(--paper);border:1px solid var(--line);border-left:4px solid var(--x);border-radius:10px;padding:.7rem 1rem;margin:.8rem 0}
+.case p{margin:.35rem 0}
+.poem{font-family:Georgia,"Times New Roman",serif;white-space:pre-line;font-size:1.02rem;line-height:1.55;margin:.4rem 0 .4rem 1rem}
+td.n,th.n{text-align:right}
+@media print{.bar,nav.toc,.done-box{display:none} .wrap{display:block} body.st .a{filter:none}}
+</style>
+</head>
+<body>
+
+
+<div class="bar">
+  <b>XAT + SNAP</b>
+  <a class="qa" href="xat-quant.html">Quant</a><a class="di" href="xat-dm-di.html">DM &amp; DI</a><a class="va cur" href="xat-verbal.html">Verbal</a>
+  <a class="x" href="xat-snap.html">Exam plan</a>
+  <button id="stBtn" type="button" aria-pressed="false" title="Blur every solution until you tap it">Self-test: off</button>
+</div>
+
+<div class="wrap">
+<nav class="toc" id="toc" aria-label="Contents"></nav>
+<main>
+<h1>XAT Verbal Revision <span style="font-size:1rem;color:var(--muted)">with SNAP English</span></h1>
+<p class="lead">Built on your CAT VARC page: the reading method, RC question types, traps and the para-jumble, odd-one-out and summary drills are kept. Added: the question types XAT has and CAT doesn't (grammar, fill-in-the-blanks, short arguments, cartoon, poem), an XAT-style passage, and at the end the vocabulary topics SNAP's English section tests. Sentence placement is left out: neither exam uses it.</p>
+<div class="box"><div class="tbl"><table>
+<tr><th></th><th>XAT Verbal &amp; Logical Ability</th><th>SNAP General English</th></tr>
+<tr><td>Questions</td><td>26, inside Part 1's 170 minutes</td><td>15, about 12 minutes</td></tr>
+<tr><td>Main weight</td><td>RC: 5 passages × 3 questions</td><td>Fill-in-the-blanks, grammar, vocabulary, idioms</td></tr>
+<tr><td>Style</td><td>Abstract passages; "BEST" and "CANNOT be inferred"</td><td>Short, direct, one-step questions</td></tr>
+</table></div>
+<p style="margin:.3rem 0 0">Weight tags are my estimate from the XAT 2023–26 papers and a scan of the SNAP 2020–25 papers: HIGH = most years, often 2+ questions; MEDIUM = most years, about one; LOW = some years; NONE = not in that exam.</p></div>
+<h2 class="va" id="plan">Section plan</h2>
+<p class="lead">26 questions. The 2026 paper had, in order: 3 grammar, 1 fill-in-the-blank, 1 cartoon, 1 sentence ordering, 3 short passages, 2 questions on a poem, then 5 reading passages with 3 questions each. The 2025 paper was almost the same. So 15 of 26 marks are RC, and the other 11 are short, fast questions: do those first.</p>
+<div class="box v">
+<h4>Order to attack the section</h4>
+<ol>
+<li>Grammar and fill-in (4 questions, 4–5 minutes).</li>
+<li>Cartoon and sentence ordering (2 questions, 3 minutes).</li>
+<li>Short passages (3 questions, 6 minutes).</li>
+<li>Poem (2 questions, 4 minutes). Read it twice, slowly; the questions are about the central image.</li>
+<li>RC passages (15 questions, about 40 minutes). Pick the most readable passage first, not the first one.</li>
+</ol>
+</div>
+<div class="box w">
+<h4>The XAT verbal traps</h4>
+<ul>
+<li><b>"BEST" means the options are close.</b> Two will be partly right; pick the one that matches the passage's main point, not a detail.</li>
+<li><b>"CANNOT be inferred" and "NOT true"</b> appear several times in every paper. Mark them on your scratch pad so you don't answer the opposite.</li>
+<li><b>Extreme words</b> ("always", "never", "only", "all") in an option are usually wrong unless the passage itself is that strong.</li>
+<li><b>True but not in the passage:</b> an option can be a sensible statement about the world and still be wrong because the author never says it.</li>
+<li><b>Author's view vs a view the author describes.</b> XAT passages often present an argument in order to disagree with it.</li>
+</ul>
+</div>
+<h2 class="va" id="rc">Reading comprehension</h2>
+<h3 id="v-rc">RC: how to read <span class="pill xt">XAT: 15 of 26 Qs</span><span class="pill st">SNAP: MEDIUM</span></h3>
+<div class="box v"><h4>Reading method (about 3 minutes for a 450-word passage)</h4><ol>
+<li>Read the first paragraph slowly. It usually sets up the topic and the debate.</li>
+<li>After each paragraph, say its job in 3–5 words in your head: "problem", "old view", "author disagrees", "example", "solution".</li>
+<li>Mark signal words: <i>however, yet, but</i> (turn), <i>therefore, thus</i> (conclusion), <i>for instance</i> (example), <i>some argue</i> (a view the author may reject).</li>
+<li>Before the questions, answer two things: <b>What is the author's main point?</b> and <b>What is the author's attitude?</b> (critical, supportive, balanced, sceptical).</li>
+<li>For every question, go back to the line. Never answer from memory of the passage.</li>
+</ol></div>
+
+<div class="box x"><h4>In XAT</h4><p>XAT passages are 400–600 words and abstract: in 2025–26, meritocracy, character skills, metaphor and communication, online trolls, science and morality, social comparison, liberal democracy. Three questions each. Read at a steady pace, one five-word note per paragraph, and pick the most readable passage first.</p></div><div class="box s"><h4>In SNAP</h4><p>About half the papers have one short passage with 2–4 direct questions (main idea, a detail, the meaning of a word in context). Read the questions first.</p></div><h3 id="v-rctypes">RC question types and traps <span class="pill xt">XAT: HIGH</span><span class="pill st">SNAP: MEDIUM</span></h3>
+<div class="tbl"><table>
+<tr><th>Type</th><th>How it is asked</th><th>How to answer</th></tr>
+<tr><td>Main idea / purpose / title</td><td>"The passage is primarily concerned with", "best title"</td><td>The answer covers the whole passage, including the turn. Reject options that cover one paragraph (too narrow) or the whole field (too broad).</td></tr>
+<tr><td>Specific detail</td><td>"According to the passage"</td><td>Find the line. The right option is a paraphrase, rarely the same words. Same words in a wrong option are a common trap.</td></tr>
+<tr><td>Inference</td><td>"It can be inferred", "the author would most likely agree"</td><td>One small step from the text, never two. If you need an assumption the passage doesn't give, it's wrong.</td></tr>
+<tr><td>EXCEPT / NOT</td><td>"All of the following EXCEPT", "which is NOT a reason"</td><td>Check each option against the passage and tick the three that fit. The odd one is often <b>mentioned in the passage but in a different role</b> (a victim instead of a cause, an example instead of a claim).</td></tr>
+<tr><td>Strengthen / weaken / "if true"</td><td>"Which, if true, would undermine…"</td><td>First state the author's <b>reason</b> in one line. The answer attacks or supports that reason directly. Options that are true in general but don't touch the reason are wrong.</td></tr>
+<tr><td>Paraphrase a quoted line</td><td>"Which best expresses the claim made in this statement"</td><td>Read two lines before and after the quote. Pick the plainest restatement. Reject anything with stronger words than the original.</td></tr>
+<tr><td>Function / structure</td><td>"The author mentions X in order to"</td><td>Ask what the paragraph is doing. An example usually supports the claim just before it.</td></tr>
+<tr><td>Tone / attitude</td><td>"The author's attitude is"</td><td>CAT authors are rarely extreme. Prefer measured words (cautious, critical, appreciative) over "scathing" or "euphoric".</td></tr>
+<tr><td>Application / analogy</td><td>"Which is most similar to…"</td><td>Write the structure in abstract form ("a small change in the cause creates a large effect"), then match the structure, not the topic.</td></tr>
+<tr><td>Assumption</td><td>"The argument assumes"</td><td>The unstated link between the evidence and the conclusion. Negate the option: if the argument falls apart, it is the assumption.</td></tr>
+</table></div>
+
+<div class="box w" id="v-traps"><h4>The six traps that took your marks this week</h4><ol>
+<li><b>Mentioned, wrong role.</b> Solar power appeared in the passage as something the oil lobby sabotages, so it was not a reason policies fail.</li>
+<li><b>True in the world, not in the passage.</b> If the passage doesn't say it, don't pick it, however sensible.</li>
+<li><b>Extreme words:</b> always, never, all, only, entirely, deified, proves. Rarely right.</li>
+<li><b>Half right.</b> The first half matches the passage, the second half adds something new. One wrong part makes the option wrong.</li>
+<li><b>Reversed cause and effect.</b> "A causes B" turned into "B causes A".</li>
+<li><b>Familiar words, different meaning.</b> An option that copies phrases from the passage but rearranges them into a claim the author didn't make.</li>
+</ol></div>
+
+<div class="box x"><h4>In XAT</h4><p>The XAT favourites: "Based on the passage, which BEST…", "the author would MOST agree with", "CANNOT be inferred" or "DEFINITELY NOT true", "BEST summarises the author's view", and "what does the author BEST mean by [quoted line]". Tone questions are rare. Mark every CANNOT/NOT on your scratch pad.</p></div><h3 id="v-rc-x">An XAT-style passage, solved <span class="pill xt">XAT: HIGH</span><span class="pill st">SNAP: MEDIUM</span></h3>
+<div class="box v"><h4>What XAT passages are like</h4><ul>
+<li>Abstract and argumentative: philosophy, psychology, economics, politics, science and society. In 2025 and 2026 the topics included meritocracy, character skills, metaphor and communication, online trolls, science and morality, social comparison, and liberal democracy.</li>
+<li>Three questions per passage, and most start with "Based on the passage, which BEST…", "the author would MOST agree with", or "CANNOT be inferred".</li>
+<li><b>Method:</b> read the passage once at a steady pace, and after each paragraph say its point in five words. Then answer from those notes, going back to the text only to check.</li>
+<li>For "the author would agree", find the author's own claim (often near the end), not the view they describe and reject.</li>
+</ul></div>
+<div class="case v">
+<p><span class="src">XAT-STYLE</span>(Passage written for this page.)</p>
+<p>When a hospital is judged by how quickly it discharges patients, it learns to discharge them quickly. Whether they come back a week later is another column, often in another report, read by another department. This is the quiet trap of measurement: a number chosen because it tracks something we care about slowly becomes the thing we care about. The economist Charles Goodhart observed that a measure used as a target tends to lose the very information that made it useful.</p>
+<p>It would be easy to conclude that we should stop measuring. That would be a mistake of the opposite kind. Organisations without numbers do not become wise; they become governed by whoever argues most confidently. Measurement is how a large group of strangers agrees on what happened.</p>
+<p>The answer, if there is one, lies in how numbers are held. A measure used to learn (to ask <i>why</i> one ward's discharges are slow) keeps its meaning, because nobody gains by bending it. A measure used to reward or punish invites bending, because everybody gains by it. The best institutions therefore keep two kinds of numbers apart: a small set of targets, changed often enough that no one can game them for long, and a larger set of signals, watched by people who are curious rather than afraid.</p>
+<p>This asks something difficult of managers. It asks them to look at a number that is bad and, before demanding that it improve, to ask what it is telling them.</p>
+</div>
+<div class="ex"><p class="q"><span class="ty">Q1.</span> Based on the passage, which of the following CANNOT be inferred?</p>
+<div class="opt">A. A measure can lose its usefulness when rewards depend on it.</div>
+<div class="opt">B. Organisations without numbers may be swayed by the most confident speakers.</div>
+<div class="opt">C. Discharge speed and readmissions may be tracked separately in a hospital.</div>
+<div class="opt">D. The author favours removing all performance targets.</div>
+<div class="opt">E. Curiosity in the people who watch numbers helps keep those numbers meaningful.</div>
+<div class="a">The author explicitly rejects stopping measurement and recommends keeping "a small set of targets". A, B, C and E are all stated or directly implied. <span class="k">D</span></div></div>
+<div class="ex"><p class="q"><span class="ty">Q2.</span> The author would MOST agree with which of the following?</p>
+<div class="opt">A. A manager who sees a poor number should first ask what it reveals before pressing for improvement.</div>
+<div class="opt">B. Targets should stay fixed for many years so that people can plan.</div>
+<div class="opt">C. Measurement is mainly a tool for identifying poor performers.</div>
+<div class="opt">D. Confident argument is a reasonable guide when data is missing.</div>
+<div class="opt">E. Large organisations cannot use numbers well.</div>
+<div class="a">A is the last paragraph in other words. B contradicts "changed often"; C contradicts the learning use; D contradicts paragraph 2; E is too extreme. <span class="k">A</span></div></div>
+<div class="ex"><p class="q"><span class="ty">Q3.</span> The hospital example in the first paragraph mainly serves to:</p>
+<div class="opt">A. criticise doctors for discharging patients too early.</div>
+<div class="opt">B. argue that discharge speed is an unimportant measure.</div>
+<div class="opt">C. show how optimising one measured result can hide a related cost that is measured elsewhere or not at all.</div>
+<div class="opt">D. prove that Goodhart's observation applies only to hospitals.</div>
+<div class="opt">E. recommend that hospitals discharge patients faster.</div>
+<div class="a">The point is the hidden readmission cost "in another report", which illustrates the trap. <span class="k">C</span></div></div>
+
+<div class="box"><h4>Words that come up in XAT passages and options</h4>
+<div class="tbl"><table>
+<tr><th>Word</th><th>Meaning</th><th>Word</th><th>Meaning</th></tr>
+<tr><td>ameliorate</td><td>make better</td><td>exacerbate</td><td>make worse</td></tr>
+<tr><td>equivocal</td><td>unclear, open to two readings</td><td>unequivocal</td><td>completely clear</td></tr>
+<tr><td>pragmatic</td><td>practical rather than ideal</td><td>dogmatic</td><td>insisting one's view is right</td></tr>
+<tr><td>ostensibly</td><td>apparently, on the surface</td><td>tacit</td><td>understood without being said</td></tr>
+<tr><td>sanguine</td><td>optimistic</td><td>cynical</td><td>distrusting people's motives</td></tr>
+<tr><td>ambivalent</td><td>having mixed feelings</td><td>indifferent</td><td>not caring either way</td></tr>
+<tr><td>meritocracy</td><td>rule or reward by ability</td><td>egalitarian</td><td>believing in equality</td></tr>
+<tr><td>paradox</td><td>a seemingly contradictory truth</td><td>irony</td><td>result opposite to what is expected</td></tr>
+<tr><td>empirical</td><td>based on observation</td><td>normative</td><td>about what ought to be</td></tr>
+<tr><td>hegemony</td><td>dominance of one group</td><td>nuance</td><td>a subtle difference</td></tr>
+</table></div></div>
+
+<h2 class="va" id="va">Verbal ability</h2>
+<h3 id="v-grammar">Grammar and usage <span class="pill xt">XAT: HIGH</span><span class="pill st">SNAP: HIGH</span></h3>
+<p>The XAT format: four or five sentences, and you choose which ones are correct (or incorrect). Both 2025 and 2026 tested common Indian-English errors.</p>
+<div class="box v">
+<h4>Errors XAT keeps testing</h4>
+<div class="tbl"><table>
+<tr><th>Wrong</th><th>Right</th><th>Rule</th></tr>
+<tr><td>less cars, less mistakes</td><td>fewer cars</td><td>Fewer for countable, less for uncountable (less water).</td></tr>
+<tr><td>discuss about, describe about, comprise of</td><td>discuss, describe, comprise</td><td>These verbs take a direct object.</td></tr>
+<tr><td>Please revert to me</td><td>Please reply to me</td><td>"Revert" means go back to an earlier state, not reply.</td></tr>
+<tr><td>Everybody were late. Each of them have…</td><td>was / has</td><td>Everybody, each, every, either, neither take a singular verb.</td></tr>
+<tr><td>superior than, senior than, prefer X than Y</td><td>superior to, senior to, prefer X to Y</td><td>Latin comparatives take "to".</td></tr>
+<tr><td>Neither the manager nor the interns was told</td><td>were</td><td>With either/or and neither/nor, the verb agrees with the nearer subject.</td></tr>
+<tr><td>Hardly had I sat down than…</td><td>when</td><td>Hardly/scarcely … when; no sooner … than.</td></tr>
+<tr><td>The reason is because…</td><td>The reason is that…</td><td>"Reason" already means "because".</td></tr>
+<tr><td>cope up with, return back, repeat again</td><td>cope with, return, repeat</td><td>Redundant words.</td></tr>
+<tr><td>Between you and I</td><td>between you and me</td><td>Object pronoun after a preposition.</td></tr>
+<tr><td>If I was the CEO…</td><td>If I were the CEO…</td><td>Subjunctive for imagined situations.</td></tr>
+<tr><td>One of the managers who has resigned</td><td>who have resigned</td><td>"Who" refers to "managers" (plural).</td></tr>
+<tr><td>Walking into the office, the lights were off.</td><td>Walking into the office, I found the lights off.</td><td>Dangling modifier: the lights were not walking.</td></tr>
+<tr><td>I will ask you if I need help (in 2026)</td><td>correct as written</td><td>Not every sentence has an error; check each one on its own.</td></tr>
+</table></div>
+</div>
+<div class="ex"><p class="q"><span class="src">XAT-STYLE</span>Read the sentences:<br>1. Neither the manager nor the interns was informed about the change.<br>2. The committee comprises seven members.<br>3. She is senior than me by two years.<br>4. No sooner had we left than it began to rain.<br>5. Each of the reports have a few errors.<br>Which of the sentences are grammatically correct?</p>
+<div class="opt">A. 2 and 4 only &nbsp; B. 1, 2 and 4 &nbsp; C. 2, 3 and 4 &nbsp; D. 4 only &nbsp; E. 2, 4 and 5</div>
+<div class="a">1: "were" (nearer subject "interns" is plural). 3: "senior to". 5: "has". 2 and 4 are correct. <span class="k">A</span></div></div>
+<div class="ex"><p class="q"><span class="src">XAT-STYLE</span>Which of these sentences are INCORRECT?<br>1. The board discussed the proposal at length.<br>2. There were less applicants this year than last year.<br>3. If he was more careful, he would not have made that error.<br>4. We look forward to hearing from you.</p>
+<div class="opt">A. 2 only &nbsp; B. 2 and 3 &nbsp; C. 1 and 2 &nbsp; D. 3 and 4 &nbsp; E. 1, 2 and 3</div>
+<div class="a">2: "fewer applicants". 3: unreal past needs "If he had been more careful". 1 and 4 are correct ("look forward to + -ing" is right). <span class="k">B</span></div></div>
+
+<div class="box s"><h4>In SNAP</h4><p>SNAP asks "spot the error": a sentence split into parts (A), (B), (C) and "No error" (D). The same rules as the table above: agreement, prepositions, tenses, redundant words.</p><div class="ex"><p class="q"><span class="src">SNAP-STYLE</span>One of my friends (A) / have gone (B) / to Pune for work (C) / No error (D)</p><div class="a">"One of my friends" takes a singular verb: "has gone". <span class="k">B</span></div></div><div class="ex"><p class="q"><span class="src">SNAP-STYLE</span>He is senior (A) / than me (B) / by three years (C) / No error (D)</p><div class="a">"Senior to", not "senior than". <span class="k">B</span></div></div></div><h3 id="v-fill">Fill in the blanks <span class="pill xt">XAT: MEDIUM</span><span class="pill st">SNAP: HIGH</span></h3>
+<div class="box v"><h4>Method</h4><ul>
+<li>Read the whole sentence and decide the direction of each blank (positive or negative, contrast or support) before looking at the options.</li>
+<li>Look for signal words: "yet", "but", "although" mean contrast; "because", "so", "and" mean the blanks agree.</li>
+<li>With two blanks, eliminate on the easier blank first.</li>
+</ul></div>
+<div class="ex"><p class="q"><span class="src">XAT-STYLE</span>Good leaders do not ______ dissent; they ______ it, because a disagreement voiced early costs far less than a failure discovered late.</p>
+<div class="opt">A. tolerate; fear &nbsp; B. encourage; avoid &nbsp; C. suppress; invite &nbsp; D. welcome; punish &nbsp; E. ignore; dismiss</div>
+<div class="a">"Do not X; they Y it, because early disagreement is cheap": X is negative, Y positive. Only "suppress; invite" fits both. <span class="k">C</span></div></div>
+<div class="ex"><p class="q"><span class="src">XAT-STYLE</span>The new policy was meant to ______ the approval process, but the extra forms have only made it more ______.</p>
+<div class="opt">A. streamline; cumbersome &nbsp; B. complicate; efficient &nbsp; C. delay; simple &nbsp; D. simplify; transparent &nbsp; E. speed; quick</div>
+<div class="a">"Meant to make it easier, but it got harder": streamline vs cumbersome. <span class="k">A</span></div></div>
+
+<div class="box s"><h4>In SNAP</h4><p>In almost every SNAP paper. Single blanks that test a preposition, a tense, or a word's exact shade of meaning.</p><div class="ex"><p class="q"><span class="src">SNAP-STYLE</span>The committee's report was so ______ that even the experts struggled to follow it.</p><p class="opt">A. lucid &nbsp; B. abstruse &nbsp; C. brief &nbsp; D. candid</p><div class="a">Hard to follow = <span class="k">abstruse (B)</span>.</div></div><div class="ex"><p class="q"><span class="src">SNAP-STYLE</span>She has been working here ______ 2019.</p><p class="opt">A. for &nbsp; B. since &nbsp; C. from &nbsp; D. by</p><div class="a">A point in time with the present perfect takes "since". <span class="k">B</span></div></div></div><h3 id="v-pj">Para-jumbles and sentence ordering <span class="pill xt">XAT: MEDIUM</span><span class="pill st">SNAP: LOW</span></h3>
+<div class="box v"><h4>Method: lock pairs first, then the opener</h4><ol>
+<li><b>Find mandatory pairs.</b> A sentence that starts with <i>This, These, Such, It, They, However, But, Yet, Also, For example, As a result, Instead</i> must follow something specific. Find that something.</li>
+<li><b>Full name before short name.</b> "The Unified Payments Interface" comes before "UPI" or "the system".</li>
+<li><b>Opener:</b> introduces the subject by full name or makes a general statement, and has no unresolved pronoun or connector.</li>
+<li><b>Closer:</b> a conclusion (<i>thus, therefore, in this sense</i>) or a forward-looking line.</li>
+<li><b>Chronology:</b> older before newer (<i>in the 1960s… today</i>).</li>
+<li>Write the chain, then read it once in order. If any link jars, swap the doubtful sentence and re-read.</li>
+</ol></div>
+
+<div class="ex"><p class="q"><span class="src">Drill 1</span>Arrange into a paragraph.</p>
+<p class="sent"><b>1.</b> These models, however, still struggle to predict when the rain will fall within the season.</p>
+<p class="sent"><b>2.</b> For decades, forecasting the Indian monsoon meant applying statistical rules to past rainfall records.</p>
+<p class="sent"><b>3.</b> Today, supercomputers run physical models of the ocean and atmosphere instead.</p>
+<p class="sent"><b>4.</b> A farmer, after all, needs to know not just how much rain will come but when to sow.</p>
+<div class="a"><span class="k">2314.</span> 2 is the opener: a general statement about the past with no pronoun. 3 starts with "Today… instead", a contrast with 2's "for decades". 1 says "These models", and the only models are in 3. 4's "after all" explains why timing (from 1) matters, so it closes.</div></div>
+
+<div class="ex"><p class="q"><span class="src">Drill 2</span>Arrange into a paragraph.</p>
+<p class="sent"><b>1.</b> Yet visits to public libraries in many cities have risen, not fallen.</p>
+<p class="sent"><b>2.</b> The reason lies less in books than in space: a quiet, free, warm room is hard to find in a city.</p>
+<p class="sent"><b>3.</b> When e-books arrived, many predicted the end of the public library.</p>
+<p class="sent"><b>4.</b> Libraries that understood this have added study desks, Wi-Fi and longer opening hours.</p>
+<div class="a"><span class="k">3124.</span> 3 sets up the prediction. 1's "Yet" contradicts it. 2 gives "the reason" for the rise in 1. 4's "understood this" points back to the idea of space in 2.</div></div>
+
+<div class="ex"><p class="q"><span class="src">Drill 3</span>Arrange into a paragraph.</p>
+<p class="sent"><b>1.</b> Keynes made the idea famous, though versions of it are much older.</p>
+<p class="sent"><b>2.</b> Economists call this the paradox of thrift.</p>
+<p class="sent"><b>3.</b> When every household saves more during a recession, total spending falls, and so do incomes.</p>
+<p class="sent"><b>4.</b> With lower incomes, households end up saving less than they had planned.</p>
+<div class="a"><span class="k">3421.</span> 3 states the cause. 4 continues it ("With lower incomes"). 2 names the whole pattern with "this", so it needs 3 and 4 before it. 1's "the idea" refers to the named paradox in 2. Trap: starting with 2 because it names the topic, but "this" makes it impossible as an opener.</div></div>
+
+<div class="ex"><p class="q"><span class="src">Drill 4</span>Arrange into a paragraph.</p>
+<p class="sent"><b>1.</b> In 1854, John Snow plotted cholera deaths in London and found that they clustered around a single water pump.</p>
+<p class="sent"><b>2.</b> Maps have long been used not only to find places but to find causes.</p>
+<p class="sent"><b>3.</b> Removing the pump's handle helped end the outbreak, and his method spread.</p>
+<p class="sent"><b>4.</b> Today, health agencies map disease cases as a matter of routine.</p>
+<div class="a"><span class="k">2134.</span> 2 is the general claim. 1 is the first example and gives the date. 3 needs "the pump" and "his" from 1. 4's "Today" is the latest point in time.</div></div>
+
+<div class="ex"><p class="q"><span class="src">Drill 5</span>Arrange into a paragraph.</p>
+<p class="sent"><b>1.</b> They found that students who wrote about their worries for ten minutes before a test scored higher.</p>
+<p class="sent"><b>2.</b> Exam anxiety is usually treated as something to be pushed down.</p>
+<p class="sent"><b>3.</b> The writing seemed to free up working memory that worry would otherwise occupy.</p>
+<p class="sent"><b>4.</b> But a group of researchers tried the opposite approach.</p>
+<div class="a"><span class="k">2413.</span> 2 is the usual view. 4's "But… the opposite" turns against it. 1's "They" needs the researchers in 4. 3 explains the result in 1 ("The writing").</div></div>
+
+<div class="ex"><p class="q"><span class="src">Drill 6</span>Arrange into a paragraph.</p>
+<p class="sent"><b>1.</b> The UPI system now handles more transactions each month than all the country's card networks.</p>
+<p class="sent"><b>2.</b> Its success rests on a simple design choice: any bank's app can pay any other bank's customer.</p>
+<p class="sent"><b>3.</b> The Unified Payments Interface, launched in India in 2016, links bank accounts to phone numbers and payment IDs.</p>
+<p class="sent"><b>4.</b> That openness is also why regulators now worry about a few apps holding most of the market.</p>
+<div class="a"><span class="k">3124.</span> 3 uses the full name, so it opens. 1 uses the short name. 2's "Its success" refers to the success described in 1. 4's "That openness" refers to the design choice in 2.</div></div>
+
+<div class="box x"><h4>In XAT</h4><p>XAT has no TITA: each ordering question has five options listing orders, and −0.25 for a wrong answer. So after you lock one pair and the opener, check which options contain both; usually only one is left. XAT also asks you to pick the sentence that does not fit.</p>
+<div class="box v"><h4>Method</h4><ul>
+<li>Find the opening sentence: it introduces the topic and doesn't start with "this", "however", "such" or a pronoun.</li>
+<li>Find pairs that must go together: a pronoun and the noun it refers to; "however" after the claim it contradicts; an example after the general point.</li>
+<li>Use the options: once you know the first sentence and one pair, usually only one option is left.</li>
+<li>Odd sentence out: the odd one is usually on the same topic but makes a different point.</li>
+</ul></div>
+<div class="ex"><p class="q"><span class="src">XAT-STYLE</span>Arrange the sentences in the most logical order.<br>1. Yet the same feature that makes the scheme popular also makes it costly.<br>2. The state's free-bus scheme for women has raised ridership by nearly a third.<br>3. Transport departments must now decide whether to cut routes or ask for a larger subsidy.<br>4. Every extra rider brings in no ticket revenue, while fuel and staff costs rise.</p>
+<div class="opt">A. 2-1-4-3 &nbsp; B. 2-4-1-3 &nbsp; C. 1-2-4-3 &nbsp; D. 2-1-3-4 &nbsp; E. 4-2-1-3</div>
+<div class="a">2 introduces the scheme. 1 ("Yet… also costly") turns to the problem; 4 explains why it's costly; 3 is the consequence. <span class="k">A</span></div></div>
+<div class="ex"><p class="q"><span class="src">XAT-STYLE</span>Which sentence does NOT fit the paragraph?<br>1. Remote work has made it easier for firms to hire from smaller towns.<br>2. Salaries for such hires are often lower than in metros, which saves firms money.<br>3. Many employees also save on rent and commuting.<br>4. Office real-estate prices in Bengaluru rose sharply in the 1990s.<br>5. Both sides therefore gain from the arrangement, at least in the short run.</p>
+<div class="opt">A. 1 &nbsp; B. 2 &nbsp; C. 3 &nbsp; D. 4 &nbsp; E. 5</div>
+<div class="a">The paragraph is about the gains from remote hiring today; sentence 4 is about office prices decades ago. <span class="k">D</span></div></div>
+
+</div><div class="box s"><h4>In SNAP</h4><p>Appears in about a third of the papers: 4–5 sentences with four ordered options. The same pair-first method works.</p></div><h3 id="v-ooo">Odd sentence out <span class="pill xt">XAT: LOW</span><span class="pill st">SNAP: LOW</span></h3>
+<div class="box v"><h4>Method: build the four-sentence paragraph</h4><ol>
+<li>Don't hunt for the "strange" sentence first. <b>Build the chain of four</b> that link up (pronouns, connectors, cause → effect, claim → example).</li>
+<li>The odd one is usually <b>on the same topic</b> but on a different thread: a different time, a different aspect, or a fact that nothing else refers to.</li>
+<li>Check: can any of the four sentences refer to it, or can it refer to any of them? If neither, it is the odd one.</li>
+<li>A sentence that opens the topic well is not odd just because it sounds general.</li>
+</ol></div>
+
+<div class="ex"><p class="q"><span class="src">Drill 1</span>Four of these form a paragraph. Find the odd one.</p>
+<p class="sent"><b>1.</b> Coral reefs cover less than one percent of the ocean floor.</p>
+<p class="sent"><b>2.</b> Yet they shelter roughly a quarter of all marine species.</p>
+<p class="sent"><b>3.</b> Rising sea temperatures make corals expel the algae that feed them, a process called bleaching.</p>
+<p class="sent"><b>4.</b> Reefs in Australia and the Maldives draw large numbers of tourists every year.</p>
+<p class="sent"><b>5.</b> Repeated bleaching kills reefs and leaves the species that depend on them without a home.</p>
+<div class="a"><span class="k">4.</span> The chain is 1 → 2 (small area, huge diversity) → 3 (the threat) → 5 (the result, "the species" pointing back to 2). Tourism is on the topic of reefs, but nothing links to it.</div></div>
+
+<div class="ex"><p class="q"><span class="src">Drill 2</span>Find the odd one.</p>
+<p class="sent"><b>1.</b> The printing press made books cheaper, so far more people learned to read.</p>
+<p class="sent"><b>2.</b> Gutenberg's press used movable metal type, an idea that had appeared earlier in Korea.</p>
+<p class="sent"><b>3.</b> Wider literacy in turn let new ideas spread faster than authorities could control them.</p>
+<p class="sent"><b>4.</b> Luther's pamphlets during the Reformation, which reached thousands within weeks, are the usual example.</p>
+<p class="sent"><b>5.</b> In this sense, a technical invention reshaped religion and politics.</p>
+<div class="a"><span class="k">2.</span> The paragraph is a chain of effects: cheaper books → literacy → fast-spreading ideas → example → conclusion. Sentence 2 is about the history of the technology. It is on-topic, which is why it tempts, but no sentence connects to it.</div></div>
+
+<div class="ex"><p class="q"><span class="src">Drill 3</span>Find the odd one.</p>
+<p class="sent"><b>1.</b> Lack of sleep damages judgment in ways that are hard to notice from the inside.</p>
+<p class="sent"><b>2.</b> In studies, tired participants rated their own performance as normal even as their errors climbed.</p>
+<p class="sent"><b>3.</b> Doctors on long shifts are a particular concern for this reason.</p>
+<p class="sent"><b>4.</b> Many hospitals have since capped the number of hours a trainee can work in a row.</p>
+<p class="sent"><b>5.</b> Caffeine works by blocking adenosine, a chemical that builds up while we are awake.</p>
+<div class="a"><span class="k">5.</span> The thread is "tired people can't see their own errors" → the risk for doctors → hospital limits. The chemistry of caffeine is about sleepiness, not about judgment, and nothing refers to it.</div></div>
+
+<div class="ex"><p class="q"><span class="src">Drill 4</span>Find the odd one.</p>
+<p class="sent"><b>1.</b> Cities once built highways through their centres, believing faster traffic meant a stronger economy.</p>
+<p class="sent"><b>2.</b> Traffic engineers later found that new roads soon filled up again, a pattern called induced demand.</p>
+<p class="sent"><b>3.</b> Some cities have since removed central highways and replaced them with boulevards or parks.</p>
+<p class="sent"><b>4.</b> Highways also made it easier for families to move out to the suburbs.</p>
+<p class="sent"><b>5.</b> Seoul's Cheonggyecheon stream, uncovered after an elevated road was torn down, is the best-known case.</p>
+<div class="a"><span class="k">4.</span> 1 → 2 → 3 → 5 is "build roads, they fill up, remove roads, famous example". Sentence 4 is another effect of highways (suburbs), a different thread. The word "also" makes it look connected, but it adds a new subject that nothing follows up.</div></div>
+
+<div class="ex"><p class="q"><span class="src">Drill 5</span>Find the odd one.</p>
+<p class="sent"><b>1.</b> Honeybees tell each other where food is through a "waggle dance".</p>
+<p class="sent"><b>2.</b> The angle of the dance gives the direction of the flowers relative to the sun.</p>
+<p class="sent"><b>3.</b> Its length signals how far away they are.</p>
+<p class="sent"><b>4.</b> Honey found in ancient Egyptian tombs was still edible thousands of years later.</p>
+<p class="sent"><b>5.</b> Using this code, a hive can send its foragers to a field kilometres away.</p>
+<div class="a"><span class="k">4.</span> 1 introduces the dance; 2 and 3 explain its parts ("Its" = the dance's); 5 sums up ("this code"). Sentence 4 shares only the word "honey".</div></div>
+
+<div class="ex"><p class="q"><span class="src">Drill 6</span>Find the odd one.</p>
+<p class="sent"><b>1.</b> Behavioural economists argue that defaults have a large effect on people's choices.</p>
+<p class="sent"><b>2.</b> When workers are enrolled in a pension plan automatically, participation jumps from about half to over ninety percent.</p>
+<p class="sent"><b>3.</b> They can still opt out; most simply never do.</p>
+<p class="sent"><b>4.</b> Organ donation rates show the same pattern across countries with opt-in and opt-out rules.</p>
+<p class="sent"><b>5.</b> Pension savings are also taxed less than ordinary income in many countries.</p>
+<div class="a"><span class="k">5.</span> The thread is the power of defaults: claim (1) → pension example (2, 3) → second example (4, "the same pattern"). Sentence 5 mentions pensions, the keyword trap, but is about tax, not defaults.</div></div>
+
+<div class="box x"><h4>In XAT</h4><p>Sometimes appears as "which sentence does not fit the paragraph" with five options. The drills above train the same skill.</p></div><div class="box s"><h4>In SNAP</h4><p>Rare.</p></div><h3 id="v-sum">Summaries <span class="pill xt">XAT: MEDIUM</span><span class="pill st">SNAP: LOW</span></h3>
+<div class="box v"><h4>Method: main point + its limit</h4><ol>
+<li>Read the paragraph and find the <b>last claim</b>; that is usually the point. Earlier sentences are evidence or background.</li>
+<li>Write your own one-line summary before reading the options. Include any condition the author attaches ("depends on", "only when", "in part").</li>
+<li>Eliminate: <b>too narrow</b> (one detail), <b>too broad</b> (a bigger claim), <b>extreme</b> (stronger than the text), <b>new information or advice</b> the author never gave, <b>distortion</b> (cause turned around).</li>
+<li>Between two close options, pick the one that keeps the author's contrast or condition.</li>
+</ol></div>
+
+<div class="ex"><p class="q"><span class="src">Drill 1</span>Early studies of remote work reported large productivity gains, but most measured output in jobs that are easy to count, such as call-centre work. In jobs that depend on collaboration and learning, the evidence is weaker and sometimes negative: junior staff in particular get less feedback when they rarely sit near experienced colleagues. The real question, then, is not whether remote work raises productivity in general, but for which tasks and which workers it does.</p>
+<p class="opt">A. Remote work raises productivity, as early call-centre studies show.</p>
+<p class="opt">B. Remote work harms junior staff and should be limited.</p>
+<p class="opt">C. Whether remote work helps productivity depends on the task and the worker; early positive results came from easily measured jobs.</p>
+<p class="opt">D. Collaboration matters more than output in modern firms.</p>
+<div class="a"><span class="k">C.</span> The last sentence is the point: "it depends". A repeats only the early claim the author questions. B adds a recommendation the author never makes. D is a broader claim than the text.</div></div>
+
+<div class="ex"><p class="q"><span class="src">Drill 2</span>In many countries most antibiotics are given not to people but to farm animals, often to make them grow faster rather than to treat disease. Bacteria exposed to these low, constant doses evolve resistance, and resistant strains reach humans through food, water and farm workers. Limiting routine use on farms is therefore as much a public-health measure as an agricultural one.</p>
+<p class="opt">A. Farm animals receive antibiotics mainly to cure disease.</p>
+<p class="opt">B. Routine antibiotic use in livestock breeds resistant bacteria that reach people, so limiting it protects public health.</p>
+<p class="opt">C. Resistant bacteria spread through water.</p>
+<p class="opt">D. Farmers should immediately stop using all antibiotics.</p>
+<div class="a"><span class="k">B.</span> It carries the cause (routine use), the mechanism (resistance reaches people) and the conclusion (public health). A contradicts the text. C is one detail. D is extreme: "routine use" and "limiting" became "all" and "immediately".</div></div>
+
+<div class="ex"><p class="q"><span class="src">Drill 3</span>Museums in Europe hold many objects taken during colonial rule. Their directors often argue that these objects are safer, and seen by more people, where they are now. Critics reply that this argument assumes the original owners cannot care for their own heritage, and that how an object was acquired matters as much as where it is best displayed. Several museums have begun returning items, which suggests the critics' view is gaining ground.</p>
+<p class="opt">A. European museums keep colonial-era objects safe and display them to many visitors.</p>
+<p class="opt">B. The debate over colonial-era objects sets the history of their acquisition against claims of better care, and the case for return is gaining ground.</p>
+<p class="opt">C. All colonial-era objects should be returned to their countries of origin.</p>
+<p class="opt">D. Museums return objects mainly because of public pressure.</p>
+<div class="a"><span class="k">B.</span> It holds both sides and the trend. A states only the directors' side as fact. C is advice the author doesn't give. D gives a cause the text never mentions.</div></div>
+
+<div class="ex"><p class="q"><span class="src">Drill 4</span>When a country taxes sugary drinks, manufacturers often cut the sugar in their recipes to stay below the tax threshold. As a result, people may consume less sugar even if they keep buying the same drinks. Judging such a tax only by the revenue it raises therefore misses its main effect, which works through producers rather than consumers.</p>
+<p class="opt">A. Sugar taxes raise little revenue and should be abolished.</p>
+<p class="opt">B. People buy fewer sugary drinks after a sugar tax.</p>
+<p class="opt">C. A sugar tax works mainly by pushing producers to change recipes, so revenue is a poor measure of its success.</p>
+<p class="opt">D. Manufacturers oppose sugar taxes.</p>
+<div class="a"><span class="k">C.</span> The last sentence is the point, and C keeps its contrast (producers vs revenue). B contradicts "even if they keep buying the same drinks". A and D add claims that aren't there.</div></div>
+
+<div class="ex"><p class="q"><span class="src">Drill 5</span>Students often reread their notes because it feels productive: the material becomes familiar, and familiarity feels like knowing. Experiments show, however, that trying to recall material without looking, even unsuccessfully, builds memory far better than rereading. The feeling of fluency is a poor guide to what has actually been learned.</p>
+<p class="opt">A. Rereading notes is useless.</p>
+<p class="opt">B. Trying to recall builds memory better than rereading, and the ease of rereading misleads students about what they know.</p>
+<p class="opt">C. Students fail exams because they don't study enough.</p>
+<p class="opt">D. Familiar material is always remembered better.</p>
+<div class="a"><span class="k">B.</span> Both halves of the paragraph: the finding and the misleading feeling. A is extreme ("far better" doesn't mean the other is useless). D reverses the point. C is outside the text.</div></div>
+
+<div class="ex"><p class="q"><span class="src">Drill 6</span>Electric cars are often called zero-emission, but their emissions depend on how the electricity that charges them is produced. On a grid run mostly on coal, an electric car can emit nearly as much carbon over its life as an efficient petrol car; on a grid run on hydro or solar power, far less. The climate benefit of electric cars therefore grows as the grid gets cleaner.</p>
+<p class="opt">A. Electric cars are no better than petrol cars.</p>
+<p class="opt">B. Electric cars produce zero emissions.</p>
+<p class="opt">C. How much electric cars help the climate depends on how clean the electricity grid is.</p>
+<p class="opt">D. Countries should stop using coal.</p>
+<div class="a"><span class="k">C.</span> It keeps the condition. A takes the coal case as the whole truth. B is the claim the author rejects. D is advice not given.</div></div>
+
+<div class="box x"><h4>In XAT</h4><p>XAT asks for the option that BEST summarises a passage or the author's view, inside RC and in the short-passage questions. The drills above are good practice for it.</p></div><div class="box s"><h4>In SNAP</h4><p>Rare.</p></div><h3 id="v-cr">Short arguments: inference, assumption, weaken <span class="pill xt">XAT: HIGH</span><span class="pill st">SNAP: MEDIUM</span></h3>
+<p>Three questions a year on one-paragraph passages. These are critical reasoning questions under a different name.</p>
+<div class="box v"><h4>What each question type wants</h4>
+<div class="tbl"><table>
+<tr><th>Question</th><th>Pick the option that…</th></tr>
+<tr><td>Inference / "can be BEST concluded"</td><td>must be true from the passage alone. The safest, narrowest option usually wins.</td></tr>
+<tr><td>Assumption</td><td>the argument needs. Test: if the option were false, would the argument collapse?</td></tr>
+<tr><td>Weaken</td><td>gives another explanation for the result, or shows the cause didn't happen.</td></tr>
+<tr><td>Strengthen</td><td>rules out another explanation, or shows the cause and effect move together.</td></tr>
+<tr><td>Author's view / main idea</td><td>covers the whole passage, not one sentence of it.</td></tr>
+</table></div></div>
+<div class="ex"><p class="q"><span class="src">XAT-STYLE</span>A city cut the speed limit on its main roads from 60 to 40 km/h. In the following year, pedestrian deaths on those roads fell by 30%. The traffic commissioner concluded that the lower speed limit saved lives. Which of the following, if true, most WEAKENS the commissioner's conclusion?</p>
+<div class="opt">A. Most drivers on those roads now drive below 45 km/h.</div>
+<div class="opt">B. In the same year, pedestrian deaths in nearby cities that kept the old limits also fell by about 30%, after a national campaign on safe crossings.</div>
+<div class="opt">C. The number of vehicles on those roads rose by 5% that year.</div>
+<div class="opt">D. Pedestrian injuries on those roads also fell, by 20%.</div>
+<div class="opt">E. Some drivers complained that their journeys took longer.</div>
+<div class="a">B shows the same fall happened without the lower limit, so something else (the campaign) may explain it. A, C and D support the conclusion; E is irrelevant. <span class="k">B</span></div></div>
+<div class="ex"><p class="q"><span class="src">XAT-STYLE</span>"Our customers who use the mobile app spend 40% more per year than those who don't. So if we persuade more customers to download the app, our revenue will grow." Which assumption does this argument depend on?</p>
+<div class="opt">A. The app is easy to use.</div>
+<div class="opt">B. Customers spend more because of the app, rather than high spenders being more likely to download it.</div>
+<div class="opt">C. Competitors do not have mobile apps.</div>
+<div class="opt">D. Most customers already own smartphones.</div>
+<div class="opt">E. Revenue from the website will fall.</div>
+<div class="a">The argument confuses "app users spend more" with "the app makes people spend more". If the real reason is that big spenders download the app, pushing it to others won't help. Negate B and the argument collapses. <span class="k">B</span></div></div>
+
+<div class="box s"><h4>In SNAP</h4><p>SNAP tests the same skills in its reasoning section as "statement and assumption", "statement and conclusion" and "course of action" (see the DM &amp; DI document).</p></div><h3 id="v-cartoon">Cartoon <span class="pill xt">XAT: MEDIUM</span><span class="pill st">SNAP: NONE</span></h3>
+<p>One question in each of 2025 and 2026: a single-panel cartoon and "which option BEST explains the message". The answer is the general point the cartoonist makes, usually ironic, not a literal description.</p>
+<div class="ex"><p class="q"><span class="src">XAT-STYLE</span>A cartoon shows a manager pointing to a rising line on a chart labelled "Employee engagement" and saying "As you can see, engagement is at an all-time high." Every chair in the meeting room is empty. Which option BEST explains the message?</p>
+<div class="opt">A. Engagement surveys are a reliable way to judge a workplace.</div>
+<div class="opt">B. Managers should present only to senior leaders.</div>
+<div class="opt">C. Management may celebrate a metric that has lost touch with the reality it is supposed to measure.</div>
+<div class="opt">D. Employees prefer working from home.</div>
+<div class="opt">E. Charts should not be used in meetings.</div>
+<div class="a">The joke is the gap between the number and the empty room. <span class="k">C</span></div></div>
+
+<div class="box s"><h4>In SNAP</h4><p>Not in SNAP.</p></div><h3 id="v-poem">Poem <span class="pill xt">XAT: HIGH</span><span class="pill st">SNAP: NONE</span></h3>
+<p>Two questions on a short poem every year. They ask for the theme, or what one image means. Read the poem twice, then ask: what changed from the start to the end, and what is the poem's tone (fond, bitter, ironic)?</p>
+<div class="case v">
+<p><span class="src">XAT-STYLE</span><b>The Ledger</b> (written for this page)</p>
+<div class="poem">My father kept a ledger
+of every rupee lent,
+the names in neat blue columns,
+the dates on which they went.
+He never wrote the favours,
+the nights he sat awake;
+some debts, he said, are written
+in ink you cannot make.</div>
+</div>
+<div class="ex"><p class="q"><span class="ty">Q1.</span> Which of the following BEST conveys the theme of the poem?</p>
+<div class="opt">A. The father was a careless bookkeeper.</div>
+<div class="opt">B. The father regretted lending money to people.</div>
+<div class="opt">C. The most important obligations between people cannot be recorded in accounts.</div>
+<div class="opt">D. The father expected his favours to be repaid.</div>
+<div class="opt">E. Keeping accounts is a way of shaming people who owe money.</div>
+<div class="a">The ledger records money; what he never wrote down (favours, sleepless nights) is the deeper kind of debt. <span class="k">C</span></div></div>
+<div class="ex"><p class="q"><span class="ty">Q2.</span> What does "ink you cannot make" MOST LIKELY refer to?</p>
+<div class="opt">A. Expensive ink the father could not afford.</div>
+<div class="opt">B. Trust, care and memory, which cannot be produced or measured.</div>
+<div class="opt">C. Invisible ink used to hide secret debts.</div>
+<div class="opt">D. The father's poor eyesight in old age.</div>
+<div class="opt">E. A shortage of stationery at home.</div>
+<div class="a">The "ink" for the unwritten debts is the feelings themselves. <span class="k">B</span></div></div>
+
+<div class="box s"><h4>In SNAP</h4><p>Not in SNAP.</p></div><h2 class="sn" id="snap-en">SNAP English only</h2>
+<p class="lead">SNAP's 15 English questions lean on vocabulary, which XAT doesn't test directly. Learn these lists in short daily sessions; they are the words SNAP-level papers use most.</p>
+<h3 id="s-syn">Synonyms and antonyms <span class="pill xt">XAT: NONE</span><span class="pill st">SNAP: HIGH</span></h3>
+<div class="box s"><h4>Synonyms</h4><div class="tbl"><table><tr><th>Word</th><th>Meaning</th><th>Word</th><th>Meaning</th></tr><tr><td>abate</td><td>lessen</td><td>impeccable</td><td>flawless</td></tr><tr><td>ameliorate</td><td>improve</td><td>lucid</td><td>clear</td></tr><tr><td>audacious</td><td>bold</td><td>meticulous</td><td>very careful about detail</td></tr><tr><td>benevolent</td><td>kind</td><td>mitigate</td><td>make less severe</td></tr><tr><td>candid</td><td>frank</td><td>obstinate</td><td>stubborn</td></tr><tr><td>cogent</td><td>convincing</td><td>placate</td><td>calm, pacify</td></tr><tr><td>cordial</td><td>warm, friendly</td><td>pragmatic</td><td>practical</td></tr><tr><td>diligent</td><td>hard-working</td><td>prudent</td><td>wise and careful</td></tr><tr><td>eloquent</td><td>fluent and persuasive</td><td>reticent</td><td>reserved, says little</td></tr><tr><td>ephemeral</td><td>short-lived</td><td>tenacious</td><td>persistent</td></tr><tr><td>frugal</td><td>thrifty</td><td>verbose</td><td>using too many words</td></tr><tr><td>gregarious</td><td>sociable</td><td>zealous</td><td>passionate, eager</td></tr></table></div></div><div class="box s"><h4>Antonym pairs</h4><div class="tbl"><table><tr><th>Word</th><th>Opposite</th><th>Word</th><th>Opposite</th></tr><tr><td>taciturn</td><td>talkative</td><td>transparent</td><td>opaque</td></tr><tr><td>frugal</td><td>extravagant</td><td>humble</td><td>arrogant</td></tr><tr><td>ephemeral</td><td>permanent</td><td>scarce</td><td>abundant</td></tr><tr><td>verbose</td><td>concise</td><td>lethargic</td><td>energetic</td></tr><tr><td>benevolent</td><td>malevolent</td><td>candid</td><td>evasive</td></tr><tr><td>gregarious</td><td>reclusive</td><td>ancient</td><td>modern</td></tr></table></div></div><div class="ex"><p class="q"><span class="src">SNAP-STYLE</span>Choose the word closest in meaning to EPHEMERAL.</p><p class="opt">A. eternal &nbsp; B. short-lived &nbsp; C. ethereal &nbsp; D. important</p><div class="a"><span class="k">B</span>. "Ethereal" (light, delicate) is the look-alike trap.</div></div><div class="ex"><p class="q"><span class="src">SNAP-STYLE</span>Choose the word opposite in meaning to TACITURN.</p><p class="opt">A. silent &nbsp; B. talkative &nbsp; C. angry &nbsp; D. careful</p><div class="a"><span class="k">B</span></div></div>
+<h3 id="s-idiom">Idioms and phrasal verbs <span class="pill xt">XAT: NONE</span><span class="pill st">SNAP: HIGH</span></h3>
+<div class="box s"><h4>Idioms</h4><div class="tbl"><table><tr><th>Idiom</th><th>Meaning</th><th>Idiom</th><th>Meaning</th></tr><tr><td>bite the bullet</td><td>face something difficult bravely</td><td>let the cat out of the bag</td><td>reveal a secret by mistake</td></tr><tr><td>a blessing in disguise</td><td>a good thing that first seemed bad</td><td>in hot water</td><td>in trouble</td></tr><tr><td>break the ice</td><td>start a conversation in an awkward situation</td><td>beat around the bush</td><td>avoid the main point</td></tr><tr><td>hit the nail on the head</td><td>say exactly the right thing</td><td>back to square one</td><td>back to the start</td></tr><tr><td>call it a day</td><td>stop working</td><td>the ball is in your court</td><td>it's your decision now</td></tr><tr><td>once in a blue moon</td><td>very rarely</td><td>under the weather</td><td>slightly ill</td></tr><tr><td>burn the midnight oil</td><td>work late into the night</td><td>cut corners</td><td>do something cheaply or carelessly</td></tr><tr><td>cost an arm and a leg</td><td>be very expensive</td><td>turn a blind eye</td><td>deliberately ignore</td></tr></table></div></div><div class="box s"><h4>Phrasal verbs</h4><div class="tbl"><table><tr><th>Phrasal verb</th><th>Meaning</th><th>Phrasal verb</th><th>Meaning</th></tr><tr><td>put off</td><td>postpone</td><td>break down</td><td>stop working; lose control of feelings</td></tr><tr><td>put up with</td><td>tolerate</td><td>come across</td><td>find by chance</td></tr><tr><td>look up to</td><td>respect</td><td>make up for</td><td>compensate</td></tr><tr><td>look into</td><td>investigate</td><td>run out of</td><td>have none left</td></tr><tr><td>give in</td><td>surrender</td><td>set up</td><td>establish</td></tr><tr><td>call off</td><td>cancel</td><td>take after</td><td>resemble a parent</td></tr><tr><td>carry out</td><td>perform</td><td>get over</td><td>recover from</td></tr><tr><td>turn down</td><td>refuse</td><td>back out</td><td>withdraw from a promise</td></tr><tr><td>bring up</td><td>raise a topic; raise a child</td><td>go through</td><td>experience; examine</td></tr></table></div></div><div class="ex"><p class="q"><span class="src">SNAP-STYLE</span>"When the funding fell through, the founders decided to bite the bullet and cut costs." The idiom means:</p><p class="opt">A. to act angrily &nbsp; B. to face a difficult situation bravely &nbsp; C. to avoid a decision &nbsp; D. to borrow money</p><div class="a"><span class="k">B</span></div></div><div class="ex"><p class="q"><span class="src">SNAP-STYLE</span>The match was ______ because of heavy rain.</p><p class="opt">A. called off &nbsp; B. called on &nbsp; C. called up &nbsp; D. called for</p><div class="a">"Call off" = cancel. <span class="k">A</span></div></div>
+<h3 id="s-ows">One-word substitutes <span class="pill xt">XAT: NONE</span><span class="pill st">SNAP: MEDIUM</span></h3>
+<div class="box s"><div class="tbl"><table><tr><th>Word</th><th>Means someone or something that…</th><th>Word</th><th>Means someone or something that…</th></tr><tr><td>polyglot</td><td>speaks many languages</td><td>eulogy</td><td>speech praising someone, often after death</td></tr><tr><td>philanthropist</td><td>gives money to help others</td><td>amateur</td><td>does something for pleasure, not pay</td></tr><tr><td>insolvent</td><td>unable to pay debts</td><td>connoisseur</td><td>expert judge in matters of taste</td></tr><tr><td>omnipotent</td><td>all-powerful</td><td>insomnia</td><td>inability to sleep</td></tr><tr><td>omniscient</td><td>knows everything</td><td>plagiarism</td><td>passing off another's work as one's own</td></tr><tr><td>anonymous</td><td>of unknown name</td><td>mercenary</td><td>works only for money</td></tr><tr><td>misanthrope</td><td>dislikes people in general</td><td>veteran</td><td>someone with long experience</td></tr><tr><td>epitaph</td><td>words written on a tomb</td><td>autobiography</td><td>life story written by oneself</td></tr></table></div></div><div class="ex"><p class="q"><span class="src">SNAP-STYLE</span>A person who can speak many languages is a:</p><p class="opt">A. linguist &nbsp; B. polyglot &nbsp; C. bilingual &nbsp; D. philologist</p><div class="a"><span class="k">polyglot (B)</span>. A linguist studies languages; bilingual means two.</div></div><div class="ex"><p class="q"><span class="src">SNAP-STYLE</span>Passing off someone else's writing as your own is called:</p><p class="opt">A. piracy &nbsp; B. forgery &nbsp; C. plagiarism &nbsp; D. imitation</p><div class="a"><span class="k">C</span></div></div>
+
+</main>
+</div>
+
+<script>
+(function(){
+  var KEY='xat-verbal.done.v1', done={};
+  try{done=JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catch(e){done={}}
+  function save(){try{localStorage.setItem(KEY,JSON.stringify(done))}catch(e){}}
+  var toc=document.getElementById('toc');
+  document.querySelectorAll('main h2, main h3').forEach(function(h){
+    if(!h.id) return;
+    if(h.tagName==='H2'){var p=document.createElement('p');p.textContent=h.textContent;toc.appendChild(p);return;}
+    var a=document.createElement('a');a.href='#'+h.id;
+    a.textContent=(h.childNodes[0]&&h.childNodes[0].textContent||h.textContent).trim();
+    toc.appendChild(a);
+    var lab=document.createElement('label');lab.className='done-box';
+    var cb=document.createElement('input');cb.type='checkbox';cb.checked=!!done[h.id];
+    lab.appendChild(cb);lab.appendChild(document.createTextNode('Revised'));h.appendChild(lab);
+    if(done[h.id]) a.classList.add('done');
+    cb.addEventListener('change',function(){
+      if(cb.checked) done[h.id]=1; else delete done[h.id];
+      a.classList.toggle('done',cb.checked);save();
+    });
+  });
+  var btn=document.getElementById('stBtn');
+  btn.addEventListener('click',function(){
+    var on=document.body.classList.toggle('st');
+    btn.setAttribute('aria-pressed',on?'true':'false');
+    btn.textContent='Self-test: '+(on?'on':'off');
+    if(!on) document.querySelectorAll('.a.show').forEach(function(x){x.classList.remove('show')});
+  });
+  document.addEventListener('click',function(e){
+    var a=e.target.closest('.a');
+    if(a && document.body.classList.contains('st')) a.classList.toggle('show');
+  });
+})();
+</script>
+
+</body>
+</html>
