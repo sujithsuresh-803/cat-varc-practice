@@ -111,7 +111,7 @@
     const intro = tab === "XAT"
       ? `<p class="small">XAT 2027 is expected on <b>Sunday 3 Jan 2027</b>. Part 1 is 75 questions in 170 minutes (Quant &amp; DI 28, Decision Making 21, Verbal &amp; Logical Ability 26), then 20 GK questions in 10 minutes. Marking: +1, −0.25 for a wrong answer, and −0.10 for every unattempted Part 1 question after the first 8. GK has no negative marking and doesn't count towards the percentile.</p>
          <p class="small muted">2025 and 2026 are XLRI's official papers with official keys. 2020–2024 are copies of the actual papers with unofficial keys, and older years had the sections in a different order (shown on each card).</p>`
-      : `<p class="small">Your SNAP is <b>Test 2 on Saturday 19 Dec 2026</b>. 60 questions in 60 minutes: General English 15, Quant/DI/DS 20, Analytical &amp; Logical Reasoning 25. +1 correct, −0.25 wrong.</p>
+      : `<p class="small">Your SNAP is <b>Test 2 on Saturday 19 Dec 2026</b>. 60 questions in 60 minutes, +1 correct, −0.25 wrong. These papers use the old split (English 15, Quant/DI/DS 20, Reasoning 25). <b>SNAP 2026 is different:</b> English 10, Reasoning 20, Quant/DI/DS 20 and a new Ethics, Morality &amp; Values section of 10.</p>
          <p class="small muted">SNAP papers are not released, so these are memory-based reconstructions by Prepp (close to the real paper, not exact). The key PDFs explain every answer.</p>`;
     const cards = list.map(p => `
       <div class="card xs-card">
