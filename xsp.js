@@ -8,7 +8,7 @@
   const { esc } = A;
   const $ = (s, el = document) => el.querySelector(s);
   const $$ = (s, el = document) => [...el.querySelectorAll(s)];
-  const KEY = "varc.xsp.v1", FILE = "xsp/index.json", CACHE = "xsp:index:v1";
+  const KEY = "varc.xsp.v1", FILE = "xsp/index.json", CACHE = "xsp:index:v2";
   const view = () => $("#view-xsp");
 
   const blank = () => ({ attempts: [], active: null, tab: "XAT" });
