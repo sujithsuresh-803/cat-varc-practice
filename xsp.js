@@ -119,12 +119,16 @@
         <p class="small muted">${esc(p.source)}</p>
         <p class="small">${p.sections.map(s => `${esc(s.name)} <span class="muted">Q${s.from}–${s.to}</span>`).join(" · ")}</p>
         ${p.note ? `<p class="small muted">${esc(p.note)}</p>` : ""}
+        ${p.examData ? `<p class="small"><b>Opens in the exam screen</b> (like Real CAT): one question at a time, tap A–E, palette, sections, mark for review.</p>
         <div class="row gap wrap">
+          <button class="btn primary" data-start="${p.id}" data-timed="1">▶ Start exam (${p.minutes} min)</button>
+          <button class="btn ghost" data-start="${p.id}" data-timed="0">Practice, untimed</button>
+        </div>` : `<div class="row gap wrap">
           <button class="btn" data-open="${esc(p.pdf)}">Open paper</button>
           ${p.keyPdf ? `<button class="btn" data-open="${esc(p.keyPdf)}">Open answer key${p.exam === "SNAP" ? " + explanations" : ""}</button>` : ""}
           ${p.keyCount ? `<button class="btn primary" data-start="${p.id}" data-timed="1">Timed attempt (${p.minutes} min)</button>
           <button class="btn ghost" data-start="${p.id}" data-timed="0">Answer sheet, untimed</button>` : ""}
-        </div>
+        </div>`}
         <div class="xs-links small"></div>
       </div>`).join("");
     const hist = S.attempts.slice().reverse().slice(0, 8).map(a => {
