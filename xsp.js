@@ -8,7 +8,7 @@
   const { esc } = A;
   const $ = (s, el = document) => el.querySelector(s);
   const $$ = (s, el = document) => [...el.querySelectorAll(s)];
-  const KEY = "varc.xsp.v1", FILE = "xsp/index.json", CACHE = "xsp:index:v3";
+  const KEY = "varc.xsp.v1", FILE = "xsp/index.json", CACHE = "xsp:index:v4";
   const view = () => $("#view-xsp");
 
   const blank = () => ({ attempts: [], active: null, tab: "XAT" });
@@ -249,6 +249,9 @@
     if (!a.cur || !X.q[a.cur]) a.cur = p.sections[0].from;
     const secOf = n => p.sections.find(s => n >= s.from && n <= s.to) || p.sections[0];
     const lastQ = p.sections[p.sections.length - 1].to;
+    const order = [];   // question numbers in paper order (some papers skip a number, e.g. the essay)
+    p.sections.forEach(s => { for (let k = s.from; k <= s.to; k++) if (X.q[k]) order.push(k); });
+    const step = (n, d) => order[order.indexOf(n) + d];
     view().innerHTML = `
       <div class="quizbar cat-bar">
         <div class="qmeta"><span id="xQc"></span></div>
@@ -283,8 +286,8 @@
       $("#xPalGrid").innerHTML = grid;
       const card = `<div class="qcard"><div class="qimg">${q.img.map(u => `<img src="${u}" alt="Question ${n}">`).join("")}</div>
         <div class="options opt-row five">${keys.map((k, i) => `<button class="opt ${a.given[n] === k ? "sel" : ""}" data-k="${k}"><span class="k">${k}</span><span class="small muted">(${i + 1})</span></button>`).join("")}</div>
-        <div class="qnav"><div class="grp"><button class="btn" id="xPrev" ${n === p.sections[0].from ? "disabled" : ""}>← Previous</button><button class="btn ghost" id="xClear" ${a.given[n] ? "" : "disabled"}>Clear response</button></div>
-          <div class="grp"><button class="btn ghost" id="xMark">${a.marked[n] ? "★ Unmark" : "☆ Mark for review &amp; next"}</button><button class="btn primary" id="xNext">${X.q[n + 1] ? "Save &amp; next →" : "Save"}</button></div></div></div>`;
+        <div class="qnav"><div class="grp"><button class="btn" id="xPrev" ${step(n, -1) ? "" : "disabled"}>← Previous</button><button class="btn ghost" id="xClear" ${a.given[n] ? "" : "disabled"}>Clear response</button></div>
+          <div class="grp"><button class="btn ghost" id="xMark">${a.marked[n] ? "★ Unmark" : "☆ Mark for review &amp; next"}</button><button class="btn primary" id="xNext">${step(n, 1) ? "Save &amp; next →" : "Save"}</button></div></div></div>`;
       const set = q.set && X.sets[q.set];
       if (set) {
         const open = (a._open || {})[q.set] !== false;
@@ -295,11 +298,11 @@
       const setAns = k => { const g = Object.assign({}, a.given); if (k) g[n] = k; else Reflect.deleteProperty(g, n); a.given = g; save(); draw(); };
       $$("#xMain .opt").forEach(b => b.onclick = () => setAns(a.given[n] === b.dataset.k ? null : b.dataset.k));
       $("#xClear").onclick = () => setAns(null);
-      $("#xPrev").onclick = () => go(n - 1);
-      $("#xNext").onclick = () => X.q[n + 1] ? go(n + 1) : draw();
+      $("#xPrev").onclick = () => step(n, -1) && go(step(n, -1));
+      $("#xNext").onclick = () => step(n, 1) ? go(step(n, 1)) : draw();
       $("#xMark").onclick = () => {
         const m = Object.assign({}, a.marked); if (m[n]) Reflect.deleteProperty(m, n); else m[n] = true; a.marked = m; save();
-        if (a.marked[n] && X.q[n + 1]) go(n + 1); else draw();
+        if (a.marked[n] && step(n, 1)) go(step(n, 1)); else draw();
       };
       $$("#xPalGrid button").forEach(b => b.onclick = () => go(+b.dataset.n));
       $$("#xTabs [data-sec]").forEach(b => b.onclick = () => go(+b.dataset.sec));
@@ -309,7 +312,7 @@
     $("#xsSubmit").onclick = () => {
       let blanks = 0; p.sections.filter(s => s.neg).forEach(s => { for (let k = s.from; k <= s.to; k++) if (!a.given[k]) blanks++; });
       const pen = p.exam === "XAT" && blanks > 8 ? ` ${blanks} Part 1 questions are unanswered: each one after the 8th costs −0.10.` : "";
-      A.confirm("Submit this paper?", `You have answered ${Object.keys(a.given).length} of ${lastQ} questions.${pen}`, "Submit", finish);
+      A.confirm("Submit this paper?", `You have answered ${Object.keys(a.given).length} of ${order.length} questions.${pen}`, "Submit", finish);
     };
     draw(); runTimer(p, a);
   }
