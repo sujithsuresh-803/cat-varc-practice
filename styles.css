@@ -444,3 +444,7 @@ p.pl { white-space: pre-line; }
 .options.opt-row.five .opt { flex-direction: column; align-items: center; gap: .2rem; }
 .xs-passage .qimg { padding: .2rem; }
 @media (max-width: 600px) { .options.opt-row.five .opt .small { display: none; } }
+/* XAT pause overlay */
+.xs-pause { position: fixed; inset: 0; z-index: 60; background: var(--bg); display: flex; align-items: center; justify-content: center; padding: 16px; }
+.xs-pause .card { max-width: 420px; width: 100%; text-align: center; }
+.xs-pause .row { justify-content: center; gap: .6rem; flex-wrap: wrap; }

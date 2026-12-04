@@ -136,7 +136,7 @@
     }).join("");
     view().innerHTML = `
       <h1>XAT &amp; SNAP previous papers</h1>
-      ${S.active ? `<div class="card"><div class="row between"><span>You have an attempt in progress: <b>${esc((paper(S.active.id) || {}).title || "")}</b>${S.active.timed ? ` · ${mmss(Math.max(0, (paper(S.active.id) || { minutes: 0 }).minutes * 60 - S.active.used))} left` : ""}</span>
+      ${S.active ? `<div class="card"><div class="row between"><span>You have an attempt in progress: <b>${esc((paper(S.active.id) || {}).title || "")}</b>${S.active.timed ? ` · ${mmss(Math.max(0, (paper(S.active.id) || { minutes: 0 }).minutes * 60 - S.active.used))} left${S.active.paused ? " (paused)" : ""}` : ""}</span>
         <span class="row"><a class="btn primary" href="#xsp/attempt">Resume</a>${S.active.timed ? `<button class="btn ghost" id="xsResetT">↺ Reset timer</button>` : ""}<button class="btn ghost" id="xsRestart">Start over</button></span></div></div>` : ""}
       <div class="mode-tabs"><button class="mode-tab ${tab === "XAT" ? "active" : ""}" data-tab="XAT">XAT 2020–2026</button><button class="mode-tab ${tab === "SNAP" ? "active" : ""}" data-tab="SNAP">SNAP 2020–2025</button></div>
       <div class="card">${intro}
@@ -186,6 +186,7 @@
         <div class="row gap wrap" style="margin-top:.5rem">
           <button class="btn" id="xsPdf">Open paper</button>
           <span class="small muted" id="xsCount"></span>
+          ${pauseBtn(a)}
           <button class="btn ghost" id="xsExit">Save &amp; exit</button>
           <button class="btn primary" id="xsSubmit">Submit</button>
         </div>
@@ -206,6 +207,7 @@
     });
     $("#xsExit").onclick = () => { stop(); save(); location.hash = "xsp"; };
     $("#xsSubmit").onclick = () => A.confirm("Submit this paper?", `You have answered ${Object.keys(a.given).length} questions. You will see your score and the answer grid next.`, "Submit", finish);
+    wirePause(p, a);
     $("#xsPdf").onclick = async () => {
       const btn = $("#xsPdf"); btn.disabled = true; btn.textContent = "Loading…";
       try {
@@ -216,21 +218,32 @@
       } catch (e) { $("#xsPdfLink").innerHTML = `<span class="feedback bad">${esc(e.message)}</span>`; }
       finally { btn.disabled = false; btn.textContent = "Open paper"; }
     };
-    if (a.timed) {
-      let last = Date.now();
-      const draw = () => {
-        const left = p.minutes * 60 - a.used, t = $("#xsTimer"); if (!t) return stop();
-        t.textContent = mmss(left); t.classList.toggle("low", left < 300);
-        if (left <= 0) { stop(); A.alert("Time's up. Your answers have been submitted.", finish); }
-      };
-      tick = setInterval(() => { const now = Date.now(); a.used += (now - last) / 1000; last = now; if (Math.round(a.used) % 10 === 0) save(); draw(); }, 1000);
-      draw();
-    }
+    runTimer(p, a);
+  }
+  // ---------- pause: stops the clock and covers the paper until Resume ----------
+  function pauseBtn(a) { return a.timed ? `<button class="btn ghost" id="xsPause" title="Pause the clock">⏸ Pause</button>` : ""; }
+  function wirePause(p, a) {
+    const b = $("#xsPause"); if (b) b.onclick = () => { a.paused = true; save(); runTimer(p, a); };
+  }
+  function showPaused(p, a) {
+    stop();
+    const t = $("#xsTimer"); if (t) t.textContent = mmss(p.minutes * 60 - a.used);
+    let o = $("#xsPaused");
+    if (!o) { o = document.createElement("div"); o.id = "xsPaused"; o.className = "xs-pause"; document.body.appendChild(o); }
+    o.innerHTML = `<div class="card"><h2>Paused</h2><p>${esc(p.title)} · <b>${mmss(p.minutes * 60 - a.used)}</b> left</p>
+      <p class="small muted">The clock is stopped and the questions are hidden. ${Object.keys(a.given).length} answered so far.</p>
+      <div class="row"><button class="btn primary" id="xsResume">▶ Resume</button><button class="btn ghost" id="xsPauseExit">Back to papers</button></div></div>`;
+    const close = () => { o.remove(); };
+    $("#xsResume").onclick = () => { close(); a.paused = false; save(); runTimer(p, a); };
+    $("#xsPauseExit").onclick = () => { close(); location.hash = "xsp"; };
+    window.addEventListener("hashchange", close, { once: true });
   }
   // ---------- CAT-style exam screen (papers cut into per-question images: p.examData) ----------
   let X = null;   // loaded question images of the active paper
   function runTimer(p, a) {
     if (!a.timed) return;
+    stop();
+    if (a.paused) return showPaused(p, a);
     let last = Date.now();
     const draw = () => {
       const left = p.minutes * 60 - a.used, t = $("#xsTimer"); if (!t) return stop();
@@ -260,6 +273,7 @@
         <div class="qmeta"><span id="xQc"></span></div>
         <div class="qctl">
           <span class="timer ${a.timed ? "" : "off"}" id="xsTimer">–</span>
+          ${pauseBtn(a)}
           ${a.timed ? `<button class="btn ghost" id="xsResetT" title="Reset the clock to the full time">↺</button>` : ""}
           <button class="btn ghost" id="xsExit">Save &amp; exit</button>
           <button class="btn danger" id="xsSubmit">Submit paper</button>
@@ -314,6 +328,7 @@
     $("#xPalT").onclick = () => $("#xPal").classList.toggle("open");
     $("#xsExit").onclick = () => { stop(); save(); location.hash = "xsp"; };
     if ($("#xsResetT")) $("#xsResetT").onclick = () => A.confirm("Reset the timer?", `The clock goes back to ${p.minutes} minutes. Your answers stay.`, "Reset timer", () => { a.used = 0; save(); const t = $("#xsTimer"); if (t) { t.textContent = mmss(p.minutes * 60); t.classList.remove("low"); } });
+    wirePause(p, a);
     $("#xsSubmit").onclick = () => {
       let blanks = 0; p.sections.filter(s => s.neg).forEach(s => { for (let k = s.from; k <= s.to; k++) if (!a.given[k]) blanks++; });
       const pen = p.exam === "XAT" && blanks > 8 ? ` ${blanks} Part 1 questions are unanswered: each one after the 8th costs −0.10.` : "";
