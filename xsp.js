@@ -337,6 +337,66 @@
     draw(); runTimer(p, a);
   }
 
+  // ---------- question-by-question review (exam-screen papers) ----------
+  async function reviewQs(p, r) {
+    const box = document.createElement("div");
+    box.className = "card"; box.id = "xsReview";
+    view().appendChild(box);
+    box.innerHTML = `<p class="muted">Loading the questions for the review…</p>`;
+    let data;
+    try { data = X && X.id === p.id ? X : await window.RealCAT.cachedJSON(p.examData, "xsx:" + p.examData); }
+    catch (e) { box.innerHTML = `<p class="feedback bad">${esc(e.message)}</p>`; return; }
+    if (!data) { box.innerHTML = `<p>The question review needs your access token. Add it in <a class="link" href="#cat/setup">Real CAT → Settings</a>.</p>`; return; }
+    X = data;
+    const keys = p.opts.split(""), num = k => keys.indexOf(k) + 1;
+    const items = [];
+    p.sections.forEach(sec => {
+      for (let q = sec.from; q <= sec.to; q++) {
+        const k = p.ans[q]; if (!k || !data.q[q]) continue;
+        const g = r.given[q];
+        items.push({ q, sec, g, k, res: !g ? "skip" : g === k ? "right" : "wrong" });
+      }
+    });
+    const count = f => items.filter(i => i.res === f).length;
+    const mark = i => i.res === "right" ? "+1" : i.res === "skip" ? "0" : i.sec.neg ? "−0.25" : "0";
+    const word = { right: "Right", wrong: "Wrong", skip: "Skipped" };
+    let f = count("wrong") ? "wrong" : "all";
+    const draw = () => {
+      const list = items.filter(i => f === "all" || i.res === f);
+      const tab = (id, label) => `<button class="btn ${f === id ? "primary" : "ghost"}" data-f="${id}">${label}</button>`;
+      box.innerHTML = `
+        <div class="row between wrap"><h2>Review every question</h2><button class="btn ghost" id="xsCopy">Copy my answers</button></div>
+        <p class="small muted">Each question with your answer and the correct one. Option 1 in the paper = A, 2 = B, and so on. Key: ${esc(p.source || "")}. Tap a number in the grid above to jump to that question.</p>
+        <div class="row gap wrap xs-filter">${tab("wrong", `Wrong (${count("wrong")})`)}${tab("skip", `Skipped (${count("skip")})`)}${tab("right", `Right (${count("right")})`)}${tab("all", `All (${items.length})`)}</div>
+        <div class="small" id="xsCopyMsg"></div>
+        ${list.map(i => {
+          const q = data.q[i.q], set = q.set && data.sets[q.set];
+          return `<article class="xs-rev ${i.res}" id="xr-${i.q}">
+            <div class="row between wrap xs-rev-head"><b>Q${i.q} · ${esc(i.sec.name)}</b>
+              <span class="xs-tag ${i.res}">${word[i.res]} ${mark(i)}</span></div>
+            <p class="xs-rev-ans">Your answer: <b>${i.g ? `${i.g} (option ${num(i.g)})` : "not answered"}</b> · Correct: <b>${i.k} (option ${num(i.k)})</b></p>
+            ${set ? `<details><summary class="small">Show the passage / set (Q${set.from}–${set.to})</summary><div class="qimg">${set.img.map(u => `<img src="${u}" alt="" loading="lazy">`).join("")}</div></details>` : ""}
+            <div class="qimg">${q.img.map(u => `<img src="${u}" alt="Question ${i.q}" loading="lazy">`).join("")}</div>
+          </article>`;
+        }).join("") || `<p class="muted">Nothing here.</p>`}`;
+      $$("#xsReview [data-f]").forEach(b => b.onclick = () => { f = b.dataset.f; draw(); });
+      $("#xsCopy").onclick = async () => {
+        const txt = `${p.title} — my answers (${new Date(r.at).toLocaleDateString()})\n` + p.sections.map(sec => {
+          const a = []; for (let q = sec.from; q <= sec.to; q++) if (p.ans[q]) a.push(`${q}${r.given[q] || "-"}`);
+          return `${sec.name}: ${a.join(" ")}`;
+        }).join("\n");
+        try { await navigator.clipboard.writeText(txt); $("#xsCopyMsg").textContent = "Copied. Paste it into your chat with Claude to get explanations."; }
+        catch { $("#xsCopyMsg").innerHTML = `<textarea class="xs-copy" rows="6" readonly>${esc(txt)}</textarea>`; }
+      };
+    };
+    draw();
+    $$("#view-xsp .xs-cell[data-q]").forEach(c => c.onclick = () => {
+      const it = items.find(i => String(i.q) === c.dataset.q); if (!it) return;
+      if (f !== "all" && f !== it.res) { f = "all"; draw(); }
+      const el = $("#xr-" + c.dataset.q); if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+  }
+
   function finish() {
     stop();
     const a = S.active, p = paper(a.id);
@@ -356,7 +416,7 @@
       const cells = []; for (let q = s.from; q <= s.to; q++) {
         const k = p.ans[q]; if (!k) continue; const g = r.given[q];
         const cls = !g ? "sk" : g === k ? "ok" : "bad";
-        cells.push(`<span class="xs-cell ${cls}" title="Q${q}: yours ${g || "–"}, answer ${k}">${q}<small>${g && g !== k ? g + "→" : ""}${k}</small></span>`);
+        cells.push(`<span class="xs-cell ${cls}" data-q="${q}" title="Q${q}: yours ${g || "–"}, answer ${k}">${q}<small>${g && g !== k ? g + "→" : ""}${k}</small></span>`);
       }
       return `<h3>${esc(s.name)}</h3><div class="xs-grid">${cells.join("")}</div>`;
     }).join("");
@@ -374,6 +434,7 @@
       <div class="card"><div class="row between"><h2>Every question</h2><span class="small"><span class="xs-cell ok">✓</span> right <span class="xs-cell bad">✗</span> wrong (yours→answer) <span class="xs-cell sk">–</span> skipped</span></div>${grid}
         <div class="row gap wrap" style="margin-top:1rem">${p.keyPdf ? `<button class="btn" id="xsKey">Open answer key${p.exam === "SNAP" ? " with explanations" : ""}</button>` : `<button class="btn" id="xsKey">Open paper (answers inside)</button>`}<a class="btn ghost" href="#xsp">Back to papers</a></div>
         <div class="small" id="xsKeyLink"></div></div>`;
+    if (p.examData) reviewQs(p, r);
     $("#xsKey").onclick = async () => {
       try { const u = await pdfURL(p.keyPdf || p.pdf); $("#xsKeyLink").innerHTML = u ? `<a class="link" href="${u}" target="_blank" rel="noopener">Open ↗</a>` : `<span class="muted">Not on this device.</span>`; }
       catch (e) { $("#xsKeyLink").innerHTML = `<span class="feedback bad">${esc(e.message)}</span>`; }
