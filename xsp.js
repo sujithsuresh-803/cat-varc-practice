@@ -136,7 +136,8 @@
     }).join("");
     view().innerHTML = `
       <h1>XAT &amp; SNAP previous papers</h1>
-      ${S.active ? `<div class="card"><div class="row between"><span>You have an attempt in progress: <b>${esc((paper(S.active.id) || {}).title || "")}</b></span><a class="btn primary" href="#xsp/attempt">Resume</a></div></div>` : ""}
+      ${S.active ? `<div class="card"><div class="row between"><span>You have an attempt in progress: <b>${esc((paper(S.active.id) || {}).title || "")}</b>${S.active.timed ? ` · ${mmss(Math.max(0, (paper(S.active.id) || { minutes: 0 }).minutes * 60 - S.active.used))} left` : ""}</span>
+        <span class="row"><a class="btn primary" href="#xsp/attempt">Resume</a>${S.active.timed ? `<button class="btn ghost" id="xsResetT">↺ Reset timer</button>` : ""}<button class="btn ghost" id="xsRestart">Start over</button></span></div></div>` : ""}
       <div class="mode-tabs"><button class="mode-tab ${tab === "XAT" ? "active" : ""}" data-tab="XAT">XAT 2020–2026</button><button class="mode-tab ${tab === "SNAP" ? "active" : ""}" data-tab="SNAP">SNAP 2020–2025</button></div>
       <div class="card">${intro}
         <p class="small"><b>Revision notes:</b> <a class="link" href="xat-snap.html">Exam plan &amp; overview</a> · <a class="link" href="xat-quant.html">Quant</a> · <a class="link" href="xat-dm-di.html">DM &amp; DI</a> · <a class="link" href="xat-verbal.html">Verbal</a> (topic by topic, with SNAP notes in each). <b>Practice:</b> <a class="link" href="xat-quant-bank.html">Quant bank</a> (1,620 Qs, <a class="link" href="xat-quant-bank.pdf">PDF</a>) · <a class="link" href="xat-dmdi-bank.html">DM &amp; DI bank</a> (492 Qs, <a class="link" href="xat-dmdi-bank.pdf">PDF</a>) · <a class="link" href="xat-verbal-bank.html">Verbal bank</a> (269 Qs, <a class="link" href="xat-verbal-bank.pdf">PDF</a>). Each chapter starts with what to learn first, and every question has a full solution.</p>
@@ -146,6 +147,8 @@
     $$("[data-tab]").forEach(b => b.onclick = () => { S.tab = b.dataset.tab; save(); renderList(); });
     $$("[data-open]").forEach(b => b.onclick = () => openPdf(b));
     $$("[data-start]").forEach(b => b.onclick = () => start(b.dataset.start, b.dataset.timed === "1"));
+    if ($("#xsResetT")) $("#xsResetT").onclick = () => A.confirm("Reset the timer?", "The clock goes back to the full time. Your answers stay.", "Reset timer", () => { S.active.used = 0; save(); renderList(); });
+    if ($("#xsRestart")) $("#xsRestart").onclick = () => A.confirm("Start this paper over?", "This clears your answers and resets the clock.", "Start over", () => { const { id, timed } = S.active; S.active = { id, timed, given: {}, used: 0, startedAt: Date.now() }; save(); location.hash = "xsp/attempt"; });
   }
 
   async function openPdf(btn) {
@@ -257,6 +260,7 @@
         <div class="qmeta"><span id="xQc"></span></div>
         <div class="qctl">
           <span class="timer ${a.timed ? "" : "off"}" id="xsTimer">–</span>
+          ${a.timed ? `<button class="btn ghost" id="xsResetT" title="Reset the clock to the full time">↺</button>` : ""}
           <button class="btn ghost" id="xsExit">Save &amp; exit</button>
           <button class="btn danger" id="xsSubmit">Submit paper</button>
           <button class="btn ghost palette-toggle" id="xPalT" aria-label="Question palette">☰</button>
@@ -309,6 +313,7 @@
     };
     $("#xPalT").onclick = () => $("#xPal").classList.toggle("open");
     $("#xsExit").onclick = () => { stop(); save(); location.hash = "xsp"; };
+    if ($("#xsResetT")) $("#xsResetT").onclick = () => A.confirm("Reset the timer?", `The clock goes back to ${p.minutes} minutes. Your answers stay.`, "Reset timer", () => { a.used = 0; save(); const t = $("#xsTimer"); if (t) { t.textContent = mmss(p.minutes * 60); t.classList.remove("low"); } });
     $("#xsSubmit").onclick = () => {
       let blanks = 0; p.sections.filter(s => s.neg).forEach(s => { for (let k = s.from; k <= s.to; k++) if (!a.given[k]) blanks++; });
       const pen = p.exam === "XAT" && blanks > 8 ? ` ${blanks} Part 1 questions are unanswered: each one after the 8th costs −0.10.` : "";
