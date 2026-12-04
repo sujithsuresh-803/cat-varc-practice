@@ -8,7 +8,8 @@
   const { esc } = A;
   const $ = (s, el = document) => el.querySelector(s);
   const $$ = (s, el = document) => [...el.querySelectorAll(s)];
-  const KEY = "varc.xsp.v1", FILE = "xsp/index.json", CACHE = "xsp:index:v4";
+  const KEY = "varc.xsp.v1", FILE = "xsp/index.json", CACHE = "xsp:index:v5";
+  const exKey = p => "xsx:" + p.examData + (p.examVer ? ":" + p.examVer : "");   // bump examVer when a paper's images or solutions change
   const view = () => $("#view-xsp");
 
   const blank = () => ({ attempts: [], active: null, tab: "XAT" });
@@ -257,7 +258,7 @@
     const a = S.active, p = paper(a.id);
     if (!X || X.id !== p.id) {
       view().innerHTML = `<div class="card"><p class="muted">Loading ${esc(p.title)}… The first time takes a little while (about 10 MB); after that it opens instantly on this device.</p></div>`;
-      try { X = await window.RealCAT.cachedJSON(p.examData, "xsx:" + p.examData); }
+      try { X = await window.RealCAT.cachedJSON(p.examData, exKey(p)); }
       catch (e) { view().innerHTML = `<div class="card"><p class="feedback bad">${esc(e.message)}</p><a class="btn" href="#xsp">Back to papers</a></div>`; return; }
       if (!X) { view().innerHTML = `<div class="card"><p>This paper needs your access token. Add it in <a class="link" href="#cat/setup">Real CAT → Settings</a>.</p><a class="btn" href="#xsp">Back to papers</a></div>`; return; }
     }
@@ -344,10 +345,10 @@
     view().appendChild(box);
     box.innerHTML = `<p class="muted">Loading the questions for the review…</p>`;
     let data;
-    try { data = X && X.id === p.id ? X : await window.RealCAT.cachedJSON(p.examData, "xsx:" + p.examData); }
+    try { data = X && X.id === p.id && X._v === exKey(p) ? X : await window.RealCAT.cachedJSON(p.examData, exKey(p)); }
     catch (e) { box.innerHTML = `<p class="feedback bad">${esc(e.message)}</p>`; return; }
     if (!data) { box.innerHTML = `<p>The question review needs your access token. Add it in <a class="link" href="#cat/setup">Real CAT → Settings</a>.</p>`; return; }
-    X = data;
+    X = data; X._v = exKey(p);
     const keys = p.opts.split(""), num = k => keys.indexOf(k) + 1;
     const items = [];
     p.sections.forEach(sec => {
@@ -377,6 +378,7 @@
             <p class="xs-rev-ans">Your answer: <b>${i.g ? `${i.g} (option ${num(i.g)})` : "not answered"}</b> · Correct: <b>${i.k} (option ${num(i.k)})</b></p>
             ${set ? `<details><summary class="small">Show the passage / set (Q${set.from}–${set.to})</summary><div class="qimg">${set.img.map(u => `<img src="${u}" alt="" loading="lazy">`).join("")}</div></details>` : ""}
             <div class="qimg">${q.img.map(u => `<img src="${u}" alt="Question ${i.q}" loading="lazy">`).join("")}</div>
+            ${q.sol ? `<details class="xs-sol"${i.res === "wrong" ? " open" : ""}><summary>Solution</summary><div class="small"><p>${esc(q.sol).replace(/\n{2,}/g, "</p><p>").replace(/\n/g, " ")}</p></div></details>` : ""}
           </article>`;
         }).join("") || `<p class="muted">Nothing here.</p>`}`;
       $$("#xsReview [data-f]").forEach(b => b.onclick = () => { f = b.dataset.f; draw(); });

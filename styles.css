@@ -464,3 +464,6 @@ p.pl { white-space: pre-line; }
 .xs-tag.right { background: var(--good-soft); color: var(--good); }
 .xs-tag.wrong { background: var(--bad-soft); color: var(--bad); }
 .xs-copy { width: 100%; font: inherit; font-size: .8rem; margin-top: .5rem; }
+.xs-sol { margin: .7rem 0 0; background: var(--surface-2); border-radius: 10px; padding: .5rem .8rem; }
+.xs-sol summary { cursor: pointer; font-weight: 600; }
+.xs-sol .small { margin-top: .4rem; line-height: 1.55; white-space: normal; }
