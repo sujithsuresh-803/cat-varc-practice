@@ -1,5 +1,5 @@
 /* XAT & SNAP PYQ — previous papers as PDFs with a timed answer sheet and auto-scoring.
-   XAT 2020–2026 (2025–26 are XLRI's official papers, sent for personal use) and SNAP 2020–2025
+   XAT 2018–2026 (2018–2023 from Cracku copies with Cracku keys; 2025–26 are XLRI's official papers, sent for personal use) and SNAP 2020–2025
    (memory-based). The PDFs and keys are NOT in this public repo: they load from the owner's private
    repo with the same token as Real CAT (or from imported files) and are cached on this device. */
 (() => {
@@ -8,7 +8,7 @@
   const { esc } = A;
   const $ = (s, el = document) => el.querySelector(s);
   const $$ = (s, el = document) => [...el.querySelectorAll(s)];
-  const KEY = "varc.xsp.v1", FILE = "xsp/index.json", CACHE = "xsp:index:v5";
+  const KEY = "varc.xsp.v1", FILE = "xsp/index.json", CACHE = "xsp:index:v6";
   const exKey = p => "xsx:" + p.examData + (p.examVer ? ":" + p.examVer : "");   // bump examVer when a paper's images or solutions change
   const view = () => $("#view-xsp");
 
@@ -48,7 +48,7 @@
     });
     const part1 = secs.filter(s => !s.gk);
     const skipped1 = part1.reduce((a, s) => a + s.sk, 0);
-    const skipPen = p.exam === "XAT" ? 0.10 * Math.max(0, skipped1 - 8) : 0;
+    const skipPen = p.exam === "XAT" && !p.partial ? 0.10 * Math.max(0, skipped1 - 8) : 0;
     const main = part1.reduce((a, s) => a + s.raw, 0) - skipPen;
     const gk = secs.filter(s => s.gk).reduce((a, s) => a + s.raw, 0);
     return { secs, skipPen: r2(skipPen), main: r2(main), gk: r2(gk) };
@@ -139,7 +139,7 @@
       <h1>XAT &amp; SNAP previous papers</h1>
       ${S.active ? `<div class="card"><div class="row between"><span>You have an attempt in progress: <b>${esc((paper(S.active.id) || {}).title || "")}</b>${S.active.timed ? ` · ${mmss(Math.max(0, (paper(S.active.id) || { minutes: 0 }).minutes * 60 - S.active.used))} left${S.active.paused ? " (paused)" : ""}` : ""}</span>
         <span class="row"><a class="btn primary" href="#xsp/attempt">Resume</a>${S.active.timed ? `<button class="btn ghost" id="xsResetT">↺ Reset timer</button>` : ""}<button class="btn ghost" id="xsRestart">Start over</button></span></div></div>` : ""}
-      <div class="mode-tabs"><button class="mode-tab ${tab === "XAT" ? "active" : ""}" data-tab="XAT">XAT 2020–2026</button><button class="mode-tab ${tab === "SNAP" ? "active" : ""}" data-tab="SNAP">SNAP 2020–2025</button></div>
+      <div class="mode-tabs"><button class="mode-tab ${tab === "XAT" ? "active" : ""}" data-tab="XAT">XAT 2018–2026</button><button class="mode-tab ${tab === "SNAP" ? "active" : ""}" data-tab="SNAP">SNAP 2020–2025</button></div>
       <div class="card">${intro}
         <p class="small"><b>Revision notes:</b> <a class="link" href="xat-snap.html">Exam plan &amp; overview</a> · <a class="link" href="xat-quant.html">Quant</a> · <a class="link" href="xat-dm-di.html">DM &amp; DI</a> · <a class="link" href="xat-verbal.html">Verbal</a> (topic by topic, with SNAP notes in each). <b>Practice:</b> <a class="link" href="xat-quant-bank.html">Quant bank</a> (1,620 Qs, <a class="link" href="xat-quant-bank.pdf">PDF</a>) · <a class="link" href="xat-dmdi-bank.html">DM &amp; DI bank</a> (492 Qs, <a class="link" href="xat-dmdi-bank.pdf">PDF</a>) · <a class="link" href="xat-verbal-bank.html">Verbal bank</a> (269 Qs, <a class="link" href="xat-verbal-bank.pdf">PDF</a>). Each chapter starts with what to learn first, and every question has a full solution.</p>
         <p class="small"><b>How it works:</b> open the paper PDF (on iPad it opens in a new tab), then mark your answers on the sheet here. When you submit, it scores with the real marking scheme and shows every wrong and skipped question with the right answer.</p></div>
@@ -332,7 +332,7 @@
     wirePause(p, a);
     $("#xsSubmit").onclick = () => {
       let blanks = 0; p.sections.filter(s => s.neg).forEach(s => { for (let k = s.from; k <= s.to; k++) if (!a.given[k]) blanks++; });
-      const pen = p.exam === "XAT" && blanks > 8 ? ` ${blanks} Part 1 questions are unanswered: each one after the 8th costs −0.10.` : "";
+      const pen = p.exam === "XAT" && !p.partial && blanks > 8 ? ` ${blanks} Part 1 questions are unanswered: each one after the 8th costs −0.10.` : "";
       A.confirm("Submit this paper?", `You have answered ${Object.keys(a.given).length} of ${order.length} questions.${pen}`, "Submit", finish);
     };
     draw(); runTimer(p, a);
@@ -426,7 +426,7 @@
     view().innerHTML = `
       <h1>${esc(p.title)} · report</h1>
       <div class="kpis">
-        <div class="kpi"><div class="v">${sc.main}</div><div class="l">${xat ? "Part 1 score (of 75)" : "Score (of 60)"}</div></div>
+        <div class="kpi"><div class="v">${sc.main}</div><div class="l">${xat ? `${p.partial ? "Score" : "Part 1 score"} (of ${sc.secs.filter(s => !s.gk).reduce((t, s) => t + s.n, 0)})` : "Score (of 60)"}</div></div>
         ${xat ? `<div class="kpi"><div class="v">${sc.gk}</div><div class="l">GK (not in percentile)</div></div>` : ""}
         ${xat ? `<div class="kpi ${sc.skipPen ? "bad" : ""}"><div class="v">−${sc.skipPen}</div><div class="l">Skip penalty (after 8)</div></div>` : ""}
         <div class="kpi"><div class="v">${mmss(r.used)}</div><div class="l">${r.timed ? "Time used" : "Untimed"}</div></div>
