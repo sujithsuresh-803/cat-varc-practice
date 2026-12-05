@@ -69,6 +69,7 @@
     if (view !== "qpyq" && window.QPYQ) window.QPYQ.leave();
     if (view !== "xsp" && window.XSP) window.XSP.leave();
     if (view !== "qweak" && window.QWEAK) window.QWEAK.leave();
+    if (view !== "xmix" && window.XMIX) window.XMIX.leave();
   }
   function route() {
     const h = location.hash.replace("#", "") || "home";
@@ -79,12 +80,17 @@
     if ((h === "final" || h.startsWith("final/")) && window.FINAL) return window.FINAL.route(h);
     if ((h === "xsp" || h.startsWith("xsp/")) && window.XSP) return window.XSP.route(h);
     if ((h === "qweak" || h.startsWith("qweak/")) && window.QWEAK) return window.QWEAK.route(h);
+    if ((h === "xmix" || h.startsWith("xmix/")) && window.XMIX) return window.XMIX.route(h);
     if (h.startsWith("report/")) return renderReport(h.slice(7));
     if (h === "history") return renderHistory();
     if (h === "quiz" && S.active) return openQuiz();
     renderHome();
   }
   window.addEventListener("hashchange", route);
+  // sticky toolbars sit just under the top bar, whatever height it has on this screen
+  const tb = document.querySelector(".topbar");
+  const setTb = () => document.documentElement.style.setProperty("--tb", tb.offsetHeight + "px");
+  setTb(); if (window.ResizeObserver) new ResizeObserver(setTb).observe(tb); else window.addEventListener("resize", setTb);
   window.VARCApp = { show, esc, fmt, fmtShort, pct, confirm: (...a) => confirmBox(...a), alert: (t, cb) => alertBox(t, cb) };
 
   // ---------- theme ----------

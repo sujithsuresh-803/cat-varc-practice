@@ -9,7 +9,7 @@
   const { esc, fmt, fmtShort, pct } = A;
   const $ = (s, el = document) => el.querySelector(s);
   const $$ = (s, el = document) => [...el.querySelectorAll(s)];
-  const KEY = "varc.qweak.v1", FILE = "qweak/pack.json", CACHE = "qweak:pack:v1";
+  const KEY = "varc.qweak.v1", FILE = "qweak/pack.json", CACHE = "qweak:pack:v2";
 
   // ---------- topics, in the order he asked for ----------
   const TOPICS = [
@@ -291,7 +291,12 @@
   }
 
   // ---------- building sessions ----------
-  const guard = fn => S.active ? A.confirm("Replace your unfinished session?", "Starting a new one discards it.", "Start new", () => { S.active = null; save(); fn(); }) : fn();
+  // an unfinished session with nothing answered is simply replaced; otherwise ask first
+  const guard = fn => {
+    const a = S.active;
+    if (!a || (!Object.keys(a.answers).length && !Object.keys(a.checked).length)) { S.active = null; return fn(); }
+    A.confirm("Replace your unfinished session?", `“${a.title}” has answers in it. Starting a new one discards it.`, "Start new", () => { S.active = null; save(); fn(); });
+  };
   function begin(o) {
     S.active = Object.assign({ id: "w" + Date.now().toString(36), idx: 0, answers: {}, marked: {}, visited: {}, checked: {}, time: {}, used: 0, pauses: 0, created: Date.now() }, o);
     save(); location.hash = "qweak/go";
@@ -419,9 +424,12 @@
       doCheck();
     };
     renderPal();
-    if (window.innerWidth < 761) window.scrollTo({ top: 0 });
   }
-  function go(i) { const a = S.active; if (i < 0 || i >= a.qids.length) return; a.idx = i; save(); renderQ(); $("#qwPal").classList.remove("open"); }
+  // re-rendering after an option tap keeps the scroll position; moving to another question goes back to its top
+  function go(i) {
+    const a = S.active; if (i < 0 || i >= a.qids.length) return; a.idx = i; save(); renderQ(); $("#qwPal").classList.remove("open");
+    const m = $("#qwMain"); if (m && m.getBoundingClientRect().top < (($("#view-qweak .quizbar") || m).getBoundingClientRect().bottom)) window.scrollTo({ top: window.scrollY + m.getBoundingClientRect().top - (($("#view-qweak .quizbar") || m).getBoundingClientRect().bottom + 8) });
+  }
   function renderPal() {
     const a = S.active;
     $("#qwPalGrid").innerHTML = a.qids.map((id, i) => {

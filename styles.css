@@ -79,7 +79,7 @@ a { color: var(--primary); text-decoration: none; }
 .btn { border: 1px solid var(--border); background: var(--surface); padding: .5rem .95rem; border-radius: 9px; font-weight: 600; font-size: .9rem; }
 @media (hover: hover) { .btn:hover { border-color: var(--primary); } }
 .btn.primary { background: var(--primary); color: #fff; border-color: var(--primary); }
-.btn.primary:hover { filter: brightness(1.07); }
+@media (hover: hover) { .btn.primary:hover { filter: brightness(1.07); } }
 .btn.danger { background: var(--bad); color: #fff; border-color: var(--bad); }
 .btn.ghost { background: transparent; }
 .btn.big { padding: .75rem 1.3rem; font-size: 1rem; width: 100%; margin-top: .6rem; }
@@ -136,7 +136,7 @@ a { color: var(--primary); text-decoration: none; }
 
 /* quiz */
 .quizbar {
-  position: sticky; top: 53px; z-index: 15; display: flex; justify-content: space-between; align-items: center; gap: .8rem; flex-wrap: wrap;
+  position: sticky; top: var(--tb, 53px); z-index: 15; display: flex; justify-content: space-between; align-items: center; gap: .8rem; flex-wrap: wrap;
   background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: .6rem .9rem; margin-bottom: 1rem; box-shadow: var(--shadow);
 }
 .qmeta { display: flex; gap: .6rem; align-items: center; flex-wrap: wrap; font-weight: 600; }
@@ -145,7 +145,7 @@ a { color: var(--primary); text-decoration: none; }
 .timer { font-variant-numeric: tabular-nums; font-weight: 700; font-size: 1.05rem; padding: .3rem .7rem; background: var(--surface-2); border-radius: 8px; min-width: 70px; text-align: center; }
 .timer.off { visibility: hidden; }
 .quiz-layout { display: grid; grid-template-columns: 1fr 230px; gap: 1rem; align-items: start; }
-.palette { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 1rem; position: sticky; top: 125px; }
+.palette { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 1rem; position: sticky; top: calc(var(--tb, 53px) + 72px); }
 .pal-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: .4rem; }
 .pal-grid button { aspect-ratio: 1; border: 1px solid var(--border); background: var(--surface); border-radius: 8px; font-weight: 600; font-size: .85rem; }
 .pal-grid button.vis { background: var(--bad-soft); border-color: var(--bad); color: var(--bad); }
@@ -160,7 +160,7 @@ a { color: var(--primary); text-decoration: none; }
 .palette-toggle { display: none; }
 
 .q-split { display: grid; grid-template-columns: 1.1fr 1fr; gap: 1rem; align-items: start; }
-.passage { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 1.2rem 1.4rem; max-height: calc(100vh - 150px); max-height: calc(100dvh - 150px); overflow: auto; position: sticky; top: 125px; }
+.passage { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 1.2rem 1.4rem; max-height: calc(100vh - 150px); max-height: calc(100dvh - 150px); overflow: auto; position: sticky; top: calc(var(--tb, 53px) + 72px); }
 .passage h3 { font-family: var(--serif); font-size: 1.1rem; }
 .passage p, .review-passage p { font-family: var(--serif); font-size: 1.04rem; line-height: 1.7; margin: 0 0 .9rem; }
 .qcard { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 1.3rem 1.4rem; box-shadow: var(--shadow); }
@@ -349,7 +349,7 @@ p.pl { white-space: pre-line; }
 /* ---------- VARC PYQ ---------- */
 .topic-pick { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: .6rem; margin: .4rem 0 1rem; }
 .topic-tile { display: flex; flex-direction: column; gap: .3rem; text-align: left; padding: .8rem .9rem; border: 1px solid var(--border); border-radius: 12px; background: var(--surface); color: var(--text); min-height: 44px; cursor: pointer; }
-.topic-tile:hover { border-color: var(--primary); background: var(--primary-soft); }
+@media (hover: hover) { .topic-tile:hover { border-color: var(--primary); background: var(--primary-soft); } }
 .topic-tile .bar { height: 6px; margin-top: .2rem; }
 .bad-t { color: var(--bad); }
 
@@ -357,7 +357,7 @@ p.pl { white-space: pre-line; }
 .dp-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 1rem; }
 .dp-slot-h { font-size: .78rem; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); margin-bottom: .35rem; }
 .dp-set { display: grid; grid-template-columns: auto 1fr auto; grid-template-rows: auto auto; column-gap: .5rem; align-items: center; width: 100%; text-align: left; padding: .55rem .7rem; margin-bottom: .4rem; border: 1px solid var(--border); border-radius: 10px; background: var(--surface); color: var(--text); cursor: pointer; min-height: 44px; }
-.dp-set:hover { border-color: var(--primary); background: var(--primary-soft); }
+@media (hover: hover) { .dp-set:hover { border-color: var(--primary); background: var(--primary-soft); } }
 .dp-set .badge { grid-row: 1 / span 2; align-self: start; margin-top: .15rem; }
 .dp-set .dp-name { font-weight: 600; font-size: .9rem; line-height: 1.3; }
 .dp-set .small { grid-column: 2; }
@@ -408,18 +408,22 @@ p.pl { white-space: pre-line; }
 .qp-sub .badge { min-width: 2.1em; text-align: center; }
 #qpPalGrid button.qp-tita { border-style: dashed; }
 @media (max-width: 760px) { .qp-keys { grid-template-columns: repeat(2, 1fr); } }
-@media (max-width: 760px) {
+/* one-line, swipeable nav up to iPad-landscape widths: a wrapped nav made the sticky top bar taller than the
+   exam toolbars expect (top: 53px), so it covered their Pause / Submit / palette buttons on iPad */
+@media (max-width: 1400px) {
   .topbar { gap: .6rem; }
   .topbar .brand { flex: none; }
-  .topbar nav { flex: 1; min-width: 0; overflow-x: auto; gap: .9rem; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+  .topbar nav { flex: 1; min-width: 0; overflow-x: auto; gap: .9rem; scrollbar-width: none; -webkit-overflow-scrolling: touch; justify-content: flex-start; }
   .topbar nav::-webkit-scrollbar { display: none; }
-  .topbar nav a { white-space: nowrap; flex: none; }
+  .topbar nav a { white-space: nowrap; flex: none; padding: .2rem 0; }
+  .topbar nav .icon-btn { flex: none; }
 }
+@media (min-width: 1401px) { .topbar nav a { white-space: nowrap; } }
 
 /* ---------- XAT & SNAP PYQ ---------- */
 .xs-card h3 { margin: 0; }
 .xs-links { margin-top: .5rem; display: flex; gap: .5rem; flex-wrap: wrap; }
-.xs-bar { position: sticky; top: .5rem; z-index: 5; }
+.xs-bar { position: sticky; top: calc(var(--tb, 53px) + .5rem); z-index: 15; }
 .xs-split { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1rem; }
 .xs-viewer:empty { display: none; }
 .xs-viewer iframe { width: 100%; height: 82vh; border: 1px solid var(--border); border-radius: var(--radius); background: #fff; }
@@ -482,3 +486,24 @@ p.pl { white-space: pre-line; }
 .qw-learn ul, .qw-learn ol { padding-left: 1.2rem; } .qw-learn li { margin: .35rem 0; line-height: 1.5; }
 .qw-src { margin: 0 0 .4rem; }
 @media (max-width: 760px) { .qw-row { grid-template-columns: 1.6rem 1fr; } .qw-acc, .qw-act { grid-column: 2; justify-content: flex-start; } }
+
+/* touch (iPad / phone): bigger targets and visible press feedback, since the tap highlight is turned off */
+@media (pointer: coarse) {
+  .btn, .seg button, .mode-tab, .filters button { min-height: 44px; }
+  .qw-act .btn { padding: .55rem .9rem; font-size: .9rem; }
+  .pal-grid button { min-height: 40px; }
+  .btn:active, .opt:active, .dp-set:active, .topic-tile:active, .seg button:active, .mode-tab:active, .pal-grid button:active { transform: scale(.97); filter: brightness(.93); }
+}
+
+/* XAT/SNAP section mixes */
+.xm-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 1rem; margin-bottom: 1.1rem; }
+.xm-grid > .card { margin-bottom: 0; display: flex; flex-direction: column; gap: .4rem; }
+.xm-sec h2 { margin: 0; }
+.xm-sec p { margin: 0; }
+.xm-act { display: flex; flex-direction: column; gap: .45rem; margin: .5rem 0 .2rem; }
+.xm-act .btn { width: 100%; justify-content: center; }
+.xm-set { border: 1px solid var(--border); border-radius: 10px; padding: .5rem .7rem; margin-bottom: .8rem; background: var(--surface-2); }
+.xm-set summary { cursor: pointer; min-height: 32px; }
+.xm-set .qimg { margin-top: .5rem; }
+.xm-flag { font-size: .85rem; }
+.xm-flag.on { border-color: var(--bad); color: var(--bad); }
