@@ -467,3 +467,18 @@ p.pl { white-space: pre-line; }
 .xs-sol { margin: .7rem 0 0; background: var(--surface-2); border-radius: 10px; padding: .5rem .8rem; }
 .xs-sol summary { cursor: pointer; font-weight: 600; }
 .xs-sol .small { margin-top: .4rem; line-height: 1.55; white-space: normal; }
+
+/* Quant weak spots */
+.qw-map { display: grid; gap: .5rem; margin-top: .6rem; }
+.qw-row { display: grid; grid-template-columns: 2rem minmax(0, 2.2fr) minmax(0, 1.6fr) auto; gap: .7rem; align-items: center; padding: .55rem .7rem; border: 1px solid var(--border); border-radius: 10px; }
+.qw-row.weak { border-color: var(--bad); background: var(--bad-soft); }
+.qw-num { font-weight: 700; color: var(--muted, #888); text-align: center; }
+.qw-acc { display: flex; align-items: center; gap: .5rem; }
+.qw-bar { flex: 0 0 90px; height: 8px; border-radius: 99px; background: var(--surface-2); overflow: hidden; }
+.qw-bar i { display: block; height: 100%; border-radius: 99px; background: var(--good); }
+.qw-bar i.mid { background: #d49b2a; } .qw-bar i.bad { background: var(--bad); }
+.qw-act { display: flex; gap: .35rem; flex-wrap: wrap; justify-content: flex-end; }
+.qw-act .btn { padding: .35rem .7rem; font-size: .85rem; }
+.qw-learn ul, .qw-learn ol { padding-left: 1.2rem; } .qw-learn li { margin: .35rem 0; line-height: 1.5; }
+.qw-src { margin: 0 0 .4rem; }
+@media (max-width: 760px) { .qw-row { grid-template-columns: 1.6rem 1fr; } .qw-acc, .qw-act { grid-column: 2; justify-content: flex-start; } }
