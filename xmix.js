@@ -1,4 +1,4 @@
-/* XAT & SNAP mixes — real questions from every XAT and SNAP paper except 2025 (kept back as full papers), shuffled
+/* XAT & SNAP mixes — real questions from every XAT and SNAP paper except 2025 and 2026 (kept back as full papers), shuffled
    across years. Three ways in:
    1. Mocks at the real size: a full mixed paper (XAT Part 1 = 75 Qs / 170 min; SNAP 2026 pattern = 50 Qs / 50 min
       without the Ethics section) or one section at its real size and time. Topic counts follow a real paper.
@@ -12,12 +12,12 @@
   const { esc, fmt, fmtShort, pct } = A;
   const $ = (s, el = document) => el.querySelector(s);
   const $$ = (s, el = document) => [...el.querySelectorAll(s)];
-  const KEY = "varc.xmix.v1", INDEX = "xmix/index.json", ICACHE = "xmix:index:v3", PVER = "v3";
+  const KEY = "varc.xmix.v1", INDEX = "xmix/index.json", ICACHE = "xmix:index:v4", PVER = "v4";
   const P = () => window.XPRIMERS || {};
   const EXAM = {
     XAT: { order: ["xat-qa", "xat-dm", "xat-va"], real: { "xat-qa": 28, "xat-dm": 21, "xat-va": 26 }, total: 170, wrong: -0.25,
-      held: "XAT 2025", note: "Part 1 is 75 questions in 170 minutes (Quant & DI 28, Decision Making 21, Verbal & Logical Ability 26). Marking +1, −0.25, and −0.10 for every unattempted question after the first 8.",
-      src: "XAT 2018–2024 keys and Cracku's solutions are unofficial; XAT 2026 is the official paper and key. GK is left out." },
+      held: "XAT 2025 and 2026", note: "Part 1 is 75 questions in 170 minutes (Quant & DI 28, Decision Making 21, Verbal & Logical Ability 26). Marking +1, −0.25, and −0.10 for every unattempted question after the first 8.",
+      src: "XAT 2018–2024 keys are Cracku's (unofficial). GK is left out." },
     SNAP: { order: ["snap-ge", "snap-qa", "snap-lr"], real: { "snap-ge": 10, "snap-qa": 20, "snap-lr": 20 }, total: 50, wrong: -0.25,
       held: "SNAP 2025", note: "Your SNAP (19 Dec) follows the 2026 pattern: English 10, Quant/DI/DS 20, Reasoning 20 and a new Ethics section of 10 — that one isn't in the old papers, so the mock is 50 questions in 50 minutes. Marking +1, −0.25.",
       src: "SNAP papers are memory-based copies (Prepp), so a few questions or keys can be off — tap ⚑ Flag under any that look wrong and they leave your mixes." },
@@ -138,7 +138,7 @@
       <div class="card xm-mock"><div class="row between wrap"><div><h2>Full mixed mock · ${total} questions · ${E.total} min</h2>
         <p class="small">${esc(E.note)}</p></div>
         <button class="btn primary big" id="xmFull">▶ Start full mock</button></div>
-        <p class="muted small">Sections in the real order (${secs.map(s => `${esc(s.name)} ${E.real[s.id]}`).join(" → ")}); topic counts copy a real paper. Answers and explanations come in the report. ${E.held} is kept out so you can still sit it as a full paper: <a class="link" href="#xsp">XAT &amp; SNAP papers →</a></p></div>
+        <p class="muted small">Sections in the real order (${secs.map(s => `${esc(s.name)} ${E.real[s.id]}`).join(" → ")}); topic counts copy a real paper. Answers and explanations come in the report. ${E.held} ${E.held.includes(" and ") ? "are" : "is"} kept back so you can still sit ${E.held.includes(" and ") ? "them as full papers" : "it as a full paper"}: <a class="link" href="#xsp">XAT &amp; SNAP papers →</a></p></div>
       <div class="xm-grid">${secs.map(s => { const st = stats(Object.keys(s.xp), R), n = E.real[s.id];
         return `<div class="card xm-sec">
           <h2>${esc(s.name)}</h2><p class="muted small">${esc(s.blurb)}</p>
@@ -182,7 +182,7 @@
     const all = Object.values(by).flatMap(x => Object.entries(x)).filter(([, ids]) => stats(ids, R).att >= 3).sort((x, y) => stats(x[1], R).acc - stats(y[1], R).acc).slice(0, 2);
     view().innerHTML = `
       <div class="report-head"><div><p class="muted small"><a class="link" href="#xmix/${exam}">← ${exam} mixes</a></p><h1>${esc(s.name)} · weak spots</h1>
-        <p class="muted">Every ${exam} question in this section (all papers except 2025), sorted by topic. Learn the topic, then practise the real questions — answer and explanation after each — or take a timed 10.</p></div></div>
+        <p class="muted">Every ${exam} question in this section (all papers except 2025 and 2026), sorted by topic. Learn the topic, then practise the real questions — answer and explanation after each — or take a timed 10.</p></div></div>
       ${resumeBox()}
       ${all.length ? `<div class="card"><div class="row between wrap"><div><b>Your two weakest topics here:</b> ${all.map(([sub, ids]) => `${esc(sub)} (${stats(ids, R).acc}%)`).join(" and ")}</div><button class="btn primary" id="xmWeak">Drill them · timed 12</button></div></div>` : ""}
       <div class="card"><p class="muted small">Number = questions in the topic. Accuracy counts your practice here, your mocks, and full papers taken in the XAT &amp; SNAP screen. Red rows: under 50% after at least 3 answers.</p>
@@ -349,7 +349,7 @@
     const tag = interactive ? "button" : "div";
     return `<div class="options opt-row ${q.opts.length === 5 ? "five" : ""}">${q.opts.split("").map((k, i) => {
       let cls = given === k ? "sel" : ""; if (checked) cls = k === q.ans ? "correct" : given === k ? "wrong" : "";
-      return `<${tag} class="opt ${cls}" data-k="${k}" ${interactive && checked ? "disabled" : ""}><span class="k">${k}</span>${q.exam === "SNAP" ? `<span class="small muted">(${"abcd"[i]})</span>` : q.year >= 2025 ? `<span class="small muted">(${i + 1})</span>` : ""}</${tag}>`; }).join("")}</div>`;
+      return `<${tag} class="opt ${cls}" data-k="${k}" ${interactive && checked ? "disabled" : ""}><span class="k">${k}</span>${q.exam === "SNAP" ? `<span class="small muted">(${"abcd"[i]})</span>` : q.year >= 2024 ? `<span class="small muted">(${i + 1})</span>` : ""}</${tag}>`; }).join("")}</div>`;
   }
   const setBox = (q, a) => {
     if (!q.set) return "";
@@ -365,7 +365,7 @@
     $("#xmSecB").textContent = `${q.exam} · ${SEC[q.sec].name}`;
     updTimer();
     let body = `<p class="muted small qw-src">${esc(q.src)}${a.mode === "practice" ? ` · ${esc(tagOf(id)[1])}` : ""}</p>${setBox(q, a)}<div class="qimg qp-stem">${imgs(q.img)}</div>
-      <p class="muted small qp-hint">The options are in the question above${q.exam === "SNAP" ? " ((a)–(d) → A–D)" : q.year >= 2025 ? " (printed 1–5 → A–E)" : ""} — pick the letter:</p>`;
+      <p class="muted small qp-hint">The options are in the question above${q.exam === "SNAP" ? " ((a)–(d) → A–D)" : q.year >= 2024 ? " (printed 1–5 → A–E)" : ""} — pick the letter:</p>`;
     body += optionsHTML(q, given, checked, true);
     if (checked) {
       body += `<div class="feedback ${res === "correct" ? "fb-ok" : "fb-no"}" id="xmFeedback">
