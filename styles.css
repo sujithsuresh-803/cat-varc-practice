@@ -507,3 +507,8 @@ p.pl { white-space: pre-line; }
 .xm-set .qimg { margin-top: .5rem; }
 .xm-flag { font-size: .85rem; }
 .xm-flag.on { border-color: var(--bad); color: var(--bad); }
+.xm-mock h2 { margin: 0 0 .3rem; }
+.xm-mock .btn.big { white-space: nowrap; }
+.xm-tgroup + .xm-tgroup { margin-top: 1rem; }
+.xm-tgroup .dp-slot-h { margin: .2rem 0 .4rem; }
+#xmPalGrid > p { margin: .6rem 0 .3rem; }

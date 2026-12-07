@@ -1,4 +1,4 @@
-/* Quant weak spots — real XAT (2018–2026) and SNAP Quant questions, grouped by topic in the order of the
+/* Quant weak spots — real XAT and SNAP (every paper except 2025, kept back as full mocks) Quant questions, grouped by topic in the order of the
    weak areas: logs → arithmetic → averages → progressions → inequalities → geometry → algebra, numbers, P&C.
    Each topic opens with a learn-first primer (original text, below), then untimed practice with the key and a
    worked solution, or a timed drill with XAT marking. The questions are image crops from the papers, so they are NOT
@@ -9,7 +9,7 @@
   const { esc, fmt, fmtShort, pct } = A;
   const $ = (s, el = document) => el.querySelector(s);
   const $$ = (s, el = document) => [...el.querySelectorAll(s)];
-  const KEY = "varc.qweak.v1", FILE = "qweak/pack.json", CACHE = "qweak:pack:v2";
+  const KEY = "varc.qweak.v1", FILE = "qweak/pack.json", CACHE = "qweak:pack:v4";
 
   // ---------- topics, in the order he asked for ----------
   const TOPICS = [
@@ -228,7 +228,7 @@
       `<span class="qw-bar"><i style="width:${s.acc}%" class="${s.acc < 40 ? "bad" : s.acc < 70 ? "mid" : "ok"}"></i></span><span class="small">${s.c}/${s.att} right (${s.acc}%)</span>`;
     view().innerHTML = `
       <div class="report-head"><div><h1>Quant weak spots · XAT &amp; SNAP</h1>
-        <p class="muted">${D.questions.length} real questions (${D.questions.filter(q => q.exam === "XAT").length} XAT 2018–2026, ${D.questions.filter(q => q.exam === "SNAP").length} SNAP) sorted by topic. Learn the topic first, then drill the real questions — key and worked solution after each one.</p></div></div>
+        <p class="muted">${D.questions.length} real questions (${D.questions.filter(q => q.exam === "XAT").length} XAT, ${D.questions.filter(q => q.exam === "SNAP").length} SNAP — every paper except 2025, which stays a full mock) sorted by topic. Learn the topic first, then drill the real questions — key and worked solution after each one.</p></div></div>
       ${a ? `<div class="resume"><div><b>Unfinished: ${esc(a.title)}</b><div class="muted small">${a.mode === "timed" ? "Timed · " + fmt(a.remaining) + " left" : "Practice · " + Object.keys(a.checked).length + " of " + a.qids.length + " checked"}</div></div>
         <div class="row gap"><button class="btn" id="qwDiscard">Discard</button><button class="btn primary" id="qwResume">Resume ▶</button></div></div>` : ""}
       <div class="card"><div class="row between wrap"><h2>Your weak-point map</h2>
@@ -250,7 +250,7 @@
           const done = ids.filter(id => R[id] && R[id].r !== "skip"), c = done.filter(id => R[id].r === "correct").length;
           return `<button class="dp-set qw-sub" data-t="${t.id}" data-s="${esc(s)}"><span class="badge topic-b">${ids.length}</span><span class="dp-name">${esc(s)}</span><span class="muted small">${done.length ? `${done.length} done · ${c} right` : "not started"}</span></button>`; }).join("")}</div>`; }).join("")}</div></div>
       ${S.attempts.length ? `<div class="card"><h2>Your sessions</h2>${S.attempts.slice(0, 25).map(at => `<a class="hist-item" href="#qweak/report/${at.id}"><div><div class="t">${esc(at.title)}</div><div class="muted small">${new Date(at.finishedAt).toLocaleString()} · ${at.mode === "practice" ? "Practice" : "Timed"} · ${fmtShort(at.used)}</div></div><span class="score-pill">${at.c}/${at.n}</span></a>`).join("")}</div>` : ""}
-      <p class="muted small">Sources: XAT 2018–2024 from Cracku copies (Cracku keys and solutions), XAT 2025–26 official papers and keys (solutions written for this site). SNAP questions are memory-based (Prepp) — only the ones whose key was checked by solving are included; the explanation is the publisher's. Data-interpretation sets are left out here (practise them in the XAT exam screen). More drills per topic: the original <a class="link" href="xat-quant-bank.html">XAT Quant bank</a>.</p>`;
+      <p class="muted small">Sources: XAT 2018–2024 from Cracku copies (unofficial keys), XAT 2026 official paper and key. Explanations are written for this site where marked “Explanation”; the rest are the source’s. SNAP questions are memory-based (Prepp) — only the ones whose key was checked by solving are included; the explanation is the publisher's. Data-interpretation sets are left out here (practise them in the XAT exam screen). More drills per topic: the original <a class="link" href="xat-quant-bank.html">XAT Quant bank</a>.</p>`;
     $$("#qwSrc button").forEach(b => b.onclick = () => { S.pref.src = b.dataset.v; save(); renderHome(); });
     $$("[data-practice]").forEach(b => b.onclick = () => startPractice(b.dataset.practice));
     $$("[data-timed]").forEach(b => b.onclick = () => startTimed([b.dataset.timed], 10, `Timed · ${SHORT[b.dataset.timed]}`));
@@ -380,7 +380,7 @@
 
   function solution(q) {
     if (!q.sol?.length) return "";
-    const by = q.solBy === "Cracku" ? "Solution (Cracku)" : q.solBy === "Prepp" ? "Solution (publisher's explanation)" : "Solution";
+    const by = q.solBy === "Cracku" ? "Explanation (Cracku)" : q.solBy === "Prepp" ? "Explanation (publisher's)" : "Explanation";
     return `<div class="expl dp-expl"><p class="dp-expl-h">${by}</p>${q.sol.map(p => `<p>${esc(p)}</p>`).join("")}</div>`;
   }
   const primerLink = q => `<a class="link small" href="#qweak/learn/${q.topic}" target="_blank" rel="noopener">Revise ${esc(SHORT[q.topic])} ↗</a>`;
