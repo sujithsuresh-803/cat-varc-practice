@@ -8,7 +8,7 @@
   const { esc } = A;
   const $ = (s, el = document) => el.querySelector(s);
   const $$ = (s, el = document) => [...el.querySelectorAll(s)];
-  const KEY = "varc.xsp.v1", FILE = "xsp/index.json", CACHE = "xsp:index:v8";
+  const KEY = "varc.xsp.v1", FILE = "xsp/index.json", CACHE = "xsp:index:v9";
   const exKey = p => "xsx:" + p.examData + (p.examVer ? ":" + p.examVer : "");   // bump examVer when a paper's images or solutions change
   const view = () => $("#view-xsp");
 
@@ -118,11 +118,11 @@
     const cards = list.map(p => `
       <div class="card xs-card">
         <div class="row between"><h3>${esc(p.title)}</h3>${best(p.id)}</div>
-        <p class="small">${p.year >= 2024 ? `<span class="badge new">Full paper</span> <span class="muted">kept out of the section mixes — sit it in one go</span>` : (p.exam === "XAT" || MIXED_SNAP.includes(p.id)) ? `<span class="badge">In the section mixes</span> <span class="muted">its questions also appear in <a class="link" href="#xmix/${p.exam}">${p.exam} section mixes</a></span>` : `<span class="muted">Not in the section mixes (the copy can't be split into questions) — PDF + answer sheet only</span>`}</p>
+        <p class="small">${p.year >= 2024 ? `<span class="badge new">Full paper</span> <span class="muted">kept out of the section mixes — sit it in one go</span>` : (p.exam === "XAT" || MIXED_SNAP.includes(p.id)) ? `<span class="badge">In the section mixes</span> <span class="muted">its questions also appear in <a class="link" href="#xmix/${p.exam}">${p.exam} section mixes</a></span>` : p.examData ? `<span class="muted">Not in the section mixes</span>` : `<span class="muted">Not in the section mixes (scanned copy, can't be split into questions) — PDF + answer sheet only</span>`}</p>
         <p class="small muted">${esc(p.source)}</p>
         <p class="small">${p.sections.map(s => `${esc(s.name)} <span class="muted">Q${s.from}–${s.to}</span>`).join(" · ")}</p>
         ${p.note ? `<p class="small muted">${esc(p.note)}</p>` : ""}
-        ${p.examData ? `<p class="small"><b>Opens in the exam screen</b> (like Real CAT): one question at a time, tap A–E, palette, sections, mark for review.</p>
+        ${p.examData ? `<p class="small"><b>Opens in the exam screen</b> (like Real CAT): one question at a time, tap ${p.opts[0]}–${p.opts.slice(-1)}, palette, sections, mark for review${p.exam === "SNAP" ? ", explanations in the review" : ""}.</p>
         <div class="row gap wrap">
           <button class="btn primary" data-start="${p.id}" data-timed="1">▶ Start exam (${p.minutes} min)</button>
           <button class="btn ghost" data-start="${p.id}" data-timed="0">Practice, untimed</button>
@@ -144,7 +144,7 @@
       <div class="mode-tabs"><button class="mode-tab ${tab === "XAT" ? "active" : ""}" data-tab="XAT">XAT 2018–2026</button><button class="mode-tab ${tab === "SNAP" ? "active" : ""}" data-tab="SNAP">SNAP 2020–2025</button></div>
       <div class="card">${intro}
         <p class="small"><b>Revision notes:</b> <a class="link" href="xat-snap.html">Exam plan &amp; overview</a> · <a class="link" href="xat-quant.html">Quant</a> · <a class="link" href="xat-dm-di.html">DM &amp; DI</a> · <a class="link" href="xat-verbal.html">Verbal</a> (topic by topic, with SNAP notes in each). <b>Practice:</b> <a class="link" href="#xmix/${tab}">${tab} section-wise mixes</a> (older papers, answer after each) · <a class="link" href="#qweak">Quant weak spots</a> (real XAT + SNAP Quant by topic) · <a class="link" href="xat-quant-bank.html">Quant bank</a> (1,620 Qs, <a class="link" href="xat-quant-bank.pdf">PDF</a>) · <a class="link" href="xat-dmdi-bank.html">DM &amp; DI bank</a> (492 Qs, <a class="link" href="xat-dmdi-bank.pdf">PDF</a>) · <a class="link" href="xat-verbal-bank.html">Verbal bank</a> (269 Qs, <a class="link" href="xat-verbal-bank.pdf">PDF</a>). Each chapter starts with what to learn first, and every question has a full solution.</p>
-        <p class="small"><b>How it works:</b> open the paper PDF (on iPad it opens in a new tab), then mark your answers on the sheet here. When you submit, it scores with the real marking scheme and shows every wrong and skipped question with the right answer.</p></div>
+        <p class="small"><b>How it works:</b> most papers open in the exam screen, one question at a time. The few scanned copies open as a PDF with an answer sheet beside it. When you submit, it scores with the real marking scheme and shows every wrong and skipped question with the right answer.</p></div>
       ${cards}
       ${hist ? `<div class="card"><h3>Recent attempts</h3><ul class="small">${hist}</ul></div>` : ""}`;
     $$("[data-tab]").forEach(b => b.onclick = () => { S.tab = b.dataset.tab; save(); renderList(); });
@@ -265,11 +265,11 @@
       if (!X) { view().innerHTML = `<div class="card"><p>This paper needs your access token. Add it in <a class="link" href="#cat/setup">Real CAT → Settings</a>.</p><a class="btn" href="#xsp">Back to papers</a></div>`; return; }
     }
     a.marked = a.marked || {}; a.visited = a.visited || {};
-    if (!a.cur || !X.q[a.cur]) a.cur = p.sections[0].from;
     const secOf = n => p.sections.find(s => n >= s.from && n <= s.to) || p.sections[0];
-    const lastQ = p.sections[p.sections.length - 1].to;
-    const order = [];   // question numbers in paper order (some papers skip a number, e.g. the essay)
+    const lastQ = Math.max(...p.sections.map(s => s.to));
+    const order = [];   // question numbers in paper order (some papers skip a number, e.g. the essay or a gap in a memory-based copy)
     p.sections.forEach(s => { for (let k = s.from; k <= s.to; k++) if (X.q[k]) order.push(k); });
+    if (!a.cur || !X.q[a.cur]) a.cur = order[0];
     const step = (n, d) => order[order.indexOf(n) + d];
     view().innerHTML = `
       <div class="quizbar cat-bar">
@@ -287,7 +287,7 @@
       <div class="quiz-layout"><div class="quiz-main" id="xMain"></div>
         <aside class="palette" id="xPal"><h3 id="xSecName"></h3><div id="xPalGrid" class="pal-grid"></div>
           <div class="legend"><span><i class="dot ans"></i>Answered</span><span><i class="dot mark"></i>Marked for review</span><span><i class="dot vis"></i>Not answered</span><span><i class="dot"></i>Not visited</span></div>
-          <p class="muted small">You can move freely between sections, as in XAT. In the paper, option 1 = A, 2 = B, 3 = C, 4 = D, 5 = E.</p>
+          <p class="muted small">${p.exam === "SNAP" ? "You can move freely between sections. The copies print options as 1–4, A–D or (a)–(d): 1 = A, 2 = B, 3 = C, 4 = D. Grey numbers are missing from the memory-based copy." : "You can move freely between sections, as in XAT. In the paper, option 1 = A, 2 = B, 3 = C, 4 = D, 5 = E."}</p>
         </aside></div>`;
     const go = n => { a.cur = n; save(); draw(); $("#xPal").classList.remove("open"); window.scrollTo(0, 0); };
     const draw = () => {
@@ -295,18 +295,18 @@
       a.visited[n] = true;
       $("#xQc").textContent = `${sec.name} · Question ${n} of ${lastQ}`;
       $("#xTabs").innerHTML = p.sections.map(s => {
-        let done = 0; for (let k = s.from; k <= s.to; k++) if (a.given[k]) done++;
-        return `<button class="btn ${s === sec ? "primary" : "ghost"}" data-sec="${s.from}">${esc(s.name)} <span class="small">${done}/${s.to - s.from + 1}</span></button>`;
+        let done = 0, tot = 0; for (let k = s.from; k <= s.to; k++) { if (a.given[k]) done++; if (X.q[k]) tot++; }
+        return `<button class="btn ${s === sec ? "primary" : "ghost"}" data-sec="${s.from}">${esc(s.name)} <span class="small">${done}/${tot}</span></button>`;
       }).join("") + `<span class="small muted">${Object.keys(a.given).length} answered · ${Object.keys(a.marked).length} marked</span>`;
       $("#xSecName").textContent = sec.name + (sec.neg ? "" : " · no negative marking");
       let grid = "";
       for (let k = sec.from; k <= sec.to; k++) {
         const cls = [a.marked[k] ? "mark" : a.given[k] ? "ans" : a.visited[k] ? "vis" : "", k === n ? "cur" : ""].join(" ");
-        grid += `<button class="${cls}" data-n="${k}">${k}</button>`;
+        grid += X.q[k] ? `<button class="${cls}" data-n="${k}">${k}</button>` : `<button class="miss" disabled title="Not in this memory-based copy">${k}</button>`;
       }
       $("#xPalGrid").innerHTML = grid;
       const card = `<div class="qcard"><div class="qimg">${q.img.map(u => `<img src="${u}" alt="Question ${n}">`).join("")}</div>
-        <div class="options opt-row five">${keys.map((k, i) => `<button class="opt ${a.given[n] === k ? "sel" : ""}" data-k="${k}"><span class="k">${k}</span><span class="small muted">(${i + 1})</span></button>`).join("")}</div>
+        <div class="options opt-row ${keys.length === 5 ? "five" : ""}">${keys.map((k, i) => `<button class="opt ${a.given[n] === k ? "sel" : ""}" data-k="${k}"><span class="k">${k}</span><span class="small muted">(${i + 1})</span></button>`).join("")}</div>
         <div class="qnav"><div class="grp"><button class="btn" id="xPrev" ${step(n, -1) ? "" : "disabled"}>← Previous</button><button class="btn ghost" id="xClear" ${a.given[n] ? "" : "disabled"}>Clear response</button></div>
           <div class="grp"><button class="btn ghost" id="xMark">${a.marked[n] ? "★ Unmark" : "☆ Mark for review &amp; next"}</button><button class="btn primary" id="xNext">${step(n, 1) ? "Save &amp; next →" : "Save"}</button></div></div></div>`;
       const set = q.set && X.sets[q.set];
@@ -326,7 +326,7 @@
         if (a.marked[n] && step(n, 1)) go(step(n, 1)); else draw();
       };
       $$("#xPalGrid button").forEach(b => b.onclick = () => go(+b.dataset.n));
-      $$("#xTabs [data-sec]").forEach(b => b.onclick = () => go(+b.dataset.sec));
+      $$("#xTabs [data-sec]").forEach(b => b.onclick = () => go(order.find(k => secOf(k).from === +b.dataset.sec) || +b.dataset.sec));
     };
     $("#xPalT").onclick = () => $("#xPal").classList.toggle("open");
     $("#xsExit").onclick = () => { stop(); save(); location.hash = "xsp"; };

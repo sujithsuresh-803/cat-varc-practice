@@ -152,6 +152,7 @@ a { color: var(--primary); text-decoration: none; }
 .pal-grid button.ans { background: var(--good); border-color: var(--good); color: #fff; }
 .pal-grid button.mark { background: var(--mark); border-color: var(--mark); color: #fff; }
 .pal-grid button.cur { outline: 2px solid var(--primary); outline-offset: 2px; }
+.pal-grid button.miss { opacity: .35; border-style: dashed; cursor: not-allowed; }
 .legend { display: grid; gap: .3rem; font-size: .78rem; color: var(--muted); margin-top: .9rem; }
 .dot { display: inline-block; width: 10px; height: 10px; border-radius: 3px; border: 1px solid var(--border); margin-right: .4rem; vertical-align: -1px; }
 .dot.ans { background: var(--good); border-color: var(--good); }
