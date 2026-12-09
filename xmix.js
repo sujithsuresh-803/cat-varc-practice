@@ -12,7 +12,7 @@
   const { esc, fmt, fmtShort, pct } = A;
   const $ = (s, el = document) => el.querySelector(s);
   const $$ = (s, el = document) => [...el.querySelectorAll(s)];
-  const KEY = "varc.xmix.v1", INDEX = "xmix/index.json", ICACHE = "xmix:index:v4", PVER = "v4";
+  const KEY = "varc.xmix.v1", INDEX = "xmix/index.json", ICACHE = "xmix:index:v5", PVER = "v5";
   const P = () => window.XPRIMERS || {};
   const EXAM = {
     XAT: { order: ["xat-qa", "xat-dm", "xat-va"], real: { "xat-qa": 28, "xat-dm": 21, "xat-va": 26 }, total: 170, wrong: -0.25,
@@ -20,7 +20,7 @@
       src: "XAT 2018–2024 keys are Cracku's (unofficial). GK is left out." },
     SNAP: { order: ["snap-ge", "snap-qa", "snap-lr"], real: { "snap-ge": 10, "snap-qa": 20, "snap-lr": 20 }, total: 50, wrong: -0.25,
       held: "SNAP 2025", note: "Your SNAP (19 Dec) follows the 2026 pattern: English 10, Quant/DI/DS 20, Reasoning 20 and a new Ethics section of 10 — that one isn't in the old papers, so the mock is 50 questions in 50 minutes. Marking +1, −0.25.",
-      src: "SNAP papers are memory-based copies (Prepp), so a few questions or keys can be off — tap ⚑ Flag under any that look wrong and they leave your mixes." },
+      src: "SNAP 2018, 2022 and 2023 from Cracku's copies with Cracku keys and worked solutions (2024, SIBM's mock and 2025 are kept for full papers). Tap ⚑ Flag under any question that looks wrong and it leaves your mixes." },
   };
   const minsFor = (exam, sec, n) => { const E = EXAM[exam], tot = Object.values(E.real).reduce((a, b) => a + b, 0); return Math.max(1, Math.round(n * E.total / tot)); };
   const QW = { "q-logs": "logs", "q-arith": "arith", "q-stats": "stats", "q-prog": "prog", "q-ineq": "ineq", "q-geo": "geo", "q-alg": "alg", "q-num": "num", "q-pnc": "pnc" };

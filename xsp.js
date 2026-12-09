@@ -1,6 +1,6 @@
 /* XAT & SNAP PYQ — previous papers as PDFs with a timed answer sheet and auto-scoring.
-   XAT 2018–2026 (2018–2023 from Cracku copies with Cracku keys; 2025–26 are XLRI's official papers, sent for personal use) and SNAP 2020–2025
-   (memory-based). The PDFs and keys are NOT in this public repo: they load from the owner's private
+   XAT 2018–2026 (2018–2023 from Cracku copies with Cracku keys; 2025–26 are XLRI's official papers, sent for personal use) and SNAP 2018, 2022–2024 (Cracku copies), SIBM's mock and 2025
+   (Prepp, memory-based). The PDFs and keys are NOT in this public repo: they load from the owner's private
    repo with the same token as Real CAT (or from imported files) and are cached on this device. */
 (() => {
   "use strict";
@@ -8,7 +8,7 @@
   const { esc } = A;
   const $ = (s, el = document) => el.querySelector(s);
   const $$ = (s, el = document) => [...el.querySelectorAll(s)];
-  const KEY = "varc.xsp.v1", FILE = "xsp/index.json", CACHE = "xsp:index:v9";
+  const KEY = "varc.xsp.v1", FILE = "xsp/index.json", CACHE = "xsp:index:v10";
   const exKey = p => "xsx:" + p.examData + (p.examVer ? ":" + p.examVer : "");   // bump examVer when a paper's images or solutions change
   const view = () => $("#view-xsp");
 
@@ -113,8 +113,8 @@
       ? `<p class="small">XAT 2027 is expected on <b>Sunday 3 Jan 2027</b>. Part 1 is 75 questions in 170 minutes (Quant &amp; DI 28, Decision Making 21, Verbal &amp; Logical Ability 26), then 20 GK questions in 10 minutes. Marking: +1, −0.25 for a wrong answer, and −0.10 for every unattempted Part 1 question after the first 8. GK has no negative marking and doesn't count towards the percentile.</p>
          <p class="small muted">2025 and 2026 are XLRI's official papers with official keys. 2020–2024 are copies of the actual papers with unofficial keys, and older years had the sections in a different order (shown on each card).</p>`
       : `<p class="small">Your SNAP is <b>Test 2 on Saturday 19 Dec 2026</b>. 60 questions in 60 minutes, +1 correct, −0.25 wrong. These papers use the old split (English 15, Quant/DI/DS 20, Reasoning 25). <b>SNAP 2026 is different:</b> English 10, Reasoning 20, Quant/DI/DS 20 and a new Ethics, Morality &amp; Values section of 10.</p>
-         <p class="small muted">SNAP papers are not released, so these are memory-based reconstructions by Prepp (close to the real paper, not exact). The key PDFs explain every answer.</p>`;
-    const MIXED_SNAP = ["snap-2020-1", "snap-2022-2", "snap-2023-1", "snap-2023-2"];
+         <p class="small muted">2018 and 2022–2024 are Cracku's copies with Cracku keys and worked solutions; the SIBM mock is SIBM's own. 2025 is a Prepp memory-based reconstruction (close to the real paper, not exact) — the less reliable Prepp copies of 2020–2024 have been removed.</p>`;
+    const MIXED_SNAP = ["snap-2018c", "snap-2022c", "snap-2023c"];
     const cards = list.map(p => `
       <div class="card xs-card">
         <div class="row between"><h3>${esc(p.title)}</h3>${best(p.id)}</div>
@@ -141,7 +141,7 @@
       <h1>XAT &amp; SNAP previous papers</h1>
       ${S.active ? `<div class="card"><div class="row between"><span>You have an attempt in progress: <b>${esc((paper(S.active.id) || {}).title || "")}</b>${S.active.timed ? ` · ${mmss(Math.max(0, (paper(S.active.id) || { minutes: 0 }).minutes * 60 - S.active.used))} left${S.active.paused ? " (paused)" : ""}` : ""}</span>
         <span class="row"><a class="btn primary" href="#xsp/attempt">Resume</a>${S.active.timed ? `<button class="btn ghost" id="xsResetT">↺ Reset timer</button>` : ""}<button class="btn ghost" id="xsRestart">Start over</button></span></div></div>` : ""}
-      <div class="mode-tabs"><button class="mode-tab ${tab === "XAT" ? "active" : ""}" data-tab="XAT">XAT 2018–2026</button><button class="mode-tab ${tab === "SNAP" ? "active" : ""}" data-tab="SNAP">SNAP 2020–2025</button></div>
+      <div class="mode-tabs"><button class="mode-tab ${tab === "XAT" ? "active" : ""}" data-tab="XAT">XAT 2018–2026</button><button class="mode-tab ${tab === "SNAP" ? "active" : ""}" data-tab="SNAP">SNAP 2018–2025</button></div>
       <div class="card">${intro}
         <p class="small"><b>Fix-up docs (8 Dec):</b> <a class="link" href="snap-quant-fix.html">Quant fix: lines, equations, algebra, logs, series</a> (<a class="link" href="snap-quant-fix.pdf">PDF</a>) · <a class="link" href="snap-english.html">SNAP English: every question type</a> (<a class="link" href="snap-english.pdf">PDF</a>) · <a class="link" href="series.html">Number &amp; letter series</a> (<a class="link" href="series.pdf">PDF</a>)</p>
         <p class="small"><b>Revision notes:</b> <a class="link" href="xat-snap.html">Exam plan &amp; overview</a> · <a class="link" href="xat-quant.html">Quant</a> · <a class="link" href="xat-dm-di.html">DM &amp; DI</a> · <a class="link" href="xat-verbal.html">Verbal</a> (topic by topic, with SNAP notes in each). <b>Practice:</b> <a class="link" href="#xmix/${tab}">${tab} section-wise mixes</a> (older papers, answer after each) · <a class="link" href="#qweak">Quant weak spots</a> (real XAT + SNAP Quant by topic) · <a class="link" href="xat-quant-bank.html">Quant bank</a> (1,620 Qs, <a class="link" href="xat-quant-bank.pdf">PDF</a>) · <a class="link" href="xat-dmdi-bank.html">DM &amp; DI bank</a> (492 Qs, <a class="link" href="xat-dmdi-bank.pdf">PDF</a>) · <a class="link" href="xat-verbal-bank.html">Verbal bank</a> (269 Qs, <a class="link" href="xat-verbal-bank.pdf">PDF</a>). Each chapter starts with what to learn first, and every question has a full solution.</p>
@@ -288,7 +288,7 @@
       <div class="quiz-layout"><div class="quiz-main" id="xMain"></div>
         <aside class="palette" id="xPal"><h3 id="xSecName"></h3><div id="xPalGrid" class="pal-grid"></div>
           <div class="legend"><span><i class="dot ans"></i>Answered</span><span><i class="dot mark"></i>Marked for review</span><span><i class="dot vis"></i>Not answered</span><span><i class="dot"></i>Not visited</span></div>
-          <p class="muted small">${p.exam === "SNAP" ? "You can move freely between sections. The copies print options as 1–4, A–D or (a)–(d): 1 = A, 2 = B, 3 = C, 4 = D. Grey numbers are missing from the memory-based copy." : "You can move freely between sections, as in XAT. In the paper, option 1 = A, 2 = B, 3 = C, 4 = D, 5 = E."}</p>
+          <p class="muted small">${p.exam === "SNAP" ? "You can move freely between sections. The copies print options as 1–4, A–D or (a)–(d): 1 = A, 2 = B, 3 = C, 4 = D. Grey numbers are not on the exam screen (missing from the copy, or numeric-answer questions in SNAP 2018)." : "You can move freely between sections, as in XAT. In the paper, option 1 = A, 2 = B, 3 = C, 4 = D, 5 = E."}</p>
         </aside></div>`;
     const go = n => { a.cur = n; save(); draw(); $("#xPal").classList.remove("open"); window.scrollTo(0, 0); };
     const draw = () => {
@@ -303,7 +303,7 @@
       let grid = "";
       for (let k = sec.from; k <= sec.to; k++) {
         const cls = [a.marked[k] ? "mark" : a.given[k] ? "ans" : a.visited[k] ? "vis" : "", k === n ? "cur" : ""].join(" ");
-        grid += X.q[k] ? `<button class="${cls}" data-n="${k}">${k}</button>` : `<button class="miss" disabled title="Not in this memory-based copy">${k}</button>`;
+        grid += X.q[k] ? `<button class="${cls}" data-n="${k}">${k}</button>` : `<button class="miss" disabled title="Not on the exam screen">${k}</button>`;
       }
       $("#xPalGrid").innerHTML = grid;
       const card = `<div class="qcard"><div class="qimg">${q.img.map(u => `<img src="${u}" alt="Question ${n}">`).join("")}</div>
