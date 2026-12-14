@@ -8,7 +8,7 @@
   const { esc } = A;
   const $ = (s, el = document) => el.querySelector(s);
   const $$ = (s, el = document) => [...el.querySelectorAll(s)];
-  const KEY = "varc.xsp.v1", FILE = "xsp/index.json", CACHE = "xsp:index:v13";
+  const KEY = "varc.xsp.v1", FILE = "xsp/index.json", CACHE = "xsp:index:v14";
   const exKey = p => "xsx:" + p.examData + (p.examVer ? ":" + p.examVer : "");   // bump examVer when a paper's images or solutions change
   const view = () => $("#view-xsp");
 
@@ -244,6 +244,8 @@
   }
   // ---------- CAT-style exam screen (papers cut into per-question images: p.examData) ----------
   let X = null;   // loaded question images of the active paper
+  // a question / set is either cut-out images (img) or, for mocks written as text, ready html
+  const qBody = (o, alt, lazy) => o.html ? `<div class="qhtml">${o.html}</div>` : o.img.map(u => `<img src="${u}" alt="${alt}"${lazy ? ' loading="lazy"' : ""}>`).join("");
   function runTimer(p, a) {
     if (!a.timed) return;
     stop();
@@ -306,14 +308,14 @@
         grid += X.q[k] ? `<button class="${cls}" data-n="${k}">${k}</button>` : `<button class="miss" disabled title="Not on the exam screen">${k}</button>`;
       }
       $("#xPalGrid").innerHTML = grid;
-      const card = `<div class="qcard"><div class="qimg">${q.img.map(u => `<img src="${u}" alt="Question ${n}">`).join("")}</div>
+      const card = `<div class="qcard"><div class="qimg">${qBody(q, `Question ${n}`)}</div>
         <div class="options opt-row ${keys.length === 5 ? "five" : ""}">${keys.map((k, i) => `<button class="opt ${a.given[n] === k ? "sel" : ""}" data-k="${k}"><span class="k">${k}</span><span class="small muted">(${i + 1})</span></button>`).join("")}</div>
         <div class="qnav"><div class="grp"><button class="btn" id="xPrev" ${step(n, -1) ? "" : "disabled"}>← Previous</button><button class="btn ghost" id="xClear" ${a.given[n] ? "" : "disabled"}>Clear response</button></div>
           <div class="grp"><button class="btn ghost" id="xMark">${a.marked[n] ? "★ Unmark" : "☆ Mark for review &amp; next"}</button><button class="btn primary" id="xNext">${step(n, 1) ? "Save &amp; next →" : "Save"}</button></div></div></div>`;
       const set = q.set && X.sets[q.set];
       if (set) {
         const open = (a._open || {})[q.set] !== false;
-        $("#xMain").innerHTML = `<details class="card set-card" id="xSetBox" ${open ? "open" : ""}><summary>Questions ${set.from}–${set.to} are based on this <span class="muted small">(tap to hide or show)</span></summary><div class="qimg">${set.img.map(u => `<img src="${u}" alt="">`).join("")}</div></details>${card}`;
+        $("#xMain").innerHTML = `<details class="card set-card" id="xSetBox" ${open ? "open" : ""}><summary>Questions ${set.from}–${set.to} are based on this <span class="muted small">(tap to hide or show)</span></summary><div class="qimg">${qBody(set, "")}</div></details>${card}`;
         $("#xSetBox").ontoggle = e => { a._open = Object.assign({}, a._open, { [q.set]: e.target.open }); };
         a._ls = q.set;
       } else { $("#xMain").innerHTML = card; a._ls = null; }
@@ -379,8 +381,8 @@
             <div class="row between wrap xs-rev-head"><b>Q${i.q} · ${esc(i.sec.name)}</b>
               <span class="xs-tag ${i.res}">${word[i.res]} ${mark(i)}</span></div>
             <p class="xs-rev-ans">Your answer: <b>${i.g ? `${i.g} (option ${num(i.g)})` : "not answered"}</b> · Correct: <b>${i.k} (option ${num(i.k)})</b></p>
-            ${set ? `<details><summary class="small">Show the passage / set (Q${set.from}–${set.to})</summary><div class="qimg">${set.img.map(u => `<img src="${u}" alt="" loading="lazy">`).join("")}</div></details>` : ""}
-            <div class="qimg">${q.img.map(u => `<img src="${u}" alt="Question ${i.q}" loading="lazy">`).join("")}</div>
+            ${set ? `<details><summary class="small">Show the passage / set (Q${set.from}–${set.to})</summary><div class="qimg">${qBody(set, "", true)}</div></details>` : ""}
+            <div class="qimg">${qBody(q, `Question ${i.q}`, true)}</div>
             ${q.sol ? `<details class="xs-sol"${i.res === "wrong" ? " open" : ""}><summary>Solution</summary><div class="small"><p>${esc(q.sol).replace(/\n{2,}/g, "</p><p>").replace(/\n/g, " ")}</p></div></details>` : ""}
           </article>`;
         }).join("") || `<p class="muted">Nothing here.</p>`}`;
