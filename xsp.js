@@ -8,7 +8,7 @@
   const { esc } = A;
   const $ = (s, el = document) => el.querySelector(s);
   const $$ = (s, el = document) => [...el.querySelectorAll(s)];
-  const KEY = "varc.xsp.v1", FILE = "xsp/index.json", CACHE = "xsp:index:v15";
+  const KEY = "varc.xsp.v1", FILE = "xsp/index.json", CACHE = "xsp:index:v16";
   const exKey = p => "xsx:" + p.examData + (p.examVer ? ":" + p.examVer : "");   // bump examVer when a paper's images or solutions change
   const view = () => $("#view-xsp");
 
