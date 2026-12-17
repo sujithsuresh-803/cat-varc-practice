@@ -66,7 +66,13 @@
     if (!D) return renderSetup();
     if (parts[1] === "report") return renderReport(parts[2]);
     if (parts[1] === "attempt" && S.active) return renderAttempt();
+    const want = parts[1] === "paper" && paper(parts[2]);
+    if (want) { S.tab = want.exam; save(); }
     renderList();
+    if (want) {
+      const el = document.getElementById("xp-" + want.id);
+      if (el) { el.scrollIntoView({ block: "start" }); el.style.outline = "2px solid var(--accent, #4f46e5)"; }
+    }
   }
 
   // ---------- setup / import ----------
@@ -116,7 +122,7 @@
          <p class="small muted">2018 and 2022–2024 are Cracku's copies with Cracku keys and worked solutions; the SIBM mock is SIBM's own. 2025 is a Prepp memory-based reconstruction (close to the real paper, not exact) — the less reliable Prepp copies of 2020–2024 have been removed.</p>`;
     const MIXED_SNAP = ["snap-2018c", "snap-2022c", "snap-2023c"];
     const cards = list.map(p => `
-      <div class="card xs-card">
+      <div class="card xs-card" id="xp-${p.id}">
         <div class="row between"><h3>${esc(p.title)}</h3>${best(p.id)}</div>
         <p class="small">${p.year >= 2024 ? `<span class="badge new">Full paper</span> <span class="muted">kept out of the section mixes — sit it in one go</span>` : (p.exam === "XAT" || MIXED_SNAP.includes(p.id)) ? `<span class="badge">In the section mixes</span> <span class="muted">its questions also appear in <a class="link" href="#xmix/${p.exam}">${p.exam} section mixes</a></span>` : p.examData ? `<span class="muted">Not in the section mixes</span>` : `<span class="muted">Not in the section mixes (scanned copy, can't be split into questions) — PDF + answer sheet only</span>`}</p>
         <p class="small muted">${esc(p.source)}</p>
